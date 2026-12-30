@@ -3267,6 +3267,168 @@
       }
     }
 
+
+    /* =========================================================
+       公告頁頂部跑馬燈（純 transform 動畫 + 懸停暫停 + prefers-reduced-motion 支援）
+       ========================================================= */
+    .announce-marquee {
+      background: linear-gradient(90deg, #991B1B 0%, #B91C1C 50%, #991B1B 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.86rem;
+    }
+
+    .marquee-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .marquee-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .marquee-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+      will-change: transform;
+    }
+
+    .announce-marquee:hover .marquee-track,
+    .announce-marquee:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-right: 44px;
+      flex-shrink: 0;
+    }
+
+    .marquee-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .marquee-link:hover {
+      text-decoration: underline;
+    }
+
+    .marquee-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-physics);
+    }
+
+    .marquee-cta:hover {
+      background: #FFFFFF;
+      color: #B91C1C;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* 管樂音樂會資訊樣式 */
+    .res-cat-icon.is-concerts {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .concert-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .concert-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.85rem;
+    }
+
+    .concert-meta-item strong {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .concert-meta-item span {
+      color: var(--text-strong);
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      .concert-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none !important;
+        width: auto;
+        transform: none !important;
+      }
+      .marquee-group[aria-hidden="true"] {
+        display: none;
+      }
+      .marquee-group {
+        padding-right: 0;
+      }
+      .marquee-link {
+        white-space: normal;
+      }
+      .marquee-viewport {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -3305,7 +3467,7 @@
         <button class="desktop-nav-btn" data-dnav="calendar" onclick="navigate('calendar')">團練行事曆</button>
         <button class="desktop-nav-btn" data-dnav="activities" onclick="navigate('activities', 'competition')">活動檔期</button>
         <button class="desktop-nav-btn" data-dnav="rules" onclick="navigate('rules')">請假規範</button>
-        <button class="desktop-nav-btn" data-dnav="resources" onclick="navigate('resources')">資源與指揮</button>
+        <button class="desktop-nav-btn" data-dnav="resources" onclick="navigate('resources')">其他資訊</button>
       </nav>
 
       <div class="topbar-right">
@@ -3343,7 +3505,7 @@
     </button>
     <button class="bottom-nav-item" data-bnav="resources" onclick="navigate('resources')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      <span>資源指揮</span>
+      <span>其他資訊</span>
     </button>
   </nav>
 
@@ -3377,6 +3539,10 @@
           <span class="drawer-item-left"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.08 24 18.09 24 12.07z"/></svg><span>Facebook 粉絲專頁</span></span>
           <span class="drawer-tag">↗</span>
         </a>
+        <a class="drawer-nav-item" href="https://www.facebook.com/share/g/1EWfWRq3qj/" target="_blank" rel="noopener">
+          <span class="drawer-item-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:#1877F2;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Facebook 社團</span></span>
+          <span class="drawer-tag">↗</span>
+        </a>
         <a class="drawer-nav-item" href="https://www.instagram.com/ncku_orch?igsh=NHgwMWY4dmhpeHR6" target="_blank" rel="noopener">
           <span class="drawer-item-left"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F58529"/><stop offset="50%" stop-color="#DD2A7B"/><stop offset="100%" stop-color="#515BD4"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-g)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#FFFFFF" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#FFFFFF"/></svg><span>Instagram 官方帳號</span></span>
           <span class="drawer-tag">↗</span>
@@ -3402,6 +3568,26 @@
          視圖 1：首頁
          ========================================================= -->
     <div id="view-home" class="view-panel active">
+      <!-- 全國賽報名提醒跑馬燈 -->
+      <div class="announce-marquee" role="region" aria-label="全國學生音樂比賽報名提醒跑馬燈">
+        <div class="container marquee-inner">
+          <span class="marquee-badge">重要提醒</span>
+          <div class="marquee-viewport">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener" class="marquee-link">🏆 2027 全國學生音樂比賽現正熱烈報名中！一階寒訓 2027/01/09（六）18:30 準時開練，請符合資格團員儘速點此填寫報名表單 →</a>
+                <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener" class="marquee-link">🎺 2027 全國賽 3 月屏東登場（楊婉勤老師指導），尚未報名的團員請把握時間完成線上報名！</a>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener" class="marquee-link" tabindex="-1">🏆 2027 全國學生音樂比賽現正熱烈報名中！一階寒訓 2027/01/09（六）18:30 準時開練，請符合資格團員儘速點此填寫報名表單 →</a>
+                <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener" class="marquee-link" tabindex="-1">🎺 2027 全國賽 3 月屏東登場（楊婉勤老師指導），尚未報名的團員請把握時間完成線上報名！</a>
+              </div>
+            </div>
+          </div>
+          <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener" class="marquee-cta">立即報名 ↗</a>
+        </div>
+      </div>
+
       <section class="page-hero">
         <div class="hero-ambient" id="hero-ambient" aria-hidden="true">
           <span class="mesh-orb mesh-1"></span>
@@ -4396,8 +4582,8 @@
     <div id="view-resources" class="view-panel">
       <div class="inner-header">
         <div class="container">
-          <h1>常用資源與樂團指揮</h1>
-          <p>先選擇分類大項，點入即可瀏覽常用表單、樂譜雲端、播放清單、檔案與樂團指揮介紹。</p>
+          <h1>其他資訊</h1>
+          <p>先選擇分類大項，點入即可瀏覽活動表單、樂譜雲端、播放清單、檔案、樂團指揮介紹與近期管樂音樂會資訊。</p>
         </div>
       </div>
 
@@ -4454,7 +4640,7 @@
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn is-featured" onclick="openResourceCategory('conductors')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('conductors')">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-conductors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <span class="res-cat-count">5 位指導老師</span>
@@ -4464,6 +4650,18 @@
                 <p>何春頤老師、楊婉勤老師、陳彥豪老師、伊東明彥老師、陳一夫老師</p>
               </div>
               <span class="res-cat-arrow">認識指揮老師 →</span>
+            </button>
+
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('concerts')">
+              <div class="res-cat-top">
+                <span class="res-cat-icon is-concerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <span class="res-cat-count">6 場推薦</span>
+              </div>
+              <div class="res-cat-body">
+                <h3>管樂音樂會資訊</h3>
+                <p>児玉隼人×高市管、高雄管樂節、狂美等 2027 演出情報</p>
+              </div>
+              <span class="res-cat-arrow">瀏覽演出情報 →</span>
             </button>
           </div>
 
@@ -4480,6 +4678,7 @@
                 <button type="button" class="filter-pill" data-rcat="youtube" onclick="openResourceCategory('youtube', false)">YouTube 播放清單</button>
                 <button type="button" class="filter-pill" data-rcat="files" onclick="openResourceCategory('files', false)">其他檔案</button>
                 <button type="button" class="filter-pill" data-rcat="conductors" onclick="openResourceCategory('conductors', false)">樂團指揮介紹</button>
+                <button type="button" class="filter-pill" data-rcat="concerts" onclick="openResourceCategory('concerts', false)">管樂音樂會資訊</button>
               </div>
             </div>
 
@@ -4812,6 +5011,134 @@
                 </article>
               </div>
             </div>
+
+            <div id="res-sub-concerts" class="res-subpanel">
+              <div class="section-head">
+                <div>
+                  <h2>管樂音樂會資訊</h2>
+                  <p>精選 2027 年全臺管樂音樂會演出情報（資料來源：OPENTIX 兩廳院文化生活）。</p>
+                </div>
+                <div class="filter-row" role="group" aria-label="音樂會地區篩選">
+                  <button type="button" class="filter-pill active" onclick="filterConcerts('all', this)">全部地區</button>
+                  <button type="button" class="filter-pill" onclick="filterConcerts('south', this)">南部・衛武營</button>
+                  <button type="button" class="filter-pill" onclick="filterConcerts('central', this)">中部</button>
+                  <button type="button" class="filter-pill" onclick="filterConcerts('north', this)">北部</button>
+                </div>
+              </div>
+
+              <div id="concert-list" class="stack">
+                <!-- 1. 《璀璨新星》児玉隼人與高雄市管樂團 -->
+                <article class="card pinned" data-region="south">
+                  <div class="card-meta">
+                    <span class="tag tag-danger">重磅推薦・南部</span>
+                    <span class="tag tag-active">衛武營音樂廳</span>
+                    <span>2027/03/27（六）19:00</span>
+                  </div>
+                  <h3>《璀璨新星》児玉隼人與高雄市管樂團</h3>
+                  <p>15 歲奪下日本管打樂器大賽冠軍、17 歲創下東京三得利音樂廳最年輕管樂獨奏會紀錄的小號超新星<strong>児玉隼人</strong>首度來臺！由王戰指揮高雄市管樂團，同場挑戰托瑪希（H. Tomasi）與阿魯圖尼亞（A. Arutunian）兩首經典小號協奏曲，並演出樂迷票選《王者之道》、《諾亞方舟》、《阿發瑪序曲》、《杭汀頓慶典》等管樂名作。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>場館</strong><span>衛武營國家藝術文化中心音樂廳（高雄鳳山）</span></div>
+                    <div class="concert-meta-item"><strong>票價與優惠</strong><span>$600–$2,500｜學生 85 折・高市管 Line@ 85 折・適用文化幣青年席位</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2127316666197835777" target="_blank" rel="noopener" class="btn btn-danger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 購票與詳情 ↗</span></a>
+                  </div>
+                </article>
+
+                <!-- 2. 2027 高雄管樂節 -->
+                <article class="card" data-region="south">
+                  <div class="card-meta">
+                    <span class="tag">南部・連演三天</span>
+                    <span class="tag tag-active">衛武營音樂廳</span>
+                    <span>2027/02/01（一）– 02/03（三）19:00</span>
+                  </div>
+                  <h3>2027 高雄管樂節（高雄市民管樂團主辦）</h3>
+                  <p>連續三晚於衛武營音樂廳盛大登場！2/1「新年開幕音樂會」由高雄市民管樂團、打擊／薩克斯風重奏團與潮聲長號重奏團揭開序幕；2/2–2/3「同樂ㄩㄝˋ同樂ㄌㄜˋ會」邀集大義國中、潮州高中、臺東高中、高雄女中校友管樂團與高雄市民交響管樂團等接力演出。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>場館</strong><span>衛武營國家藝術文化中心音樂廳（高雄鳳山）</span></div>
+                    <div class="concert-meta-item"><strong>票價</strong><span>$200／$300（親民票價，提供電子票）</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2127693840785715201" target="_blank" rel="noopener" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 查看詳情 ↗</span></a>
+                  </div>
+                </article>
+
+                <!-- 3. 狂美《璀璨經典百老匯》交響音樂會 -->
+                <article class="card" data-region="south central north">
+                  <div class="card-meta">
+                    <span class="tag tag-amber">全臺巡演・北中南</span>
+                    <span>2027/01/02 – 2027/04/30</span>
+                  </div>
+                  <h3>狂美《璀璨經典百老匯》交響音樂會—2027 震撼再現</h3>
+                  <p>狂美交響管樂團人氣製作 2027 年重返國家音樂廳、臺中國家歌劇院與衛武營音樂廳，以交響管樂大編制重現多部經典百老匯音樂劇名曲。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>巡演場館</strong><span>國家音樂廳・臺中國家歌劇院大劇院・衛武營音樂廳</span></div>
+                    <div class="concert-meta-item"><strong>主辦單位</strong><span>狂美交響管樂團、獨秀文化有限公司</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2099675200914427904" target="_blank" rel="noopener" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 查看場次 ↗</span></a>
+                  </div>
+                </article>
+
+                <!-- 4. 狂美《宮崎駿動畫配樂 II》交響音樂會 -->
+                <article class="card" data-region="south central north">
+                  <div class="card-meta">
+                    <span class="tag tag-amber">全臺巡演・北中南</span>
+                    <span>2027/02/26 – 2027/04/11</span>
+                  </div>
+                  <h3>狂美《宮崎駿動畫配樂 II》交響音樂會—2027 燦爛續作</h3>
+                  <p>狂美交響管樂團 2027 年全臺六館巡演封箱倒數，橫跨衛武營、臺中國家歌劇院、臺中中山堂、苗北藝文中心、桃園展演中心與臺北表演藝術中心。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>巡演場館</strong><span>衛武營音樂廳・臺中國家歌劇院・北藝中心等六大場館</span></div>
+                    <div class="concert-meta-item"><strong>主辦單位</strong><span>狂美交響管樂團</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2112827249197789184" target="_blank" rel="noopener" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 查看場次 ↗</span></a>
+                  </div>
+                </article>
+
+                <!-- 5. 2027 臺大管樂團冬季公演《星祈日》 -->
+                <article class="card" data-region="north">
+                  <div class="card-meta">
+                    <span class="tag">北部・大學管樂團</span>
+                    <span>2027/01/10（日）19:30</span>
+                  </div>
+                  <h3>2027 年臺大管樂團冬季公演音樂會《星祈日》</h3>
+                  <p>由客席指揮吳志桓帶領國立臺灣大學管樂團演出，曲目涵蓋片岡寬晶《蒂亞斯的祈禱》、貝爾特・阿波蒙特《耶利哥》、韋伯《第二號單簧管協奏曲》、菲利浦・史巴克《高地組曲》與傑佛瑞・勞倫斯《精靈的戰吼》。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>場館</strong><span>臺北市中山堂中正廳（臺北市中正區延平南路 98 號）</span></div>
+                    <div class="concert-meta-item"><strong>主辦單位</strong><span>國立台灣大學管樂團</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2123268647635849217" target="_blank" rel="noopener" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 查看詳情 ↗</span></a>
+                  </div>
+                </article>
+
+                <!-- 6. 管樂奇幻之旅－張佳韻與谷韻室內樂集 -->
+                <article class="card" data-region="central">
+                  <div class="card-meta">
+                    <span class="tag">中部・管樂室內樂</span>
+                    <span>2027/01/17（日）14:30</span>
+                  </div>
+                  <h3>管樂奇幻之旅—張佳韻與谷韻室內樂集</h3>
+                  <p>由張佳韻與谷韻室內樂集於臺中帶來《Fantastic Winds》管樂奇幻之旅專場音樂會，呈現精緻多元的管樂室內樂聲響。</p>
+                  <div class="concert-meta-grid">
+                    <div class="concert-meta-item"><strong>場館</strong><span>國立臺中教育大學寶成演藝廳</span></div>
+                    <div class="concert-meta-item"><strong>主辦單位</strong><span>谷韻室內樂集</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <a href="https://www.opentix.life/event/2120039012702593025" target="_blank" rel="noopener" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span>前往 OPENTIX 查看詳情 ↗</span></a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="callout mt-3">
+                <strong>更多管樂演出情報：</strong>演出場次、票價與折扣方案請以 OPENTIX 售票頁面最新公告為準（2026/12/31 整理）。
+                <div class="mt-2">
+                  <a href="https://www.opentix.life/search/%E7%AE%A1%E6%A8%82/ALL" target="_blank" rel="noopener" class="btn btn-primary btn-sm">前往 OPENTIX 搜尋更多管樂音樂會 ↗</a>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -4956,6 +5283,16 @@
           if (show) visibleCount++;
         });
         group.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+      syncSlidingIndicator(btnEl.closest('.filter-row'));
+    }
+
+    function filterConcerts(region, btnEl) {
+      document.querySelectorAll('#res-sub-concerts .filter-pill').forEach(p => p.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('#concert-list .card').forEach(card => {
+        const regions = (card.dataset.region || '').split(' ');
+        card.style.display = (region === 'all' || regions.includes(region)) ? 'block' : 'none';
       });
       syncSlidingIndicator(btnEl.closest('.filter-row'));
     }
