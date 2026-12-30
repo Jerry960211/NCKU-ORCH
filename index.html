@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成大管樂團｜公告與團務資訊站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1b2a4a;      /* 深海軍藍 */
+      --accent: #c89b3c;       /* 管樂銅管金 */
+      --accent-light: #fdf6e7;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(27, 42, 74, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* 主視覺橫幅 */
+    .hero {
+      background: linear-gradient(135deg, #1b2a4a 0%, #2b4270 100%);
+      color: #fff;
+      padding: 2.75rem 1.25rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1b2a4a;
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 主要內容區 */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section {
+      scroll-margin-top: 72px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* 公告卡片 */
+    .announcement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card.pinned {
+      border-left: 4px solid var(--danger);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-important {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-rehearsal {
+      background: var(--accent-light);
+      color: #926815;
+    }
+
+    .badge-info {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    /* 行事曆區塊 */
+    .calendar-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .calendar-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: 0;
+    }
+
+    .calendar-note {
+      padding: 0.85rem 1.25rem;
+      background: #f9fafb;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 規章與常用連結卡片網格 */
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(27, 42, 74, 0.08);
+    }
+
+    .link-card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .link-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .link-cta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #926815;
+    }
+
+    /* 摺疊規章摘要 */
+    details {
+      margin-top: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "＋";
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    .rules-list {
+      margin-top: 0.85rem;
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    .rules-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      background: var(--primary);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      nav {
+        gap: 0.75rem;
+        font-size: 0.86rem;
+      }
+      .calendar-wrapper iframe {
+        height: 440px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">NCKU <span>管樂團</span></a>
+      <nav>
+        <a href="#announcements">最新公告</a>
+        <a href="#calendar">團練行事曆</a>
+        <a href="#links">請假與規章</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主視覺區 -->
+  <div class="hero">
+    <h1>國立成功大學管弦樂社管樂團</h1>
+    <p>團務公告、團練排程、請假表單與出勤規章統一入口</p>
+    <div class="hero-actions">
+      <!-- 請將下方 # 替換為你的 Google 請假表單網址 -->
+      <a href="https://forms.gle/你的請假表單連結" target="_blank" rel="noopener" class="btn btn-primary">填寫團練請假單</a>
+      <a href="#calendar" class="btn btn-outline">查看本月行事曆</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 區塊一：最新公告 -->
+    <section id="announcements">
+      <h2 class="section-title">最新公告</h2>
+      <div class="announcement-list">
+
+        <!-- 公告 1（置頂重要公告：加上 pinned class 會有左側紅線） -->
+        <article class="card pinned">
+          <div class="meta">
+            <span class="badge badge-important">置頂重要</span>
+            <span>2026/12/30</span>
+            <span>發佈人：學生指揮</span>
+          </div>
+          <h3>本學期團練出勤與請假制度提醒</h3>
+          <p>請各位團員務必於團練前依規定完成請假程序；若有選課衝堂、臨時突發狀況，請先透過下方表單登記並私訊聲部長或學生指揮。</p>
+        </article>
+
+        <!-- 公告 2（一般團練通知） -->
+        <article class="card">
+          <div class="meta">
+            <span class="badge badge-rehearsal">團練通知</span>
+            <span>2026/12/28</span>
+            <span>發佈人：學生指揮</span>
+          </div>
+          <h3>本週合奏進度與攜帶樂譜通知</h3>
+          <p>本週團練前半段將先進行基本音階與音準調整，後半段預計排練主要演出曲目 A～D 段，請記得帶齊樂譜、鉛筆與弱音器（銅管部）。</p>
+        </article>
+
+        <!-- 公告 3（活動資訊） -->
+        <!-- 新增公告時，直接複製這整個 <article>...</article> 貼到最上方即可 -->
+        <article class="card">
+          <div class="meta">
+            <span class="badge badge-info">活動資訊</span>
+            <span>2026/12/20</span>
+            <span>發佈人：團務組</span>
+          </div>
+          <h3>練團音檔與譜務雲端資料夾已更新</h3>
+          <p>新學期曲目參考錄音與分譜掃描檔已上傳至雲端硬碟，請至下方「請假與規章」區塊點選雲端連結下載預習。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 區塊二：團練行事曆 -->
+    <section id="calendar">
+      <h2 class="section-title">團練行事曆</h2>
+      <div class="calendar-wrapper">
+        <!--
+          【替換 Google 日曆步驟】
+          1. 電腦打開 Google 日曆 → 左側找到社團日曆點「⋮」→「設定和共用」
+          2. 勾選「公開這個日曆」
+          3. 往下滑找到「整合日曆」→ 複製「內嵌程式碼」裡 src="..." 的網址，貼到下方 src 裡
+        -->
+        <iframe
+          src="https://calendar.google.com/calendar/embed?ctz=Asia%2FTaipei&showTitle=0&showPrint=0&showCalendars=0"
+          title="成大管樂團團練行事曆"
+          loading="lazy">
+        </iframe>
+        <div class="calendar-note">
+          提示：若行事曆時間有臨時異動，將以最新公告與 LINE 群組通知為準。
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：請假與規章連結 -->
+    <section id="links">
+      <h2 class="section-title">請假、規章與團務資源</h2>
+
+      <div class="link-grid">
+        <!-- 卡片 1：請假表單 -->
+        <a class="link-card" href="https://forms.gle/你的請假表單連結" target="_blank" rel="noopener">
+          <div>
+            <h3>📝 團練請假表單</h3>
+            <p>事假、病假、課業衝堂請假統一登記處，送出後請同步告知聲部長。</p>
+          </div>
+          <span class="link-cta">前往填寫表單 →</span>
+        </a>
+
+        <!-- 卡片 2：完整規章 -->
+        <a class="link-card" href="https://drive.google.com/你的規章文件連結" target="_blank" rel="noopener">
+          <div>
+            <h3>📖 團務與出勤規章</h3>
+            <p>包含遲到早退換算、請假次數上限、補考與演出資格相關規定。</p>
+          </div>
+          <span class="link-cta">查看完整規章 →</span>
+        </a>
+
+        <!-- 卡片 3：譜務與音檔 -->
+        <a class="link-card" href="https://drive.google.com/你的雲端硬碟連結" target="_blank" rel="noopener">
+          <div>
+            <h3>🎼 譜務與參考錄音</h3>
+            <p>當學期總譜、分譜掃描檔、節拍器示範與各曲目參考錄音整理。</p>
+          </div>
+          <span class="link-cta">開啟雲端資料夾 →</span>
+        </a>
+
+        <!-- 卡片 4：見習評量 / 其他表單 -->
+        <a class="link-card" href="https://docs.google.com/spreadsheets/你的試算表連結" target="_blank" rel="noopener">
+          <div>
+            <h3>🎥 評量與進度查詢</h3>
+            <p>查看見習團員影音評量繳交狀態、截止時間與審核進度。</p>
+          </div>
+          <span class="link-cta">開啟進度試算表 →</span>
+        </a>
+      </div>
+
+      <!-- 頁內快速展開規章重點（可自由修改文字） -->
+      <details>
+        <summary>快速查看：出勤與請假重點摘要</summary>
+        <ul class="rules-list">
+          <li><strong>準時就座</strong>：請於團練開始前完成樂器組裝與暖身，準時調音。</li>
+          <li><strong>請假流程</strong>：非突發狀況請於團練前填寫請假表單，並通知聲部長與指揮。</li>
+          <li><strong>突發事件</strong>：臨時身體不適或緊急事故，請於規定時限內補填表單與證明。</li>
+          <li><strong>完整細則</strong>：實際認定標準與請假上限以「團務與出勤規章」最新公告文件為準。</li>
+        </ul>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>國立成功大學管弦樂社管樂團 NCKU Wind Band</p>
+    <p style="margin-top: 0.35rem;">
+      聯絡方式：請洽 LINE 社團群組或
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">官方 Instagram</a>
+    </p>
+  </footer>
+
+</body>
+</html>
