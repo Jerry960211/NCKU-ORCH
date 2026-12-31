@@ -9813,11 +9813,9 @@
       const bottomNavEl = document.querySelector('.bottom-nav');
       if (!mainEl) return;
 
-      const EDGE_ZONE_PX = 30;       // 僅當手指從螢幕左側 clientX < 30px 開始才觸發
       const COMMIT_RATIO = 0.35;     // 滑動超過螢幕寬度 35% 觸發返回
       const COMMIT_VELOCITY = 0.42;  // 或快速右滑（px/ms）且位移 > 40px 觸發返回
-      const PARALLAX_RATIO = 0.28;   // 底層頁面微幅視差起始偏移（-28% -> 0）
-      const MAX_SCRIM_ALPHA = 0.24;  // 底層陰影遮罩最大透明度（隨進度淡出至 0）
+      const MAX_SCRIM_ALPHA = 0.14;  // 上一頁極淡陰影遮罩（隨拼接滑入淡出至 0）
 
       let startX = 0;
       let startY = 0;
@@ -9839,11 +9837,9 @@
         return document.querySelector('.view-panel.active');
       }
 
-      function isBlockedTarget(target, clientX, clientY) {
+      function isBlockedTarget(target, clientY) {
         // 僅在手機版啟用右滑返回
         if (window.innerWidth >= 768) return true;
-        // 嚴格邊緣觸發：必須從螢幕左側 30px 內起滑
-        if (typeof clientX !== 'number' || clientX >= EDGE_ZONE_PX) return true;
         if (!target || !target.closest) return true;
         if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) return true;
         if (target.closest('.bottom-nav, .back-to-top-btn')) return true;
@@ -9852,7 +9848,8 @@
         if (document.getElementById('search-modal')?.classList.contains('open')) return true;
         if (document.getElementById('lightbox')?.classList.contains('open')) return true;
         if (document.querySelector('.fb-modal.open')) return true;
-        return Boolean(target.closest('iframe, input, textarea, select'));
+        // 避免與頁內橫向可捲動元件（活動切換列、篩選列、跑馬燈）與表單輸入衝突
+        return Boolean(target.closest('.act-switcher, .filter-row, .marquee-viewport, iframe, input, textarea, select'));
       }
 
       function preparePanelPreview(panel, scrollY) {
@@ -9909,11 +9906,11 @@
         state = 'idle';
       }
 
-      function onDragStart(clientX, clientY, target, rawEvent) {
+      function onDragStart(clientX, clientY, target) {
         if (state !== 'idle') return;
         const cur = getCurrentActiveView();
         if (!cur) return;
-        if (isBlockedTarget(target, clientX, clientY)) return;
+        if (isBlockedTarget(target, clientY)) return;
 
         const targetPrev = getPreviousNavState();
         if (!targetPrev) return;
@@ -9967,7 +9964,7 @@
             resDetailEl = null;
             return;
           }
-          if (dx < -6) {
+          if (dx < -8) {
             state = 'idle';
             activePanel = null;
             prevPanel = null;
@@ -9977,15 +9974,17 @@
             resDetailEl = null;
             return;
           }
-          // 水平向右滑動即鎖定並阻擋垂直滾動
-          if (dx > 8 && dx > Math.abs(dy) * 1.1) {
+          // 從螢幕任意處向右滑動（水平位移明顯大於垂直位移）即啟動左右無縫拼接滑動
+          if (dx > 10 && dx > Math.abs(dy) * 1.15) {
             state = 'swiping';
+            const vw = window.innerWidth || 390;
             document.body.classList.add('is-swipe-locking');
             mainEl.classList.add('is-swiping-back');
             if (isSamePanelBack && resSectionEl && resHubEl && resDetailEl) {
               resSectionEl.classList.add('fb-sub-stage');
               preparePanelPreview(resHubEl, 0);
               resHubEl.style.display = 'grid';
+              resHubEl.style.transform = `translate3d(${-vw}px, 0, 0)`;
               resHubEl.classList.add('swipe-sub-underlay');
               resDetailEl.style.animation = 'none';
               resDetailEl.classList.add('swipe-sub-active');
@@ -9996,6 +9995,7 @@
               activePanel.scrollTop = savedActiveScrollY;
               if (prevPanel) {
                 prevPanel.style.animation = 'none';
+                prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
                 prevPanel.classList.add('swipe-underlay-home', 'fb-fixed-pane');
                 preparePanelPreview(prevPanel, prevState.scrollY || 0);
               }
@@ -10011,16 +10011,17 @@
           const vw = window.innerWidth || 390;
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
-          const parallaxX = (-vw * PARALLAX_RATIO * (1 - progress)).toFixed(1);
+          // 1:1 緊密拼接：上一頁的右緣緊連當前頁的左緣（currentDx - vw）
+          const stitchedPrevX = (currentDx - vw).toFixed(1);
           const dimAlpha = (MAX_SCRIM_ALPHA * (1 - progress)).toFixed(3);
 
           if (isSamePanelBack && resHubEl && resDetailEl) {
             resDetailEl.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            resHubEl.style.transform = `translate3d(${parallaxX}px, 0, 0)`;
+            resHubEl.style.transform = `translate3d(${stitchedPrevX}px, 0, 0)`;
             resHubEl.style.setProperty('--swipe-dim', dimAlpha);
           } else if (prevPanel) {
             activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            prevPanel.style.transform = `translate3d(${parallaxX}px, 0, 0)`;
+            prevPanel.style.transform = `translate3d(${stitchedPrevX}px, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', dimAlpha);
             if (bottomNavPill) {
               const interpIdx = startNavIdx + (targetNavIdx - startNavIdx) * progress;
@@ -10049,7 +10050,6 @@
         const velocity = currentDx / elapsed;
         const shouldCommit = currentDx >= vw * COMMIT_RATIO || (velocity >= COMMIT_VELOCITY && currentDx > 40);
         const commitTarget = prevState;
-        const parallaxRest = (-vw * PARALLAX_RATIO).toFixed(1);
         const ease = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (isSamePanelBack && resHubEl && resDetailEl) {
@@ -10065,7 +10065,7 @@
             }, 305);
           } else {
             resDetailEl.style.transform = 'translate3d(0, 0, 0)';
-            resHubEl.style.transform = `translate3d(${parallaxRest}px, 0, 0)`;
+            resHubEl.style.transform = `translate3d(${-vw}px, 0, 0)`;
             resHubEl.style.setProperty('--swipe-dim', String(MAX_SCRIM_ALPHA));
             setTimeout(() => {
               const hubRef = resHubEl;
@@ -10095,7 +10095,7 @@
         } else {
           activePanel.style.transform = 'translate3d(0, 0, 0)';
           if (prevPanel) {
-            prevPanel.style.transform = `translate3d(${parallaxRest}px, 0, 0)`;
+            prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', String(MAX_SCRIM_ALPHA));
           }
           if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
@@ -10109,7 +10109,7 @@
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
-        onDragStart(t.clientX, t.clientY, e.target, e);
+        onDragStart(t.clientX, t.clientY, e.target);
       }, { passive: true });
 
       document.addEventListener('touchmove', (e) => {
