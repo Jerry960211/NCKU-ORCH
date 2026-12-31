@@ -3857,27 +3857,7 @@
       height: 15px;
     }
 
-    /* 首次進入非公告頁時的輕量右滑手勢提示條（可關閉且僅於手機觸控裝置顯示） */
-    .swipe-hint-bar {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: linear-gradient(90deg, rgba(238, 242, 248, 0.75) 0%, rgba(248, 250, 252, 0.9) 100%);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
-    }
-
-    @media (hover: none) and (pointer: coarse) and (max-width: 767px) {
-      .swipe-hint-bar.is-shown {
-        display: flex;
-      }
-    }
-
-    /* =========================================================
+/* =========================================================
        優化 6：全站即時搜尋按鈕與毛玻璃搜尋視窗
        ========================================================= */
     .search-trigger-btn {
@@ -4255,6 +4235,450 @@
       gap: 4px;
     }
 
+
+    /* =========================================================
+       優化 7：學指限定 FB 風格發文系統（預設完全隱藏，一般使用者不可見）
+       ========================================================= */
+    .admin-only {
+      display: none !important;
+    }
+
+    body.is-admin-mode .admin-only {
+      display: block !important;
+    }
+
+    body.is-admin-mode .card-admin-bar {
+      display: flex !important;
+    }
+
+    .fb-composer-card {
+      background: var(--surface);
+      border: 1.5px solid rgba(26, 43, 76, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: var(--sp-2);
+      box-shadow: 0 10px 28px -10px rgba(26, 43, 76, 0.14);
+    }
+
+    .fb-admin-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(26, 43, 76, 0.14);
+    }
+
+    .fb-admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fb-admin-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+    }
+
+    .fb-admin-banner-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fb-mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-strong);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .fb-mini-btn:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .fb-mini-btn.is-danger:hover {
+      background: var(--status-danger-bg);
+      border-color: var(--status-danger-border);
+      color: var(--status-danger);
+    }
+
+    .fb-composer-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fb-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #243C6B 0%, #1A2B4C 100%);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fb-fake-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .fb-fake-input:hover {
+      background: #E8EEF6;
+      border-color: var(--brand);
+      color: var(--text-strong);
+    }
+
+    .fb-composer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fb-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .fb-action-btn:hover {
+      background: var(--bg);
+    }
+
+    .fb-action-btn .ico {
+      color: #16A34A;
+    }
+
+    .fb-action-btn.is-pin .ico {
+      color: #D97706;
+    }
+
+    .fb-action-btn.is-sync .ico {
+      color: #2563EB;
+    }
+
+    .fb-sync-status {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .fb-sync-status.is-error {
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+    }
+
+    .fb-sync-status.is-ok {
+      background: var(--status-active-bg);
+      color: var(--status-active);
+    }
+
+    /* 公告卡片上的管理員操作列（一般使用者不可見） */
+    .card-admin-bar {
+      display: none !important;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+    }
+
+    /* FB 發文與設定彈窗 */
+    .fb-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 460;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + var(--safe-top)) 14px 14px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-physics);
+    }
+
+    .fb-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .fb-modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: min(88dvh, 760px);
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translate3d(0, 12px, 0) scale(0.97);
+      transition: transform 0.26s var(--ease-physics);
+    }
+
+    .fb-modal-dialog.is-compact {
+      max-width: 460px;
+    }
+
+    .fb-modal.open .fb-modal-dialog {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .fb-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fb-modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .fb-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fb-modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .fb-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .fb-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .fb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fb-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fb-field input,
+    .fb-field select,
+    .fb-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-strong);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .fb-field input:focus,
+    .fb-field select:focus,
+    .fb-field textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(26, 43, 76, 0.12);
+    }
+
+    .fb-check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-strong);
+      cursor: pointer;
+    }
+
+    .fb-check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+    }
+
+    .fb-check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .fb-subbox {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fb-subbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .fb-slots-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fb-slot-edit-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 32px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .fb-slot-edit-row input {
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 0.84rem;
+    }
+
+    .fb-slot-del {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .fb-slot-del:hover {
+      color: var(--status-danger);
+      border-color: var(--status-danger-border);
+      background: var(--status-danger-bg);
+    }
+
+    .fb-help-note {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      background: var(--brand-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      line-height: 1.55;
+    }
+
+    .mt-1 {
+      margin-top: 6px;
+    }
+
+    .admin-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-physics);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
 </style>
 </head>
 <body>
@@ -4434,7 +4858,7 @@
   </div>
 
   <main>
-    <div id="swipe-hint-bar" class="swipe-hint-bar" aria-hidden="true"><span>← 頁面任意處往右滑可返回「公告」</span></div>
+    
 
     <!-- =========================================================
          視圖 1：首頁
@@ -4541,7 +4965,41 @@
             </div>
           </div>
 
+          <!-- 管理員限定：FB 風格發文區（一般使用者完全隱藏） -->
+          <div id="fb-admin-composer" class="fb-composer-card admin-only" aria-label="學指管理員發文區">
+            <div class="fb-admin-banner">
+              <span class="fb-admin-badge">管理員模式已開啟</span>
+              <div class="fb-admin-banner-actions">
+                <button type="button" class="fb-mini-btn" onclick="openGhSettingsModal()">GitHub 同步設定</button>
+                <button type="button" class="fb-mini-btn" onclick="exportUpdatedHtml()">下載新版 HTML</button>
+                <button type="button" class="fb-mini-btn is-danger" onclick="disableAdminMode()">退出</button>
+              </div>
+            </div>
+            <div class="fb-composer-top">
+              <div class="fb-avatar" aria-hidden="true">學指</div>
+              <button type="button" class="fb-fake-input" onclick="openPostModal('rehearsal')">
+                Jerry，今天要發布什麼團練公告？…
+              </button>
+            </div>
+            <div class="fb-composer-actions">
+              <button type="button" class="fb-action-btn" onclick="openPostModal('rehearsal')">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>每週團練</span>
+              </button>
+              <button type="button" class="fb-action-btn is-pin" onclick="openPostModal('important')">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>置頂公告</span>
+              </button>
+              <button type="button" class="fb-action-btn is-sync" onclick="syncNoticesToGitHub(false)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span id="fb-sync-btn-label">同步至全站</span>
+              </button>
+            </div>
+            <div id="fb-sync-status" class="fb-sync-status" hidden></div>
+          </div>
+
           <div id="notice-list" class="stack">
+<!-- NOTICE_ITEMS_START -->
             <!-- =========================================================
                  【學生指揮每週發文範本（學期每週一複製貼上即可）】
                  <article class="card" data-cat="rehearsal">
@@ -4633,6 +5091,7 @@
                 <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>前往請假表單</span></a>
               </div>
             </article>
+<!-- NOTICE_ITEMS_END -->
           </div>
         </div>
       </section>
@@ -6114,6 +6573,145 @@
     </div>
   </main>
 
+  <!-- FB 風格建立公告彈窗（僅管理員觸發） -->
+  <div id="fb-post-modal" class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-post-modal-title" onclick="if (event.target === this) closePostModal()">
+    <div class="fb-modal-dialog">
+      <div class="fb-modal-head">
+        <h3 id="fb-post-modal-title">建立新公告</h3>
+        <button type="button" class="close-btn" aria-label="關閉視窗" onclick="closePostModal()">✕</button>
+      </div>
+      <div class="fb-modal-body">
+        <div class="fb-form-grid">
+          <div class="fb-field">
+            <label for="post-type">公告類型</label>
+            <select id="post-type" onchange="onPostTypeChange(this.value)">
+              <option value="rehearsal">每週團練公告</option>
+              <option value="important-1">置頂第 1 優先（紅框醒目）</option>
+              <option value="important-2">置頂第 2 優先（琥珀框醒目）</option>
+              <option value="rules">團務制度／一般公告</option>
+            </select>
+          </div>
+          <div class="fb-field">
+            <label for="post-date">公告日期</label>
+            <input id="post-date" type="text" placeholder="YYYY/MM/DD（週）" />
+          </div>
+        </div>
+
+        <div class="fb-form-grid">
+          <div class="fb-field">
+            <label for="post-badge">分類標籤文字</label>
+            <input id="post-badge" type="text" value="每週團練公告" placeholder="例如：每週團練公告" />
+          </div>
+          <div class="fb-field">
+            <label for="post-author">發布者</label>
+            <input id="post-author" type="text" value="學生指揮 Jerry" />
+          </div>
+        </div>
+
+        <div class="fb-field">
+          <label for="post-title">公告標題 *</label>
+          <input id="post-title" type="text" placeholder="例如：【全國賽寒訓 2】二階團練進度" />
+        </div>
+
+        <div class="fb-field">
+          <label for="post-body">公告內文（支援換行）*</label>
+          <textarea id="post-body" rows="4" placeholder="大家好，我是學生指揮 Jerry。&#10;明天（MM/DD）團練請大家準時就座…"></textarea>
+        </div>
+
+        <label class="fb-check-row">
+          <input id="post-include-leave-tip" type="checkbox" checked />
+          <span>附帶請假提醒條（團練前一日 23:59:59 前填表＋私訊分部長）</span>
+        </label>
+
+        <div class="fb-subbox">
+          <div class="fb-subbox-head">
+            <span>團練時段表（選填，留空則不顯示）</span>
+            <button type="button" class="fb-mini-btn" onclick="addPostSlotRow()">＋ 新增時段</button>
+          </div>
+          <div id="post-slots-container" class="fb-slots-editor"></div>
+        </div>
+
+        <div class="fb-subbox">
+          <div class="fb-subbox-head">
+            <span>底部快速按鈕</span>
+          </div>
+          <div class="fb-check-group">
+            <label class="fb-check-row"><input id="post-btn-leave" type="checkbox" checked /><span>請假表單</span></label>
+            <label class="fb-check-row"><input id="post-btn-venue" type="checkbox" checked /><span>借場表單</span></label>
+          </div>
+          <div class="fb-form-grid mt-1">
+            <div class="fb-field">
+              <label for="post-url-score">樂譜雲端連結（選填）</label>
+              <input id="post-url-score" type="url" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="fb-field">
+              <label for="post-url-yt">YouTube 播放清單（選填）</label>
+              <input id="post-url-yt" type="url" placeholder="https://youtube.com/playlist?..." />
+            </div>
+          </div>
+          <div class="fb-form-grid mt-1">
+            <div class="fb-field">
+              <label for="post-custom-label">自訂按鈕文字（選填）</label>
+              <input id="post-custom-label" type="text" placeholder="例如：立即報名表單" />
+            </div>
+            <div class="fb-field">
+              <label for="post-custom-url">自訂按鈕連結（選填）</label>
+              <input id="post-custom-url" type="url" placeholder="https://forms.gle/..." />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyComposedPostHtml()">複製 HTML</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="publishPost(false)">僅本機預覽</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="publishPost(true)">發布並同步全站</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub API 一鍵同步設定視窗 -->
+  <div id="fb-gh-modal" class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-gh-modal-title" onclick="if (event.target === this) closeGhSettingsModal()">
+    <div class="fb-modal-dialog is-compact">
+      <div class="fb-modal-head">
+        <h3 id="fb-gh-modal-title">GitHub 全站同步設定</h3>
+        <button type="button" class="close-btn" aria-label="關閉設定" onclick="closeGhSettingsModal()">✕</button>
+      </div>
+      <div class="fb-modal-body">
+        <p class="fb-help-note">設定完成後，在手機或電腦點「發布並同步全站」，就會直接更新 GitHub Pages 上的 <code>index.html</code>（約 30 秒後全團員同步看見）。Token 僅存於你自己的瀏覽器本機，不會寫入網站檔案。</p>
+        <div class="fb-field">
+          <label for="gh-owner">GitHub 帳號（Owner）</label>
+          <input id="gh-owner" type="text" placeholder="jerry960211" />
+        </div>
+        <div class="fb-field">
+          <label for="gh-repo">儲存庫名稱（Repository）</label>
+          <input id="gh-repo" type="text" placeholder="NCKU-ORCH" />
+        </div>
+        <div class="fb-form-grid">
+          <div class="fb-field">
+            <label for="gh-branch">分支（Branch）</label>
+            <input id="gh-branch" type="text" placeholder="main" />
+          </div>
+          <div class="fb-field">
+            <label for="gh-path">檔案路徑</label>
+            <input id="gh-path" type="text" placeholder="index.html" />
+          </div>
+        </div>
+        <div class="fb-field">
+          <label for="gh-token">GitHub Personal Access Token（需勾選 Contents: Read and write）</label>
+          <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="fb-modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearGhSettings()">清除本機 Token</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGhSettings()">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+
   <!-- 座位圖放大檢視視窗 -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="座位圖放大檢視" onclick="if(event.target === this) closeLightbox()">
     <div class="lightbox-bar">
@@ -6197,8 +6795,6 @@
       }
       closeDrawer();
       window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
-      const hintBar = document.getElementById('swipe-hint-bar');
-      if (hintBar) hintBar.classList.toggle('is-shown', viewId !== 'home');
       requestAnimationFrame(() => {
         initScrollReveal(document.getElementById('view-' + viewId));
         syncAllIndicators();
@@ -7594,6 +8190,544 @@
       document.addEventListener('touchend', onDragEnd, { passive: true });
       document.addEventListener('touchcancel', onDragEnd, { passive: true });
     })();
+  
+    // =========================================================
+    // 3. 學指限定 FB 風格公告發文系統（一般使用者完全不可見）
+    //    開啟方式：網址加上 ?admin=1 或連點頁尾徽章 5 下
+    // =========================================================
+    const ADMIN_STORAGE_KEY = 'nckuorch_admin_mode_v1';
+    const GH_CFG_STORAGE_KEY = 'nckuorch_gh_sync_cfg_v1';
+    let _toastTimer = null;
+
+    function showAdminToast(msg) {
+      const el = document.getElementById('admin-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function setSyncStatus(msg, type) {
+      const el = document.getElementById('fb-sync-status');
+      if (!el) return;
+      if (!msg) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = false;
+      el.textContent = msg;
+      el.className = 'fb-sync-status' + (type === 'error' ? ' is-error' : type === 'ok' ? ' is-ok' : '');
+    }
+
+    function getGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CFG_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          owner: parsed.owner || 'jerry960211',
+          repo: parsed.repo || 'NCKU-ORCH',
+          branch: parsed.branch || 'main',
+          path: parsed.path || 'index.html',
+          token: parsed.token || ''
+        };
+      } catch (e) {
+        return { owner: 'jerry960211', repo: 'NCKU-ORCH', branch: 'main', path: 'index.html', token: '' };
+      }
+    }
+
+    function attachAdminControlsToCards() {
+      const list = document.getElementById('notice-list');
+      if (!list) return;
+      list.querySelectorAll(':scope > article.card').forEach(card => {
+        if (card.querySelector('.card-admin-bar')) return;
+        const bar = document.createElement('div');
+        bar.className = 'card-admin-bar';
+        bar.innerHTML = `
+          <button type="button" class="fb-mini-btn" onclick="moveNoticeCard(this, -1)">上移</button>
+          <button type="button" class="fb-mini-btn" onclick="moveNoticeCard(this, 1)">下移</button>
+          <button type="button" class="fb-mini-btn" onclick="togglePinNoticeCard(this)">切換置頂</button>
+          <button type="button" class="fb-mini-btn is-danger" onclick="deleteNoticeCard(this)">刪除</button>
+        `;
+        card.prepend(bar);
+      });
+    }
+
+    function moveNoticeCard(btn, dir) {
+      const card = btn.closest('article.card');
+      const list = document.getElementById('notice-list');
+      if (!card || !list) return;
+      if (dir < 0 && card.previousElementSibling) {
+        list.insertBefore(card, card.previousElementSibling);
+        showAdminToast('已上移公告（記得點「同步至全站」）');
+      } else if (dir > 0 && card.nextElementSibling) {
+        list.insertBefore(card.nextElementSibling, card);
+        showAdminToast('已下移公告（記得點「同步至全站」）');
+      }
+    }
+
+    function togglePinNoticeCard(btn) {
+      const card = btn.closest('article.card');
+      if (!card) return;
+      if (card.classList.contains('pinned')) {
+        card.classList.remove('pinned');
+        card.classList.add('pinned-secondary');
+        showAdminToast('已改為第 2 優先置頂樣式');
+      } else if (card.classList.contains('pinned-secondary')) {
+        card.classList.remove('pinned-secondary');
+        showAdminToast('已取消置頂外框');
+      } else {
+        card.classList.add('pinned');
+        showAdminToast('已設為第 1 優先置頂樣式');
+      }
+    }
+
+    function deleteNoticeCard(btn) {
+      const card = btn.closest('article.card');
+      if (!card) return;
+      const title = card.querySelector('h3')?.textContent?.trim() || '這則公告';
+      if (!confirm(`確定要刪除「${title}」嗎？\n（刪除後請點「同步至全站」才會更新到所有團員畫面）`)) return;
+      card.remove();
+      _searchIndexCache = null;
+      showAdminToast('已移除公告，請點「同步至全站」套用');
+    }
+
+    function enableAdminMode(silent) {
+      document.body.classList.add('is-admin-mode');
+      try { localStorage.setItem(ADMIN_STORAGE_KEY, '1'); } catch (e) {}
+      attachAdminControlsToCards();
+      if (!silent) showAdminToast('已開啟學指管理員發文模式');
+    }
+
+    function disableAdminMode() {
+      document.body.classList.remove('is-admin-mode');
+      try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch (e) {}
+      if (window.location.search.includes('admin=')) {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        history.replaceState(null, '', cleanUrl);
+      }
+      showAdminToast('已退出管理員模式（目前為一般團員檢視）');
+    }
+
+    // 檢查 URL (?admin=1) 或本機紀錄自動恢復管理員模式
+    (function initAdminTrigger() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        enableAdminMode(true);
+      } else if (params.get('admin') === '0') {
+        disableAdminMode();
+      } else {
+        try {
+          if (localStorage.getItem(ADMIN_STORAGE_KEY) === '1') {
+            enableAdminMode(true);
+          }
+        } catch (e) {}
+      }
+
+      // 隱藏彩蛋觸發：2.5 秒內連點頁尾徽章 5 次可切換管理員模式
+      const footerLogo = document.querySelector('.footer-logo');
+      if (footerLogo) {
+        let tapCount = 0;
+        let tapResetTimer = null;
+        footerLogo.style.cursor = 'pointer';
+        footerLogo.addEventListener('click', () => {
+          tapCount += 1;
+          clearTimeout(tapResetTimer);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            if (document.body.classList.contains('is-admin-mode')) {
+              disableAdminMode();
+            } else {
+              enableAdminMode(false);
+              navigate('home');
+            }
+          } else {
+            tapResetTimer = setTimeout(() => { tapCount = 0; }, 2500);
+          }
+        });
+      }
+    })();
+
+    function formatTodayZh() {
+      const d = new Date();
+      const wk = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}（${wk}）`;
+    }
+
+    function addPostSlotRow(timeVal = '', pieceVal = '') {
+      const box = document.getElementById('post-slots-container');
+      if (!box) return;
+      const row = document.createElement('div');
+      row.className = 'fb-slot-edit-row';
+      row.innerHTML = `
+        <input type="text" class="slot-time-in" placeholder="18:30 ~ 18:45" value="${escapeHtml(timeVal)}" />
+        <input type="text" class="slot-piece-in" placeholder="曲目或練習內容" value="${escapeHtml(pieceVal)}" />
+        <button type="button" class="fb-slot-del" aria-label="刪除此時段" onclick="this.parentElement.remove()">✕</button>
+      `;
+      box.appendChild(row);
+    }
+
+    function onPostTypeChange(val) {
+      const badgeIn = document.getElementById('post-badge');
+      const leaveTip = document.getElementById('post-include-leave-tip');
+      if (!badgeIn) return;
+      if (val === 'rehearsal') {
+        badgeIn.value = '每週團練公告';
+        if (leaveTip) leaveTip.checked = true;
+      } else if (val === 'important-1') {
+        badgeIn.value = '置頂第 1 優先・重要';
+        if (leaveTip) leaveTip.checked = false;
+      } else if (val === 'important-2') {
+        badgeIn.value = '置頂第 2 優先・請填寫';
+        if (leaveTip) leaveTip.checked = false;
+      } else {
+        badgeIn.value = '團務制度';
+        if (leaveTip) leaveTip.checked = false;
+      }
+    }
+
+    function openPostModal(preset) {
+      const modal = document.getElementById('fb-post-modal');
+      if (!modal) return;
+      const typeSel = document.getElementById('post-type');
+      const dateIn = document.getElementById('post-date');
+      const titleIn = document.getElementById('post-title');
+      const bodyIn = document.getElementById('post-body');
+      const slotsBox = document.getElementById('post-slots-container');
+
+      dateIn.value = formatTodayZh();
+      slotsBox.innerHTML = '';
+
+      if (preset === 'important') {
+        typeSel.value = 'important-1';
+        onPostTypeChange('important-1');
+        titleIn.value = '';
+        bodyIn.value = '';
+        document.getElementById('post-btn-leave').checked = false;
+        document.getElementById('post-btn-venue').checked = false;
+      } else {
+        typeSel.value = 'rehearsal';
+        onPostTypeChange('rehearsal');
+        titleIn.value = '【團練公告】';
+        bodyIn.value = '大家好，我是學生指揮 Jerry。\n明天團練請大家準時完成樂器組裝就座，把握合奏時間。大家加油！';
+        document.getElementById('post-btn-leave').checked = true;
+        document.getElementById('post-btn-venue').checked = true;
+        addPostSlotRow('18:30 ~ 18:45', '基本練習（暖身與音準合奏）');
+        addPostSlotRow('18:45 ~ 20:00', '');
+        addPostSlotRow('20:00 ~ 21:30', '');
+      }
+
+      document.getElementById('post-url-score').value = '';
+      document.getElementById('post-url-yt').value = '';
+      document.getElementById('post-custom-label').value = '';
+      document.getElementById('post-custom-url').value = '';
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => titleIn.focus(), 80);
+    }
+
+    function closePostModal() {
+      const modal = document.getElementById('fb-post-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function buildComposedArticleHtml() {
+      const typeVal = document.getElementById('post-type').value;
+      const dateStr = (document.getElementById('post-date').value || '').trim() || formatTodayZh();
+      const badgeStr = (document.getElementById('post-badge').value || '').trim() || '公告';
+      const authorStr = (document.getElementById('post-author').value || '').trim() || '學生指揮 Jerry';
+      const titleStr = (document.getElementById('post-title').value || '').trim();
+      const bodyStr = (document.getElementById('post-body').value || '').trim();
+      const includeLeaveTip = document.getElementById('post-include-leave-tip').checked;
+
+      if (!titleStr || !bodyStr) {
+        alert('請填寫「公告標題」與「公告內文」。');
+        return null;
+      }
+
+      let cat = 'rehearsal';
+      let cardCls = 'card';
+      let tagCls = 'tag tag-active';
+      if (typeVal === 'important-1') {
+        cat = 'important';
+        cardCls = 'card pinned';
+        tagCls = 'tag tag-danger';
+      } else if (typeVal === 'important-2') {
+        cat = 'important';
+        cardCls = 'card pinned-secondary';
+        tagCls = 'tag tag-amber';
+      } else if (typeVal === 'rules') {
+        cat = 'rules';
+        cardCls = 'card';
+        tagCls = 'tag';
+      }
+
+      const slots = [];
+      document.querySelectorAll('#post-slots-container .fb-slot-edit-row').forEach(row => {
+        const t = row.querySelector('.slot-time-in')?.value.trim();
+        const p = row.querySelector('.slot-piece-in')?.value.trim();
+        if (t || p) slots.push({ t, p });
+      });
+
+      const slotsHtml = slots.length
+        ? `\n              <div class="rehearsal-slots">\n${slots.map(s => `                <div class="slot-item"><span class="slot-time">〔${escapeHtml(s.t)}〕</span><span class="slot-piece">${escapeHtml(s.p)}</span></div>`).join('\n')}\n              </div>`
+        : '';
+
+      const leaveTipHtml = includeLeaveTip
+        ? `\n              <div class="leave-reminder">請假手續：1. 填寫請假表單　2. 通知分部長（團練前一日 23:59:59 前）</div>`
+        : '';
+
+      const footerBtns = [];
+      const customLabel = (document.getElementById('post-custom-label').value || '').trim();
+      const customUrl = (document.getElementById('post-custom-url').value || '').trim();
+      const scoreUrl = (document.getElementById('post-url-score').value || '').trim();
+      const ytUrl = (document.getElementById('post-url-yt').value || '').trim();
+      const addLeave = document.getElementById('post-btn-leave').checked;
+      const addVenue = document.getElementById('post-btn-venue').checked;
+
+      if (customLabel && customUrl) {
+        const btnCls = typeVal === 'important-1' ? 'btn btn-danger' : 'btn btn-primary';
+        footerBtns.push(`                <a href="${escapeHtml(customUrl)}" target="_blank" rel="noopener noreferrer" class="${btnCls}"><span>${escapeHtml(customLabel)}</span></a>`);
+      }
+      if (scoreUrl) {
+        footerBtns.push(`                <a href="${escapeHtml(scoreUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>樂譜雲端</span></a>`);
+      }
+      if (ytUrl) {
+        footerBtns.push(`                <a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>播放清單</span></a>`);
+      }
+      if (addLeave) {
+        footerBtns.push(`                <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>請假表單</span></a>`);
+      }
+      if (addVenue) {
+        footerBtns.push(`                <a href="https://forms.gle/usFL5paY3AHnzxdS8" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg><span>借場表單</span></a>`);
+      }
+
+      const footerHtml = footerBtns.length
+        ? `\n              <div class="card-footer">\n${footerBtns.join('\n')}\n              </div>`
+        : '';
+
+      const safeBody = escapeHtml(bodyStr).replace(/\n/g, '<br />');
+
+      return `            <article class="${cardCls}" data-cat="${cat}">
+              <div class="card-meta">
+                <span class="${tagCls}">${escapeHtml(badgeStr)}</span>
+                <span>${escapeHtml(dateStr)}</span>
+                <span>${escapeHtml(authorStr)}</span>
+              </div>
+              <h3>${escapeHtml(titleStr)}</h3>
+              <p>${safeBody}</p>${leaveTipHtml}${slotsHtml}${footerHtml}
+            </article>`;
+    }
+
+    function getCleanNoticeListInnerHtml() {
+      const list = document.getElementById('notice-list');
+      if (!list) return '';
+      const clone = list.cloneNode(true);
+      clone.querySelectorAll('.card-admin-bar').forEach(el => el.remove());
+      clone.querySelectorAll('.card').forEach(c => {
+        c.classList.remove('reveal-item', 'is-visible', 'is-settled', 'search-target-flash');
+        c.style.removeProperty('--stagger-delay');
+        if (c.style.display === 'none') c.style.removeProperty('display');
+      });
+      return Array.from(clone.querySelectorAll(':scope > article.card'))
+        .map(el => '            ' + el.outerHTML.trim())
+        .join('\n\n');
+    }
+
+    function copyComposedPostHtml() {
+      const snippet = buildComposedArticleHtml();
+      if (!snippet) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(() => showAdminToast('已複製公告 HTML 程式碼'));
+      } else {
+        prompt('請手動複製下方公告 HTML：', snippet);
+      }
+    }
+
+    async function publishPost(syncToGithub) {
+      const snippet = buildComposedArticleHtml();
+      if (!snippet) return;
+      const list = document.getElementById('notice-list');
+      if (!list) return;
+
+      const temp = document.createElement('div');
+      temp.innerHTML = snippet.trim();
+      const newCard = temp.firstElementChild;
+      list.prepend(newCard);
+      attachAdminControlsToCards();
+      _searchIndexCache = null;
+
+      // 切換回「全部」篩選以立即看到新貼文
+      const allBtn = document.querySelector('#view-home .filter-pill');
+      if (allBtn) filterNotices('all', allBtn);
+
+      closePostModal();
+      focusSearchTarget(newCard);
+
+      if (syncToGithub) {
+        await syncNoticesToGitHub(true);
+      } else {
+        showAdminToast('已加入本機預覽（可點「同步至全站」或「下載新版 HTML」）');
+      }
+    }
+
+    function openGhSettingsModal() {
+      const cfg = getGhConfig();
+      document.getElementById('gh-owner').value = cfg.owner;
+      document.getElementById('gh-repo').value = cfg.repo;
+      document.getElementById('gh-branch').value = cfg.branch;
+      document.getElementById('gh-path').value = cfg.path;
+      document.getElementById('gh-token').value = cfg.token;
+      document.getElementById('fb-gh-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGhSettingsModal() {
+      document.getElementById('fb-gh-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function saveGhSettings() {
+      const cfg = {
+        owner: (document.getElementById('gh-owner').value || '').trim() || 'jerry960211',
+        repo: (document.getElementById('gh-repo').value || '').trim() || 'NCKU-ORCH',
+        branch: (document.getElementById('gh-branch').value || '').trim() || 'main',
+        path: (document.getElementById('gh-path').value || '').trim() || 'index.html',
+        token: (document.getElementById('gh-token').value || '').trim()
+      };
+      try { localStorage.setItem(GH_CFG_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+      closeGhSettingsModal();
+      showAdminToast('已儲存 GitHub 同步設定');
+    }
+
+    function clearGhSettings() {
+      try { localStorage.removeItem(GH_CFG_STORAGE_KEY); } catch (e) {}
+      document.getElementById('gh-token').value = '';
+      showAdminToast('已清除本機儲存的 Token');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function syncNoticesToGitHub(fromPublish) {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        setSyncStatus('尚未設定 GitHub Token，請先完成一次同步設定，或改點「下載新版 HTML」。', 'error');
+        openGhSettingsModal();
+        return;
+      }
+
+      const labelEl = document.getElementById('fb-sync-btn-label');
+      if (labelEl) labelEl.textContent = '同步中…';
+      setSyncStatus('正在連線 GitHub 更新全站公告…', 'info');
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+          headers: {
+            'Authorization': `Bearer ${cfg.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!getRes.ok) {
+          throw new Error(`讀取 GitHub 檔案失敗（HTTP ${getRes.status}），請檢查 Repo 與 Token 權限`);
+        }
+        const fileData = await getRes.json();
+        const remoteHtml = base64ToUtf8(fileData.content);
+
+        const startMark = '<!-- NOTICE_ITEMS_START -->';
+        const endMark = '<!-- NOTICE_ITEMS_END -->';
+        const sIdx = remoteHtml.indexOf(startMark);
+        const eIdx = remoteHtml.indexOf(endMark);
+        if (sIdx === -1 || eIdx === -1 || eIdx <= sIdx) {
+          throw new Error('GitHub 上的 index.html 尚未更新為支援同步的版本，請先下載新版 HTML 上傳一次');
+        }
+
+        const newItemsHtml = getCleanNoticeListInnerHtml();
+        const updatedHtml = remoteHtml.slice(0, sIdx + startMark.length) + '\n' + newItemsHtml + '\n' + remoteHtml.slice(eIdx);
+
+        const commitMsg = fromPublish
+          ? `公告更新：${formatTodayZh()}`
+          : `調整公告排序／內容（${formatTodayZh()}）`;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${cfg.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: commitMsg,
+            content: utf8ToBase64(updatedHtml),
+            sha: fileData.sha,
+            branch: cfg.branch
+          })
+        });
+
+        if (!putRes.ok) {
+          throw new Error(`寫入 GitHub 失敗（HTTP ${putRes.status}），請確認 Token 具備 Contents: Read and write 權限`);
+        }
+
+        setSyncStatus('已成功發布至 GitHub！約 30 秒後所有團員即可看到最新公告。', 'ok');
+        showAdminToast('全站同步成功！');
+      } catch (err) {
+        setSyncStatus(err.message || '同步失敗，請稍後再試', 'error');
+        showAdminToast('同步失敗，請查看狀態列訊息');
+      } finally {
+        if (labelEl) labelEl.textContent = '同步至全站';
+      }
+    }
+
+    function exportUpdatedHtml() {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      const body = cloneDoc.querySelector('body');
+      if (body) {
+        body.classList.remove('is-admin-mode');
+        body.style.overflow = '';
+      }
+      cloneDoc.querySelectorAll('.card-admin-bar').forEach(el => el.remove());
+      cloneDoc.querySelectorAll('.fb-modal.open, .search-modal.open').forEach(el => el.classList.remove('open'));
+      const splash = cloneDoc.querySelector('#splash-screen');
+      if (splash) splash.classList.remove('is-hiding');
+      const status = cloneDoc.querySelector('#fb-sync-status');
+      if (status) { status.hidden = true; status.textContent = ''; }
+      const noticeList = cloneDoc.querySelector('#notice-list');
+      if (noticeList) {
+        noticeList.innerHTML = '\n<!-- NOTICE_ITEMS_START -->\n' + getCleanNoticeListInnerHtml() + '\n<!-- NOTICE_ITEMS_END -->\n          ';
+      }
+
+      const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showAdminToast('已下載新版 index.html，上傳覆蓋即可');
+    }
+
   </script>
 
   <script defer src="https://events.vercount.one/js"></script>
