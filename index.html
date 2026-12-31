@@ -6096,66 +6096,70 @@
 
 
     /* =========================================================
-       優化 16：修正手機版「活動檔期選單」與「搜尋結果列表」滾動顫抖（iOS Safari / WebKit 專屬防抖）
+       優化 16（全站防抖重構）：徹底消除手機版活動選單、搜尋結果與全站滾動顫抖
        ========================================================= */
-    /* 1. 活動檔期與篩選列：移除會造成 WebKit 滾動顫抖的 scroll-snap 與捲動層 mask-image，改由獨立觸控軸與 GPU 圖層穩定 */
+    /* 1. 活動檔期與篩選列：恢復 iOS Safari 原生 sticky 合成路徑，移除會引發抖動的 transform / contain / scroll-snap / mask-image */
     .act-switcher-wrap {
-      transform: translate3d(0, 0, 0);
-      -webkit-transform: translate3d(0, 0, 0);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      contain: layout style;
+      transform: none !important;
+      -webkit-transform: none !important;
+      contain: none !important;
+      will-change: auto !important;
     }
 
     .act-switcher,
     .filter-row {
       scroll-snap-type: none !important;
-      touch-action: pan-x !important;
+      touch-action: pan-x pan-y !important;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
       mask-image: none !important;
       -webkit-mask-image: none !important;
-      transform: translateZ(0);
+      transform: none !important;
+      will-change: auto !important;
     }
 
     .act-btn {
       scroll-snap-align: none !important;
     }
 
-    /* 改於非捲動外框右側加上柔和漸層提示（不影響內部橫向捲動合成層） */
     @media (max-width: 767px) {
-      .act-switcher-wrap::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 1px;
-        width: 24px;
-        background: linear-gradient(90deg, rgba(248, 250, 252, 0) 0%, var(--bg) 100%);
-        pointer-events: none;
-        z-index: 2;
+      /* 手機版活動選單與篩選列已具膠囊選中底色，隱藏會引發子像素抖動的滑動底線 */
+      .act-switcher .sliding-indicator,
+      .filter-row .sliding-indicator {
+        display: none !important;
       }
 
-      /* 頂部列滾動時停用微縮放，避免緊貼其下的 sticky 活動列產生 1px 抖動 */
+      /* 頂部列滾動時停用縮放，避免緊貼其下的 sticky 活動列產生 1px 震動 */
       .topbar.is-scrolled .topbar-inner {
         transform: none !important;
       }
+
+      /* 簡化手機版頂部列過渡，避免背景重繪拖慢滾動 */
+      .topbar {
+        transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+      }
+
+      /* 讓 body/main 採用原生自動觸控軸判斷，不強制鎖死 pan-y 以免與橫向元件互相拉扯 */
+      body,
+      main,
+      .view-panel,
+      .res-detail-wrap {
+        touch-action: auto;
+      }
     }
 
-    /* 2. 全站搜尋視窗與搜尋結果列表：消除雙層 backdrop-filter、dvh 動態高度跳動與捲動穿透顫抖 */
+    /* 2. 全站搜尋視窗與搜尋結果列表：鎖定原生捲動層、取消雙層毛玻璃與動態視窗高度跳動 */
     .search-modal {
       overscroll-behavior: contain;
       touch-action: none;
     }
 
     .search-dialog {
-      max-height: min(82svh, 660px);
+      max-height: calc(100% - 24px);
       background: #FFFFFF !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      contain: layout paint;
+      contain: layout style;
     }
 
     .search-modal.open .search-dialog {
@@ -6164,11 +6168,10 @@
 
     .search-results-wrap {
       overscroll-behavior: contain;
-      touch-action: pan-y !important;
+      touch-action: pan-y;
       -webkit-overflow-scrolling: touch;
-      transform: translate3d(0, 0, 0);
-      -webkit-transform: translate3d(0, 0, 0);
-      will-change: scroll-position;
+      transform: none !important;
+      will-change: auto !important;
     }
 
     .search-result-item {
@@ -9383,6 +9386,9 @@
     /* 2. 滑動式分頁指示器（純 transform 驅動） */
     function syncSlidingIndicator(container) {
       if (!container) return;
+      if (window.innerWidth < 768 && (container.classList.contains('act-switcher') || container.classList.contains('filter-row'))) {
+        return;
+      }
       const activeBtn = container.querySelector('.active');
       let indicator = container.querySelector(':scope > .sliding-indicator');
       if (!indicator) {
@@ -9409,25 +9415,41 @@
 
     /* 3. 滾動連動效果（閱讀進度條 + 動態收合導覽列 + 桌機輕微視差） */
     let scrollTicking = false;
+    let _cachedDocH = 0;
+    let _lastDocHTime = 0;
+    let _lastTopbarScrolled = null;
+    let _lastBttVisible = null;
+    function refreshDocHeightCache() {
+      _cachedDocH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      _lastDocHTime = performance.now();
+    }
     function updateScrollEffects() {
       scrollTicking = false;
+      if (document.body.classList.contains('is-modal-locked')) return;
+      const now = performance.now();
+      if (!_cachedDocH || now - _lastDocHTime > 600) {
+        refreshDocHeightCache();
+      }
       const y = window.scrollY || window.pageYOffset || 0;
-      const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      const progress = Math.min(Math.max(y / docH, 0), 1);
+      const progress = Math.min(Math.max(y / _cachedDocH, 0), 1);
 
       const bar = document.getElementById('scroll-progress');
       if (bar) {
-        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        bar.style.transform = `scaleX(${progress.toFixed(3)})`;
       }
 
-      const topbar = document.querySelector('.topbar');
-      if (topbar) {
-        topbar.classList.toggle('is-scrolled', y > 50);
+      const isScrolled = y > 50;
+      if (isScrolled !== _lastTopbarScrolled) {
+        _lastTopbarScrolled = isScrolled;
+        const topbar = document.querySelector('.topbar');
+        if (topbar) topbar.classList.toggle('is-scrolled', isScrolled);
       }
 
-      const bttBtn = document.getElementById('back-to-top-btn');
-      if (bttBtn) {
-        bttBtn.classList.toggle('is-visible', y > 360);
+      const isBttVisible = y > 360;
+      if (isBttVisible !== _lastBttVisible) {
+        _lastBttVisible = isBttVisible;
+        const bttBtn = document.getElementById('back-to-top-btn');
+        if (bttBtn) bttBtn.classList.toggle('is-visible', isBttVisible);
       }
 
       if (!prefersReducedMotion() && window.innerWidth >= 768) {
@@ -9644,7 +9666,9 @@
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        if (!isDragging && !isHovered && groupWidth > 0) {
+        const homeActive = document.getElementById('view-home')?.classList.contains('active');
+        const modalOpen = document.getElementById('search-modal')?.classList.contains('open') || document.body.classList.contains('is-modal-locked');
+        if (!document.hidden && homeActive && !modalOpen && !isDragging && !isHovered && groupWidth > 0) {
           offset = wrapOffset(offset - SPEED * dt);
           render();
         }
@@ -9764,7 +9788,7 @@
             titleLower: title.toLowerCase(),
             searchText: (title + ' ' + body + ' 公告').toLowerCase(),
             action: () => {
-              navigate('home');
+              navigate('home', null, { instant: true });
               const allBtn = document.querySelector('#view-home .filter-pill');
               if (allBtn) filterNotices('all', allBtn);
               setTimeout(() => focusSearchTarget(card), 140);
@@ -9788,7 +9812,7 @@
             titleLower: actTitle.toLowerCase(),
             searchText: (actTitle + ' ' + fullText).toLowerCase(),
             action: () => {
-              navigate('activities', actId);
+              navigate('activities', actId, { instant: true });
               setTimeout(() => focusSearchTarget(panel.querySelector('.card') || panel), 160);
             }
           });
@@ -9808,7 +9832,7 @@
               titleLower: repTitle.toLowerCase(),
               searchText: (repTitle + ' ' + repSub + ' ' + repBadges + ' ' + actTitle + ' 曲目').toLowerCase(),
               action: () => {
-                navigate('activities', actId);
+                navigate('activities', actId, { instant: true });
                 setTimeout(() => focusSearchTarget(rep), 180);
               }
             });
@@ -9828,7 +9852,7 @@
               titleLower: (actTitle + ' ' + phaseTitle).toLowerCase(),
               searchText: (actTitle + ' ' + phaseTitle + ' ' + rowsText + ' 寒訓 團練 排程').toLowerCase(),
               action: () => {
-                navigate('activities', actId);
+                navigate('activities', actId, { instant: true });
                 setTimeout(() => focusSearchTarget(pg), 180);
               }
             });
@@ -9846,7 +9870,7 @@
             titleLower: scTitle.toLowerCase(),
             searchText: (scTitle + ' ' + actTitle + ' 座位圖 位置').toLowerCase(),
             action: () => {
-              navigate('activities', actId);
+              navigate('activities', actId, { instant: true });
               setTimeout(() => focusSearchTarget(sc), 180);
             }
           });
@@ -9868,7 +9892,7 @@
             titleLower: fullTitle.toLowerCase(),
             searchText: (title + ' ' + detail + ' ' + tags + ' 行事曆 團練').toLowerCase(),
             action: () => {
-              navigate('calendar');
+              navigate('calendar', null, { instant: true });
               const allBtn = document.querySelector('#view-calendar .filter-pill');
               if (allBtn) filterCalendar('all', allBtn);
               setTimeout(() => focusSearchTarget(row), 160);
@@ -9890,7 +9914,7 @@
             titleLower: title.toLowerCase(),
             searchText: (title + ' ' + body + ' 請假 出缺勤 規範').toLowerCase(),
             action: () => {
-              navigate('rules');
+              navigate('rules', null, { instant: true });
               box.open = true;
               setTimeout(() => focusSearchTarget(box), 160);
             }
@@ -9913,7 +9937,7 @@
             titleLower: (name + ' ' + tags).toLowerCase(),
             searchText: (name + ' ' + tags + ' ' + info + ' ' + bio + ' 指揮 老師').toLowerCase(),
             action: () => {
-              navigate('resources');
+              navigate('resources', null, { instant: true });
               openResourceCategory('conductors', false);
               setTimeout(() => focusSearchTarget(card), 180);
             }
@@ -9941,7 +9965,7 @@
               titleLower: title.toLowerCase(),
               searchText: (title + ' ' + desc + ' ' + label).toLowerCase(),
               action: () => {
-                navigate('resources');
+                navigate('resources', null, { instant: true });
                 openResourceCategory(key, false);
                 setTimeout(() => focusSearchTarget(linkCard), 180);
               }
@@ -9964,7 +9988,7 @@
           titleLower: (c.title || '').toLowerCase(),
           searchText: `${c.title || ''} ${meta} ${c.summary || ''} ${c.regionLabel || ''} 音樂會 演出 購票`.toLowerCase(),
           action: () => {
-            navigate('resources');
+            navigate('resources', null, { instant: true });
             openResourceCategory('concerts', false);
             setTimeout(() => {
               const list = document.getElementById('concert-list');
@@ -9986,6 +10010,31 @@
       setTimeout(() => el.classList.remove('search-target-flash'), 2400);
     }
 
+    let _savedModalScrollY = 0;
+    function lockBodyForModal() {
+      if (document.body.classList.contains('is-modal-locked')) return;
+      _savedModalScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.classList.add('is-modal-locked');
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${_savedModalScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    }
+
+    function unlockBodyForModal(restoreScroll = true) {
+      if (!document.body.classList.contains('is-modal-locked')) return;
+      document.body.classList.remove('is-modal-locked');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      if (restoreScroll) {
+        window.scrollTo({ top: _savedModalScrollY, behavior: 'auto' });
+      }
+    }
+
     function openSearchModal() {
       if (typeof closeDrawer === 'function') closeDrawer();
       const modal = document.getElementById('search-modal');
@@ -9993,17 +10042,19 @@
       if (!modal || !input) return;
       _searchIndexCache = buildSearchIndex();
       _searchActiveIdx = -1;
+      lockBodyForModal();
       modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
       handleSearchInput(input.value);
-      setTimeout(() => input.focus(), 60);
+      setTimeout(() => input.focus(), 80);
     }
 
-    function closeSearchModal() {
+    function closeSearchModal(restoreScroll = true) {
       const modal = document.getElementById('search-modal');
       if (!modal || !modal.classList.contains('open')) return;
+      const input = document.getElementById('search-input');
+      if (input && document.activeElement === input) input.blur();
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      unlockBodyForModal(restoreScroll);
       _searchActiveIdx = -1;
     }
 
@@ -10100,19 +10151,28 @@
           ${item.snippet ? `<div class="search-result-snippet">${highlightTerms(item.snippet, allHighlightTerms)}</div>` : ''}
         `;
         btn.addEventListener('click', () => {
-          closeSearchModal();
+          closeSearchModal(false);
           item.action();
         });
         listEl.appendChild(btn);
       });
     }
 
-    document.querySelector('.search-results-wrap')?.addEventListener('touchstart', () => {
-      const input = document.getElementById('search-input');
-      if (input && document.activeElement === input) {
-        input.blur();
-      }
-    }, { passive: true });
+    (function initSearchResultsBlurOnDrag() {
+      const wrap = document.querySelector('.search-results-wrap');
+      if (!wrap) return;
+      let startY = 0;
+      wrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startY = e.touches[0].clientY;
+      }, { passive: true });
+      wrap.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+        if (Math.abs(e.touches[0].clientY - startY) > 16) {
+          const input = document.getElementById('search-input');
+          if (input && document.activeElement === input) input.blur();
+        }
+      }, { passive: true });
+    })();
 
     document.getElementById('search-input')?.addEventListener('keydown', (e) => {
       const btns = document.querySelectorAll('#search-result-list .search-result-item');
@@ -10435,20 +10495,40 @@
         }
       }
 
+      let _moveBound = false;
+      function handleDocTouchMove(e) {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        onDragMove(t.clientX, t.clientY, e);
+        if (state === 'idle') unbindDocTouchMove();
+      }
+
+      function bindDocTouchMove() {
+        if (_moveBound) return;
+        _moveBound = true;
+        document.addEventListener('touchmove', handleDocTouchMove, { passive: false });
+      }
+
+      function unbindDocTouchMove() {
+        if (!_moveBound) return;
+        _moveBound = false;
+        document.removeEventListener('touchmove', handleDocTouchMove, { passive: false });
+      }
+
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
         onDragStart(t.clientX, t.clientY, e.target);
+        if (state === 'tracking') bindDocTouchMove();
       }, { passive: true });
 
-      document.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1) return;
-        const t = e.touches[0];
-        onDragMove(t.clientX, t.clientY, e);
-      }, { passive: false });
+      function handleDocTouchEnd() {
+        unbindDocTouchMove();
+        onDragEnd();
+      }
 
-      document.addEventListener('touchend', onDragEnd, { passive: true });
-      document.addEventListener('touchcancel', onDragEnd, { passive: true });
+      document.addEventListener('touchend', handleDocTouchEnd, { passive: true });
+      document.addEventListener('touchcancel', handleDocTouchEnd, { passive: true });
     })();
 
     // =========================================================
@@ -10640,17 +10720,41 @@
         return false;
       }
 
-      function updateLiquidGlassContrast() {
-        nav.classList.toggle('is-on-dark', checkOverDark(nav));
+      let _lgTicking = false;
+      let _lgLastRun = 0;
+      let _lastNavDark = null;
+      let _lastBttDark = null;
+
+      function runLiquidGlassContrast() {
+        _lgTicking = false;
+        if (window.innerWidth >= 768 || document.body.classList.contains('is-modal-locked')) return;
+        const now = performance.now();
+        if (now - _lgLastRun < 110) return;
+        _lgLastRun = now;
+        const navDark = checkOverDark(nav);
+        if (navDark !== _lastNavDark) {
+          _lastNavDark = navDark;
+          nav.classList.toggle('is-on-dark', navDark);
+        }
         if (bttBtn) {
-          bttBtn.classList.toggle('is-on-dark', checkOverDark(bttBtn));
+          const bttDark = checkOverDark(bttBtn);
+          if (bttDark !== _lastBttDark) {
+            _lastBttDark = bttDark;
+            bttBtn.classList.toggle('is-on-dark', bttDark);
+          }
         }
       }
 
+      function updateLiquidGlassContrast() {
+        if (_lgTicking) return;
+        _lgTicking = true;
+        requestAnimationFrame(runLiquidGlassContrast);
+      }
+
       window.addEventListener('scroll', updateLiquidGlassContrast, { passive: true });
-      window.addEventListener('resize', updateLiquidGlassContrast, { passive: true });
-      window.updateLiquidGlassContrast = updateLiquidGlassContrast;
-      requestAnimationFrame(updateLiquidGlassContrast);
+      window.addEventListener('resize', () => { _lgLastRun = 0; updateLiquidGlassContrast(); }, { passive: true });
+      window.updateLiquidGlassContrast = () => { _lgLastRun = 0; updateLiquidGlassContrast(); };
+      requestAnimationFrame(runLiquidGlassContrast);
     })();
   
     // =========================================================
