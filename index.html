@@ -5001,6 +5001,194 @@
       }
     }
 
+
+    /* =========================================================
+       優化 10：克制高質感微互動動態（純 transform / opacity 驅動・支援減少動態）
+       ========================================================= */
+    /* 1. 分頁與子頁面柔和物理進場 */
+    .view-panel.active,
+    .act-panel.active,
+    .res-subpanel.active,
+    .res-detail-wrap.active {
+      animation: pageSoftEnter 0.3s var(--ease-physics) both;
+    }
+
+    @keyframes pageSoftEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* 2. 主按鈕與置頂磚柔和光澤掃過（Subtle Sheen） */
+    .btn-primary,
+    .btn-danger,
+    .quick-tile.highlight {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after,
+    .btn-danger::after,
+    .quick-tile.highlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+      transform: translate3d(-120%, 0, 0);
+      transition: transform 0.65s var(--ease-physics);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover::after,
+      .btn-danger:hover::after,
+      .quick-tile.highlight:hover::after {
+        transform: translate3d(120%, 0, 0);
+      }
+    }
+
+    /* 3. 圖示與箭頭微動回饋（Icon & Arrow Micro-Nudge） */
+    .res-cat-icon,
+    .res-cat-arrow,
+    .link-icon-badge,
+    .link-go,
+    .quick-tile .ico,
+    .drawer-nav-item,
+    .drawer-tag {
+      transition: transform 0.28s var(--ease-physics), color 0.2s ease, background-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .res-cat-btn:hover .res-cat-icon {
+        transform: scale(1.07) rotate(-2.5deg);
+      }
+      .res-cat-btn:hover .res-cat-arrow {
+        transform: translate3d(4px, 0, 0);
+      }
+      .link-card:hover .link-icon-badge {
+        transform: scale(1.06);
+      }
+      .link-card:hover .link-go {
+        transform: translate3d(3px, 0, 0);
+      }
+      .quick-tile:hover .ico {
+        transform: translate3d(0, -2px, 0) scale(1.08);
+      }
+      .drawer-nav-item:hover {
+        transform: translate3d(3px, 0, 0);
+      }
+      .drawer-nav-item:hover .drawer-tag {
+        background: var(--brand-soft);
+        color: var(--brand);
+        transform: translate3d(2px, -1px, 0);
+      }
+      .stat-item:hover,
+      .repertoire-item:hover,
+      .schedule-row:hover,
+      .text-cal-row:hover {
+        border-color: rgba(26, 43, 76, 0.16);
+        transform: translate3d(0, -1.5px, 0);
+      }
+    }
+
+    .stat-item,
+    .repertoire-item,
+    .schedule-row,
+    .text-cal-row {
+      transition: transform 0.24s var(--ease-physics), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+
+    /* 4. 狀態綠點與跑馬燈亮點柔和呼吸脈動 */
+    .live-dot,
+    .marquee-dot {
+      animation: softPulseDot 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softPulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 0.72;
+      }
+    }
+
+    /* 5. 右上角側滑選單項目交錯滑入 */
+    .drawer .linktree-hero,
+    .drawer .drawer-nav-item {
+      opacity: 0;
+      transform: translate3d(14px, 0, 0);
+      transition:
+        opacity 0.32s var(--ease-physics),
+        transform 0.36s var(--ease-physics),
+        background-color 0.18s ease,
+        color 0.18s ease;
+    }
+
+    .drawer.open .linktree-hero { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 40ms; }
+    .drawer.open .drawer-nav-item:nth-of-type(1) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 75ms; }
+    .drawer.open .drawer-nav-item:nth-of-type(2) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 105ms; }
+    .drawer.open .drawer-nav-item:nth-of-type(3) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 135ms; }
+    .drawer.open .drawer-nav-item:nth-of-type(4) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 165ms; }
+    .drawer.open .drawer-nav-item:nth-of-type(5) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 195ms; }
+
+    /* 6. 摺疊規範與曲目介紹展開時內容柔和淡入 */
+    details.rule-box[open] .rule-content,
+    details.prog-details[open] .prog-details-body,
+    details.conductor-timeline-box[open] .conductor-timeline {
+      animation: pageSoftEnter 0.28s var(--ease-physics) both;
+    }
+
+    /* 7. 頂部按鈕與藥丸點擊觸覺微縮 */
+    .filter-pill,
+    .act-btn,
+    .menu-btn,
+    .close-btn,
+    .desktop-nav-btn {
+      transition: transform 0.18s var(--ease-physics), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-pill:active,
+    .act-btn:active,
+    .menu-btn:active,
+    .close-btn:active,
+    .desktop-nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 8. 尊重系統減少動態偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .view-panel.active,
+      .act-panel.active,
+      .res-subpanel.active,
+      .res-detail-wrap.active,
+      details.rule-box[open] .rule-content,
+      details.prog-details[open] .prog-details-body,
+      details.conductor-timeline-box[open] .conductor-timeline,
+      .live-dot,
+      .marquee-dot {
+        animation: none !important;
+      }
+      .drawer .linktree-hero,
+      .drawer .drawer-nav-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .btn-primary::after,
+      .btn-danger::after,
+      .quick-tile.highlight::after {
+        display: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -5126,10 +5314,6 @@
 
       <div class="drawer-group">
         <div class="drawer-group-label">社團官方連結</div>
-        <a class="drawer-nav-item" href="https://drive.google.com/file/d/1OUp2t7T1P8qcdmqzr4ie3LxayrJ9_HRh/view" target="_blank" rel="noopener noreferrer">
-          <span class="drawer-item-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg><span>冬成節目冊</span></span>
-          <span class="drawer-tag">↗</span>
-        </a>
         <a class="drawer-nav-item" href="https://www.facebook.com/nckuorch" target="_blank" rel="noopener noreferrer">
           <span class="drawer-item-left"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.08 24 18.09 24 12.07z"/></svg><span>Facebook 粉絲專頁</span></span>
           <span class="drawer-tag">↗</span>
@@ -5146,6 +5330,10 @@
           <span class="drawer-item-left"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube 官方頻道</span></span>
           <span class="drawer-tag">↗</span>
         </a>
+        <a class="drawer-nav-item" href="https://drive.google.com/file/d/1OUp2t7T1P8qcdmqzr4ie3LxayrJ9_HRh/view" target="_blank" rel="noopener noreferrer">
+          <span class="drawer-item-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg><span>冬成節目冊</span></span>
+          <span class="drawer-tag">↗</span>
+        </a>
       </div>
     </div>
 
@@ -5158,10 +5346,10 @@
   </aside>
 
 
-  <!-- 右滑返回公告浮動提示膠囊 -->
+  <!-- 右滑返回上一頁浮動提示膠囊 -->
   <div id="swipe-back-pill" class="swipe-back-pill" aria-hidden="true">
     <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    <span id="swipe-back-pill-text">右滑返回公告</span>
+    <span id="swipe-back-pill-text">右滑返回上一頁</span>
   </div>
 
   <!-- 全站即時搜尋視窗 -->
@@ -7147,7 +7335,106 @@
       document.body.style.overflow = '';
     }
 
+    const _navHistory = [];
+    const _navViewLabels = {
+      home: '公告',
+      calendar: '行事曆',
+      activities: '活動檔期',
+      rules: '請假規範',
+      wishlist: '曲目許願池',
+      resources: '其他資訊'
+    };
+
+    function getCurrentNavState() {
+      const curPanel = document.querySelector('.view-panel.active');
+      const viewId = curPanel ? curPanel.id.replace('view-', '') : 'home';
+      let actId = null;
+      let resCat = null;
+      if (viewId === 'activities') {
+        const actPanel = document.querySelector('#view-activities .act-panel.active');
+        actId = actPanel ? actPanel.id.replace('act-', '') : 'competition';
+      } else if (viewId === 'resources') {
+        const detail = document.getElementById('res-detail');
+        if (detail && detail.classList.contains('active')) {
+          const sub = detail.querySelector('.res-subpanel.active');
+          resCat = sub ? sub.id.replace('res-sub-', '') : null;
+        }
+      }
+      return {
+        viewId,
+        actId,
+        resCat,
+        scrollY: window.scrollY || window.pageYOffset || 0
+      };
+    }
+
+    function getNavStateLabel(st) {
+      if (!st) return '上一頁';
+      if (st.viewId === 'resources' && st.resCat) {
+        const h2 = document.querySelector(`#res-sub-${st.resCat} .section-head h2`);
+        if (h2 && h2.textContent.trim()) return h2.textContent.trim();
+      }
+      return _navViewLabels[st.viewId] || '上一頁';
+    }
+
+    function isSameNavState(a, b) {
+      if (!a || !b) return false;
+      return a.viewId === b.viewId && (a.actId || null) === (b.actId || null) && (a.resCat || null) === (b.resCat || null);
+    }
+
+    function pushNavHistory(prevState) {
+      if (!prevState) return;
+      const last = _navHistory[_navHistory.length - 1];
+      if (last && isSameNavState(last, prevState)) return;
+      _navHistory.push(prevState);
+      if (_navHistory.length > 25) _navHistory.shift();
+    }
+
+    function getPreviousNavState() {
+      if (_navHistory.length > 0) {
+        return _navHistory[_navHistory.length - 1];
+      }
+      const cur = getCurrentNavState();
+      if (cur.viewId === 'resources' && cur.resCat) {
+        return { viewId: 'resources', actId: null, resCat: null, scrollY: 0 };
+      }
+      if (cur.viewId !== 'home') {
+        return { viewId: 'home', actId: null, resCat: null, scrollY: 0 };
+      }
+      return null;
+    }
+
+    function restoreNavState(targetState, opts = {}) {
+      if (!targetState) return;
+      if (_navHistory.length > 0 && isSameNavState(_navHistory[_navHistory.length - 1], targetState)) {
+        _navHistory.pop();
+      }
+      const scrollY = typeof targetState.scrollY === 'number' ? targetState.scrollY : 0;
+      if (targetState.viewId === 'resources' && targetState.resCat) {
+        navigate('resources', null, { instant: true, skipHistory: true, keepResDetail: true });
+        openResourceCategory(targetState.resCat, false, { skipHistory: true });
+        if (scrollY > 0) {
+          requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: 'auto' }));
+        }
+      } else {
+        navigate(targetState.viewId, targetState.actId, { instant: opts.instant !== false, skipHistory: true });
+        if (scrollY > 0) {
+          requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: 'auto' }));
+        }
+      }
+    }
+
     function navigate(viewId, actId, opts = {}) {
+      const prevState = getCurrentNavState();
+      const nextState = {
+        viewId,
+        actId: viewId === 'activities' ? (actId || 'competition') : null,
+        resCat: null
+      };
+      if (!opts.skipHistory && !isSameNavState(prevState, nextState)) {
+        pushNavHistory(prevState);
+      }
+
       document.querySelectorAll('.view-panel').forEach(p => {
         p.classList.toggle('active', p.id === 'view-' + viewId);
       });
@@ -7171,8 +7458,8 @@
       if (viewId === 'activities') {
         switchActivity(actId || 'competition', false);
       }
-      if (viewId === 'resources') {
-        backToResourceHub(false);
+      if (viewId === 'resources' && !opts.keepResDetail) {
+        backToResourceHub(false, { skipHistory: true });
       }
 
       const hashTarget = (viewId === 'activities' && actId) ? 'activities-' + actId : viewId;
@@ -7630,10 +7917,16 @@
     });
 
 
-    function openResourceCategory(catKey, scrollTop = true) {
+    function openResourceCategory(catKey, scrollTop = true, opts = {}) {
       const hub = document.getElementById('res-hub');
       const detail = document.getElementById('res-detail');
       if (!hub || !detail) return;
+      if (!opts.skipHistory) {
+        const prevState = getCurrentNavState();
+        if (prevState.viewId === 'resources' && prevState.resCat !== catKey) {
+          pushNavHistory(prevState);
+        }
+      }
       hub.style.display = 'none';
       detail.classList.add('active');
       document.querySelectorAll('.res-subpanel').forEach(p => {
@@ -7654,12 +7947,21 @@
       });
     }
 
-    function backToResourceHub(scrollTop = true) {
+    function backToResourceHub(scrollTop = true, opts = {}) {
       const hub = document.getElementById('res-hub');
       const detail = document.getElementById('res-detail');
       if (!hub || !detail) return;
+      if (!opts.skipHistory && detail.classList.contains('active')) {
+        const last = _navHistory[_navHistory.length - 1];
+        if (last && last.viewId === 'resources' && !last.resCat) {
+          _navHistory.pop();
+        }
+      }
       detail.classList.remove('active');
       hub.style.display = 'grid';
+      if (history.replaceState && !opts.skipHistory) {
+        history.replaceState(null, '', '#resources');
+      }
       if (scrollTop) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -8432,18 +8734,22 @@
     // =========================================================
     (function initStitchedSwipeBack() {
       const mainEl = document.querySelector('main');
-      const homePanel = document.getElementById('view-home');
       const pill = document.getElementById('swipe-back-pill');
       const pillText = document.getElementById('swipe-back-pill-text');
       const bottomNavPill = document.getElementById('bottom-nav-pill-bg');
-      if (!mainEl || !homePanel || !pill) return;
+      if (!mainEl || !pill) return;
 
       let startX = 0;
       let startY = 0;
       let startTime = 0;
       let currentDx = 0;
       let activePanel = null;
+      let prevPanel = null;
+      let prevState = null;
+      let prevLabel = '上一頁';
+      let isSamePanelBack = false;
       let startNavIdx = 0;
+      let targetNavIdx = 0;
       let state = 'idle'; // 'idle' | 'tracking' | 'swiping' | 'animating'
 
       function getCurrentActiveView() {
@@ -8455,11 +8761,13 @@
         if (document.getElementById('nav-drawer')?.classList.contains('open')) return true;
         if (document.getElementById('search-modal')?.classList.contains('open')) return true;
         if (document.getElementById('lightbox')?.classList.contains('open')) return true;
+        if (document.querySelector('.fb-modal.open')) return true;
         return Boolean(target.closest('.act-switcher, .filter-row, .marquee-viewport, iframe, input, textarea, select'));
       }
 
-      function prepareHomePreview() {
-        homePanel.querySelectorAll('.reveal-item').forEach(el => {
+      function preparePanelPreview(panel) {
+        if (!panel) return;
+        panel.querySelectorAll('.reveal-item').forEach(el => {
           el.classList.add('is-visible', 'is-settled');
         });
       }
@@ -8471,15 +8779,20 @@
           activePanel.style.transition = '';
           activePanel.style.transform = '';
         }
-        homePanel.classList.remove('swipe-underlay-home');
-        homePanel.style.transition = '';
-        homePanel.style.transform = '';
-        homePanel.style.removeProperty('--swipe-dim');
+        if (prevPanel) {
+          prevPanel.classList.remove('swipe-underlay-home');
+          prevPanel.style.transition = '';
+          prevPanel.style.transform = '';
+          prevPanel.style.removeProperty('--swipe-dim');
+        }
         pill.style.opacity = '0';
         pill.style.transform = 'translate3d(-24px, -50%, 0) scale(0.92)';
         pill.classList.remove('is-ready');
         if (bottomNavPill) bottomNavPill.style.transition = '';
         activePanel = null;
+        prevPanel = null;
+        prevState = null;
+        isSamePanelBack = false;
         currentDx = 0;
         state = 'idle';
       }
@@ -8487,48 +8800,63 @@
       function onDragStart(clientX, clientY, target) {
         if (state !== 'idle') return;
         const cur = getCurrentActiveView();
-        if (!cur || cur.id === 'view-home') return;
+        if (!cur) return;
         if (isBlockedTarget(target)) return;
+
+        const targetPrev = getPreviousNavState();
+        if (!targetPrev) return;
+
+        const candidatePrevPanel = document.getElementById('view-' + targetPrev.viewId);
+        if (!candidatePrevPanel) return;
 
         startX = clientX;
         startY = clientY;
         startTime = performance.now();
         currentDx = 0;
         activePanel = cur;
+        prevState = targetPrev;
+        prevLabel = getNavStateLabel(targetPrev);
+        isSamePanelBack = (candidatePrevPanel === cur);
+        prevPanel = isSamePanelBack ? null : candidatePrevPanel;
+
         const bnavBtns = Array.from(document.querySelectorAll('.bottom-nav-item'));
         const curViewId = cur.id.replace('view-', '');
         startNavIdx = Math.max(0, bnavBtns.findIndex(b => b.dataset.bnav === curViewId));
+        targetNavIdx = Math.max(0, bnavBtns.findIndex(b => b.dataset.bnav === targetPrev.viewId));
         state = 'tracking';
       }
 
       function onDragMove(clientX, clientY, rawEvent) {
         if (state !== 'tracking' && state !== 'swiping') return;
-        if (!activePanel) return;
+        if (!activePanel || !prevState) return;
 
         const dx = clientX - startX;
         const dy = clientY - startY;
 
         if (state === 'tracking') {
-          // 垂直捲動優先放行
           if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
             state = 'idle';
             activePanel = null;
+            prevPanel = null;
+            prevState = null;
             return;
           }
-          // 往左滑不觸發返回
           if (dx < -10) {
             state = 'idle';
             activePanel = null;
+            prevPanel = null;
+            prevState = null;
             return;
           }
-          // 確認為從左往右滑動：立即鎖定進入 FB 雙頁拼接模式
           if (dx > 12 && dx > Math.abs(dy) * 1.15) {
             state = 'swiping';
-            prepareHomePreview();
             mainEl.classList.add('is-swiping-back');
             activePanel.classList.add('swipe-active-page');
-            homePanel.classList.add('swipe-underlay-home');
-            if (bottomNavPill) bottomNavPill.style.transition = 'none';
+            if (prevPanel) {
+              preparePanelPreview(prevPanel);
+              prevPanel.classList.add('swipe-underlay-home');
+            }
+            if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'none';
           } else {
             return;
           }
@@ -8540,25 +8868,27 @@
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
 
-          // FB 風格：公告頁（左）與當前頁（右）1:1 無縫左右拼接跟手滑動
-          activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-          homePanel.style.transform = `translate3d(${currentDx - vw}px, 0, 0)`;
-          homePanel.style.setProperty('--swipe-dim', (0.12 * (1 - progress)).toFixed(3));
-
-          // 底部懸浮藥丸同步跟隨滑回「公告」
-          if (bottomNavPill && startNavIdx > 0) {
-            const interpIdx = startNavIdx * (1 - progress);
-            bottomNavPill.style.transform = `translateX(${interpIdx * 100}%)`;
+          if (prevPanel) {
+            // 雙頁無縫左右拼接：上一頁（左）與當前頁（右）1:1 跟手滑動
+            activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
+            prevPanel.style.transform = `translate3d(${currentDx - vw}px, 0, 0)`;
+            prevPanel.style.setProperty('--swipe-dim', (0.12 * (1 - progress)).toFixed(3));
+            if (bottomNavPill) {
+              const interpIdx = startNavIdx + (targetNavIdx - startNavIdx) * progress;
+              bottomNavPill.style.transform = `translateX(${interpIdx * 100}%)`;
+            }
+          } else {
+            // 同分頁子層返回（例如其他資訊子分類返回總覽）
+            activePanel.style.transform = `translate3d(${(currentDx * 0.48).toFixed(1)}px, 0, 0)`;
           }
 
-          // 左側浮動膠囊回饋
-          const ready = progress >= 0.25;
+          const ready = progress >= 0.24;
           const pillAlpha = Math.min(1, progress * 3.6);
           const pillShift = Math.min(20, currentDx * 0.16);
           pill.style.opacity = pillAlpha.toFixed(3);
           pill.style.transform = `translate3d(${pillShift}px, -50%, 0) scale(${ready ? 1.04 : 0.96})`;
           pill.classList.toggle('is-ready', ready);
-          if (pillText) pillText.textContent = ready ? '放開返回公告' : '右滑返回公告';
+          if (pillText) pillText.textContent = ready ? `放開返回${prevLabel}` : `右滑返回${prevLabel}`;
         }
       }
 
@@ -8566,6 +8896,8 @@
         if (state === 'tracking') {
           state = 'idle';
           activePanel = null;
+          prevPanel = null;
+          prevState = null;
           return;
         }
         if (state !== 'swiping' || !activePanel) return;
@@ -8573,38 +8905,40 @@
         state = 'animating';
         const vw = window.innerWidth || 390;
         const elapsed = Math.max(1, performance.now() - startTime);
-        const velocity = currentDx / elapsed; // px/ms
-        const shouldCommit = currentDx >= vw * 0.25 || (velocity > 0.38 && currentDx > 36);
+        const velocity = currentDx / elapsed;
+        const shouldCommit = currentDx >= vw * 0.24 || (velocity > 0.36 && currentDx > 36);
+        const commitTarget = prevState;
 
         const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
         activePanel.style.transition = ease;
-        homePanel.style.transition = ease;
-        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (prevPanel) prevPanel.style.transition = ease;
+        if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
-          homePanel.style.transform = `translate3d(0, 0, 0)`;
-          homePanel.style.setProperty('--swipe-dim', '0');
-          if (bottomNavPill) bottomNavPill.style.transform = 'translateX(0%)';
+          if (prevPanel) {
+            prevPanel.style.transform = `translate3d(0, 0, 0)`;
+            prevPanel.style.setProperty('--swipe-dim', '0');
+          }
+          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translateX(${targetNavIdx * 100}%)`;
           pill.style.opacity = '0';
 
           setTimeout(() => {
             cleanupSwipeStyles();
-            navigate('home', null, { instant: true });
-          }, 320);
+            restoreNavState(commitTarget, { instant: true });
+          }, 310);
         } else {
           activePanel.style.transform = `translate3d(0, 0, 0)`;
-          homePanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
-          if (bottomNavPill) bottomNavPill.style.transform = `translateX(${startNavIdx * 100}%)`;
+          if (prevPanel) prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
+          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translateX(${startNavIdx * 100}%)`;
           pill.style.opacity = '0';
 
           setTimeout(() => {
             cleanupSwipeStyles();
-          }, 320);
+          }, 310);
         }
       }
 
-      // 行動裝置觸控事件（touchmove 設 passive: false 以確保橫向拼接滑動不被系統捲動搶走）
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
