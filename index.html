@@ -3820,41 +3820,6 @@
       pointer-events: none;
     }
 
-    .swipe-back-pill {
-      position: fixed;
-      left: 14px;
-      top: 50%;
-      z-index: 260;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(26, 43, 76, 0.14);
-      color: var(--brand);
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-      pointer-events: none;
-      opacity: 0;
-      transform: translate3d(-24px, -50%, 0) scale(0.92);
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .swipe-back-pill.is-ready {
-      background: linear-gradient(135deg, #243C6B 0%, #1A2B4C 100%);
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 12px 30px rgba(26, 43, 76, 0.34);
-    }
-
-    .swipe-back-pill .ico {
-      width: 15px;
-      height: 15px;
-    }
 
 /* =========================================================
        優化 6：全站即時搜尋按鈕與毛玻璃搜尋視窗
@@ -4166,8 +4131,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .search-modal,
-      .search-dialog,
-      .swipe-back-pill {
+      .search-dialog {
         transition: none !important;
       }
       .search-target-flash {
@@ -5189,9 +5153,271 @@
       }
     }
 
+
+    /* =========================================================
+       優化 11：Apple Liquid Glass 完整光學材質 × 流體交互 × 環境智慧適應
+       ========================================================= */
+    .bottom-nav {
+      --lg-x: 50%;
+      --lg-y: 18%;
+      height: 64px;
+      padding: 5px;
+      border-radius: 999px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background:
+        radial-gradient(120px 68px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.0) 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(241, 246, 253, 0.48) 100%);
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.06);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 16px 38px -8px rgba(15, 23, 42, 0.18),
+        0 4px 12px -2px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 3px rgba(26, 43, 76, 0.09);
+      transition:
+        background 0.32s var(--ease-physics),
+        border-color 0.32s ease,
+        box-shadow 0.32s var(--ease-physics),
+        transform 0.28s var(--ease-physics);
+    }
+
+    /* 外框鏡面邊緣光（Specular Rim）隨手勢角度流動 */
+    .bottom-nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        180px 90px at var(--lg-x) var(--lg-y),
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.42) 45%,
+        rgba(148, 163, 184, 0.18) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* 底部微折射光帶（Lensing Caustic Arc） */
+    .bottom-nav::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 1px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 觸控喚醒：整體玻璃微幅浮起與光澤加強 */
+    .bottom-nav.is-waking {
+      box-shadow:
+        0 20px 44px -8px rgba(15, 23, 42, 0.22),
+        0 6px 16px -2px rgba(26, 43, 76, 0.12),
+        inset 0 2px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 4px rgba(26, 43, 76, 0.10);
+    }
+
+    /* 同心圓角液態玻璃選中水滴（Liquid Glass Lens Droplet） */
+    .bottom-nav-pill-bg {
+      top: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 5);
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 15%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.36) 55%, rgba(26, 43, 76, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 4px 14px -2px rgba(26, 43, 76, 0.16),
+        0 1px 3px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -2px 5px rgba(26, 43, 76, 0.08);
+      transform-origin: center center;
+      transition:
+        transform 0.44s cubic-bezier(0.28, 1.32, 0.48, 1),
+        background 0.24s ease,
+        box-shadow 0.24s ease,
+        border-color 0.24s ease;
+    }
+
+    .lg-pill-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%, rgba(147, 197, 253, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    .lg-pill-rim {
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 -1px 2px rgba(59, 130, 246, 0.12);
+      pointer-events: none;
+    }
+
+    /* 觸控喚醒 & 拖移狀態：透鏡更通透、具折射光暈與微幅放大 */
+    .bottom-nav.is-waking .bottom-nav-pill-bg,
+    .bottom-nav.is-scrubbing .bottom-nav-pill-bg {
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 18%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.22) 58%, rgba(59, 130, 246, 0.10) 100%);
+      backdrop-filter: blur(8px) saturate(220%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(8px) saturate(220%) contrast(1.06) brightness(1.08);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 8px 22px -4px rgba(26, 43, 76, 0.24),
+        0 0 0 1px rgba(255, 255, 255, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 6px rgba(59, 130, 246, 0.18);
+    }
+
+    /* 點擊切換時的流體拉長融合（Morphing） */
+    .bottom-nav.is-morphing .bottom-nav-pill-bg {
+      filter: drop-shadow(0 6px 14px rgba(26, 43, 76, 0.18));
+    }
+
+    .bottom-nav-item.is-lg-hover {
+      color: var(--brand);
+      transform: scale(1.05);
+    }
+
+    /* 環境智慧適應：當 Liquid Glass 浮於深色背景（Hero／Footer）上方時自動切換高對比深色玻璃 */
+    .bottom-nav.is-on-dark {
+      background:
+        radial-gradient(120px 68px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, rgba(22, 35, 62, 0.66) 0%, rgba(15, 23, 42, 0.54) 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 18px 40px -8px rgba(0, 0, 0, 0.42),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.34),
+        inset 0 -1.5px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .bottom-nav.is-on-dark::after {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .bottom-nav.is-on-dark .bottom-nav-pill-bg {
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 15%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 60%, rgba(255, 255, 255, 0.06) 100%);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.28),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .bottom-nav.is-on-dark .bottom-nav-item {
+      color: rgba(226, 232, 240, 0.76);
+    }
+
+    .bottom-nav.is-on-dark .bottom-nav-item.active,
+    .bottom-nav.is-on-dark .bottom-nav-item.is-lg-hover {
+      color: #FFFFFF;
+    }
+
+    /* 回到頂部按鈕同步升級為 Apple Liquid Glass（.glass 標準層級 + 深色背景自適應） */
+    .back-to-top-btn {
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.56) 65%, rgba(226, 232, 240, 0.48) 100%);
+      backdrop-filter: blur(22px) saturate(200%) brightness(1.05);
+      -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.05);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 12px 28px -4px rgba(15, 23, 42, 0.18),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 3px rgba(26, 43, 76, 0.08);
+    }
+
+    .back-to-top-btn.is-on-dark {
+      background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.28) 0%, rgba(20, 33, 61, 0.62) 72%);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      box-shadow:
+        0 14px 30px -4px rgba(0, 0, 0, 0.42),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38);
+    }
+
+    /* 主次操作視覺層級（.glassProminent 著色玻璃光澤） */
+    .btn-primary,
+    .btn-danger {
+      border-radius: 999px;
+      border-top-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 8px 20px -6px rgba(26, 43, 76, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-danger {
+      box-shadow:
+        0 8px 20px -6px rgba(185, 28, 28, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+    }
+
+    /* 無障礙自適應：減少透明度 / 增加對比 / 減少動態效果 */
+    @media (prefers-reduced-transparency: reduce) {
+      .bottom-nav,
+      .back-to-top-btn,
+      .topbar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #FFFFFF !important;
+        border-color: var(--border-strong) !important;
+      }
+      .bottom-nav.is-on-dark,
+      .back-to-top-btn.is-on-dark {
+        background: #1A2B4C !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
+      }
+      .bottom-nav-pill-bg {
+        background: var(--brand-soft) !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .bottom-nav {
+        border: 2px solid var(--brand) !important;
+      }
+      .bottom-nav-pill-bg {
+        border: 1.5px solid var(--brand) !important;
+      }
+      .bottom-nav.is-on-dark {
+        border: 2px solid #FFFFFF !important;
+      }
+    }
+
 </style>
 </head>
 <body>
+  <!-- Apple Liquid Glass 光學折射濾鏡（支援漸進增強） -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="3" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="1.2" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
 
   <!-- =========================================================
        進站封面等候畫面
@@ -5269,7 +5495,7 @@
        手機版底部固定導覽列（5 大核心分頁）
        ========================================================= -->
   <nav class="bottom-nav" aria-label="手機底部主導覽">
-    <div id="bottom-nav-pill-bg" class="bottom-nav-pill-bg" aria-hidden="true"></div>
+    <div id="bottom-nav-pill-bg" class="bottom-nav-pill-bg" aria-hidden="true"><span class="lg-pill-lens"></span><span class="lg-pill-rim"></span></div>
     <button class="bottom-nav-item active" data-bnav="home" onclick="navigate('home')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
       <span>公告</span>
@@ -5345,12 +5571,6 @@
     </div>
   </aside>
 
-
-  <!-- 右滑返回上一頁浮動提示膠囊 -->
-  <div id="swipe-back-pill" class="swipe-back-pill" aria-hidden="true">
-    <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    <span id="swipe-back-pill-text">右滑返回上一頁</span>
-  </div>
 
   <!-- 全站即時搜尋視窗 -->
   <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-input" onclick="if (event.target === this) closeSearchModal()">
@@ -7390,23 +7610,42 @@
       if (_navHistory.length > 25) _navHistory.shift();
     }
 
+    function isTopLevelTabState(st) {
+      if (!st) return false;
+      if (st.viewId === 'home' || st.viewId === 'calendar' || st.viewId === 'activities' || st.viewId === 'rules') {
+        return true;
+      }
+      if (st.viewId === 'resources' && !st.resCat) {
+        return true;
+      }
+      return false;
+    }
+
     function getPreviousNavState() {
+      const cur = getCurrentNavState();
+      // 已經在公告首頁時不觸發右滑返回
+      if (cur.viewId === 'home') return null;
+
+      // 在下方五大標題（行事曆、活動、規範、其他資訊總覽）時，右滑直接回到公告
+      if (isTopLevelTabState(cur)) {
+        return { viewId: 'home', actId: null, resCat: null, scrollY: 0, directHome: true };
+      }
+
+      // 在子頁面（例如「其他資訊」內的各分類）時，右滑回到瀏覽歷史中的上一頁
       if (_navHistory.length > 0) {
         return _navHistory[_navHistory.length - 1];
       }
-      const cur = getCurrentNavState();
       if (cur.viewId === 'resources' && cur.resCat) {
         return { viewId: 'resources', actId: null, resCat: null, scrollY: 0 };
       }
-      if (cur.viewId !== 'home') {
-        return { viewId: 'home', actId: null, resCat: null, scrollY: 0 };
-      }
-      return null;
+      return { viewId: 'home', actId: null, resCat: null, scrollY: 0, directHome: true };
     }
 
     function restoreNavState(targetState, opts = {}) {
       if (!targetState) return;
-      if (_navHistory.length > 0 && isSameNavState(_navHistory[_navHistory.length - 1], targetState)) {
+      if (targetState.directHome) {
+        _navHistory.length = 0;
+      } else if (_navHistory.length > 0 && isSameNavState(_navHistory[_navHistory.length - 1], targetState)) {
         _navHistory.pop();
       }
       const scrollY = typeof targetState.scrollY === 'number' ? targetState.scrollY : 0;
@@ -7472,6 +7711,7 @@
         initScrollReveal(document.getElementById('view-' + viewId));
         syncAllIndicators();
         updateScrollEffects();
+        if (typeof window.updateLiquidGlassContrast === "function") window.updateLiquidGlassContrast();
       });
       if (viewId === 'calendar') { setTimeout(hideCalendarSkeleton, 3200); }
     }
@@ -8734,10 +8974,9 @@
     // =========================================================
     (function initStitchedSwipeBack() {
       const mainEl = document.querySelector('main');
-      const pill = document.getElementById('swipe-back-pill');
-      const pillText = document.getElementById('swipe-back-pill-text');
       const bottomNavPill = document.getElementById('bottom-nav-pill-bg');
-      if (!mainEl || !pill) return;
+      const bottomNavEl = document.querySelector('.bottom-nav');
+      if (!mainEl) return;
 
       let startX = 0;
       let startY = 0;
@@ -8746,7 +8985,6 @@
       let activePanel = null;
       let prevPanel = null;
       let prevState = null;
-      let prevLabel = '上一頁';
       let isSamePanelBack = false;
       let startNavIdx = 0;
       let targetNavIdx = 0;
@@ -8756,8 +8994,14 @@
         return document.querySelector('.view-panel.active');
       }
 
-      function isBlockedTarget(target) {
+      function isBlockedTarget(target, clientY) {
         if (!target || !target.closest) return true;
+        // 底部 Liquid Glass 導覽列與底部觸控安全緩衝區完全放行，絕不與右滑返回打架
+        if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) return true;
+        if (target.closest('.bottom-nav, .back-to-top-btn')) return true;
+        if (typeof clientY === 'number' && window.innerWidth < 768 && clientY >= (window.innerHeight - 96)) {
+          return true;
+        }
         if (document.getElementById('nav-drawer')?.classList.contains('open')) return true;
         if (document.getElementById('search-modal')?.classList.contains('open')) return true;
         if (document.getElementById('lightbox')?.classList.contains('open')) return true;
@@ -8785,9 +9029,6 @@
           prevPanel.style.transform = '';
           prevPanel.style.removeProperty('--swipe-dim');
         }
-        pill.style.opacity = '0';
-        pill.style.transform = 'translate3d(-24px, -50%, 0) scale(0.92)';
-        pill.classList.remove('is-ready');
         if (bottomNavPill) bottomNavPill.style.transition = '';
         activePanel = null;
         prevPanel = null;
@@ -8801,7 +9042,7 @@
         if (state !== 'idle') return;
         const cur = getCurrentActiveView();
         if (!cur) return;
-        if (isBlockedTarget(target)) return;
+        if (isBlockedTarget(target, clientY)) return;
 
         const targetPrev = getPreviousNavState();
         if (!targetPrev) return;
@@ -8815,7 +9056,6 @@
         currentDx = 0;
         activePanel = cur;
         prevState = targetPrev;
-        prevLabel = getNavStateLabel(targetPrev);
         isSamePanelBack = (candidatePrevPanel === cur);
         prevPanel = isSamePanelBack ? null : candidatePrevPanel;
 
@@ -8829,6 +9069,10 @@
       function onDragMove(clientX, clientY, rawEvent) {
         if (state !== 'tracking' && state !== 'swiping') return;
         if (!activePanel || !prevState) return;
+        if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) {
+          cleanupSwipeStyles();
+          return;
+        }
 
         const dx = clientX - startX;
         const dy = clientY - startY;
@@ -8848,7 +9092,7 @@
             prevState = null;
             return;
           }
-          if (dx > 12 && dx > Math.abs(dy) * 1.15) {
+          if (dx > 14 && dx > Math.abs(dy) * 1.2) {
             state = 'swiping';
             mainEl.classList.add('is-swiping-back');
             activePanel.classList.add('swipe-active-page');
@@ -8869,26 +9113,16 @@
           const progress = currentDx / vw;
 
           if (prevPanel) {
-            // 雙頁無縫左右拼接：上一頁（左）與當前頁（右）1:1 跟手滑動
             activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
             prevPanel.style.transform = `translate3d(${currentDx - vw}px, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', (0.12 * (1 - progress)).toFixed(3));
             if (bottomNavPill) {
               const interpIdx = startNavIdx + (targetNavIdx - startNavIdx) * progress;
-              bottomNavPill.style.transform = `translateX(${interpIdx * 100}%)`;
+              bottomNavPill.style.transform = `translate3d(${interpIdx * 100}%, 0, 0)`;
             }
           } else {
-            // 同分頁子層返回（例如其他資訊子分類返回總覽）
             activePanel.style.transform = `translate3d(${(currentDx * 0.48).toFixed(1)}px, 0, 0)`;
           }
-
-          const ready = progress >= 0.24;
-          const pillAlpha = Math.min(1, progress * 3.6);
-          const pillShift = Math.min(20, currentDx * 0.16);
-          pill.style.opacity = pillAlpha.toFixed(3);
-          pill.style.transform = `translate3d(${pillShift}px, -50%, 0) scale(${ready ? 1.04 : 0.96})`;
-          pill.classList.toggle('is-ready', ready);
-          if (pillText) pillText.textContent = ready ? `放開返回${prevLabel}` : `右滑返回${prevLabel}`;
         }
       }
 
@@ -8912,7 +9146,7 @@
         const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
         activePanel.style.transition = ease;
         if (prevPanel) prevPanel.style.transition = ease;
-        if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
@@ -8920,8 +9154,7 @@
             prevPanel.style.transform = `translate3d(0, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', '0');
           }
-          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translateX(${targetNavIdx * 100}%)`;
-          pill.style.opacity = '0';
+          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translate3d(${targetNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
             cleanupSwipeStyles();
@@ -8930,8 +9163,7 @@
         } else {
           activePanel.style.transform = `translate3d(0, 0, 0)`;
           if (prevPanel) prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
-          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translateX(${startNavIdx * 100}%)`;
-          pill.style.opacity = '0';
+          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
             cleanupSwipeStyles();
@@ -8953,6 +9185,208 @@
 
       document.addEventListener('touchend', onDragEnd, { passive: true });
       document.addEventListener('touchcancel', onDragEnd, { passive: true });
+    })();
+
+    // =========================================================
+    // Apple Liquid Glass 互動物理引擎：
+    // 觸控喚醒・流體拖移選頁（與右滑返回完全隔離）・動態光影流動・環境明暗自適應
+    // =========================================================
+    (function initAppleLiquidGlass() {
+      const nav = document.querySelector('.bottom-nav');
+      const pill = document.getElementById('bottom-nav-pill-bg');
+      const bttBtn = document.getElementById('back-to-top-btn');
+      if (!nav || !pill) return;
+
+      const items = Array.from(nav.querySelectorAll('.bottom-nav-item'));
+      const count = items.length;
+      let isPointerDown = false;
+      let isScrubbing = false;
+      let startX = 0;
+      let lastX = 0;
+      let lastHoverIdx = -1;
+      let suppressNextClick = false;
+      let morphTimer = null;
+
+      function getActiveIdx() {
+        const idx = items.findIndex(b => b.classList.contains('active'));
+        return idx >= 0 ? idx : 0;
+      }
+
+      function setSpecularCoords(clientX, clientY) {
+        const rect = nav.getBoundingClientRect();
+        if (!rect.width) return;
+        const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+        nav.style.setProperty('--lg-x', px.toFixed(1) + '%');
+        nav.style.setProperty('--lg-y', py.toFixed(1) + '%');
+      }
+
+      function triggerHaptic() {
+        try {
+          if (navigator.vibrate) navigator.vibrate(8);
+        } catch (e) {}
+      }
+
+      function updateHoverVisual(idx) {
+        items.forEach((btn, i) => btn.classList.toggle('is-lg-hover', i === idx));
+      }
+
+      function clearHoverVisual() {
+        items.forEach(btn => btn.classList.remove('is-lg-hover'));
+      }
+
+      function positionPillAtRatio(ratio, velocityX) {
+        const clamped = Math.max(0, Math.min(count - 1, ratio));
+        const stretch = Math.min(0.16, Math.abs(velocityX || 0) * 0.008);
+        const sx = (1.06 + stretch).toFixed(3);
+        const sy = (1.10 - stretch * 0.45).toFixed(3);
+        pill.style.transform = `translate3d(${(clamped * 100).toFixed(2)}%, 0, 0) scale(${sx}, ${sy})`;
+      }
+
+      function onStart(clientX, clientY) {
+        isPointerDown = true;
+        isScrubbing = false;
+        startX = clientX;
+        lastX = clientX;
+        lastHoverIdx = getActiveIdx();
+        nav.classList.add('is-waking');
+        setSpecularCoords(clientX, clientY);
+      }
+
+      function onMove(clientX, clientY, rawEvent) {
+        if (!isPointerDown) return;
+        const dx = clientX - startX;
+        const vx = clientX - lastX;
+        lastX = clientX;
+        setSpecularCoords(clientX, clientY);
+
+        if (!isScrubbing && Math.abs(dx) > 7) {
+          isScrubbing = true;
+          nav.classList.add('is-scrubbing');
+          pill.style.transition = 'none';
+        }
+
+        if (isScrubbing) {
+          if (rawEvent && rawEvent.cancelable) rawEvent.preventDefault();
+          const rect = nav.getBoundingClientRect();
+          const pad = 5;
+          const innerW = Math.max(1, rect.width - pad * 2);
+          const slotW = innerW / count;
+          const relX = clientX - rect.left - pad;
+          const ratio = (relX / slotW) - 0.5;
+          positionPillAtRatio(ratio, vx);
+
+          const hoverIdx = Math.max(0, Math.min(count - 1, Math.floor(relX / slotW)));
+          if (hoverIdx !== lastHoverIdx) {
+            lastHoverIdx = hoverIdx;
+            updateHoverVisual(hoverIdx);
+            triggerHaptic();
+          }
+        }
+      }
+
+      function onEnd() {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        const wasScrubbing = isScrubbing;
+        isScrubbing = false;
+
+        nav.classList.remove('is-waking', 'is-scrubbing');
+        clearHoverVisual();
+        pill.style.transition = '';
+
+        if (wasScrubbing) {
+          suppressNextClick = true;
+          setTimeout(() => { suppressNextClick = false; }, 120);
+          const targetIdx = lastHoverIdx >= 0 ? lastHoverIdx : getActiveIdx();
+          const targetBtn = items[targetIdx];
+          if (targetBtn) {
+            const viewId = targetBtn.dataset.bnav;
+            const curIdx = getActiveIdx();
+            if (targetIdx !== curIdx && viewId) {
+              navigate(viewId, viewId === 'activities' ? 'competition' : null);
+            } else {
+              pill.style.transform = `translate3d(${targetIdx * 100}%, 0, 0)`;
+            }
+          }
+        }
+      }
+
+      // 觸控事件（專屬底部 Liquid Glass，阻止冒泡干擾頁面右滑）
+      nav.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        e.stopPropagation();
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY);
+      }, { passive: true });
+
+      nav.addEventListener('touchmove', (e) => {
+        if (!isPointerDown || e.touches.length !== 1) return;
+        e.stopPropagation();
+        const t = e.touches[0];
+        onMove(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      nav.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+        onEnd();
+      }, { passive: true });
+
+      nav.addEventListener('touchcancel', (e) => {
+        e.stopPropagation();
+        onEnd();
+      }, { passive: true });
+
+      // 桌機滑鼠手勢光影跟隨
+      nav.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse') {
+          setSpecularCoords(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      // 點擊切換時的流體拉長變形（Morphing）
+      nav.addEventListener('click', (e) => {
+        if (suppressNextClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        const btn = e.target.closest('.bottom-nav-item');
+        if (!btn) return;
+        if (!prefersReducedMotion()) {
+          nav.classList.add('is-morphing');
+          clearTimeout(morphTimer);
+          morphTimer = setTimeout(() => nav.classList.remove('is-morphing'), 340);
+        }
+      }, true);
+
+      // 環境智慧適應：偵測底部 Liquid Glass 與回到頂部按鈕後方是否為深色區塊（Hero / Footer）
+      function checkOverDark(el) {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return false;
+        const cy = r.top + r.height * 0.5;
+        const darkZones = document.querySelectorAll('.view-panel.active .page-hero, footer');
+        for (const z of darkZones) {
+          const zr = z.getBoundingClientRect();
+          if (zr.height > 0 && cy >= zr.top && cy <= zr.bottom) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function updateLiquidGlassContrast() {
+        nav.classList.toggle('is-on-dark', checkOverDark(nav));
+        if (bttBtn) {
+          bttBtn.classList.toggle('is-on-dark', checkOverDark(bttBtn));
+        }
+      }
+
+      window.addEventListener('scroll', updateLiquidGlassContrast, { passive: true });
+      window.addEventListener('resize', updateLiquidGlassContrast, { passive: true });
+      window.updateLiquidGlassContrast = updateLiquidGlassContrast;
+      requestAnimationFrame(updateLiquidGlassContrast);
     })();
   
     // =========================================================
@@ -10866,7 +11300,7 @@
         // 移除外部擴充套件直接插入 body 尾端的無名浮動 div
         const allowedIds = new Set([
           'splash-screen', 'admin-global-bar', 'drawer-backdrop', 'nav-drawer',
-          'swipe-back-pill', 'search-modal', 'fb-post-modal', 'fb-gh-modal',
+          'search-modal', 'fb-post-modal', 'fb-gh-modal',
           'admin-auth-modal', 'universal-editor-modal', 'admin-toast', 'lightbox', 'back-to-top-btn'
         ]);
         Array.from(body.children).forEach(ch => {
@@ -10886,7 +11320,9 @@
       }
       cloneDoc.querySelectorAll('.sliding-indicator').forEach(el => el.remove());
       const btt = cloneDoc.querySelector('#back-to-top-btn');
-      if (btt) btt.classList.remove('is-visible');
+      if (btt) btt.classList.remove('is-visible', 'is-on-dark');
+      const bnav = cloneDoc.querySelector('.bottom-nav');
+      if (bnav) { bnav.classList.remove('is-on-dark', 'is-waking', 'is-scrubbing', 'is-morphing'); bnav.removeAttribute('style'); }
       const sp = cloneDoc.querySelector('#scroll-progress');
       if (sp) sp.removeAttribute('style');
       const pillBg = cloneDoc.querySelector('#bottom-nav-pill-bg');
