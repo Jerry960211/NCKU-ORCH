@@ -4974,7 +4974,7 @@
     .act-panel.active,
     .res-subpanel.active,
     .res-detail-wrap.active {
-      animation: pageSoftEnter 0.3s var(--ease-physics) both;
+      animation: pageSoftEnter 0.28s var(--ease-physics);
     }
 
     @keyframes pageSoftEnter {
@@ -5872,6 +5872,45 @@
         max-width: 880px;
         margin-left: auto;
         margin-right: auto;
+      }
+    }
+
+
+    /* =========================================================
+       優化 14：手機邊緣右滑修復（解除動畫 transform 鎖定・touch-action: pan-y・視差遮罩）
+               × 電腦版強制隱藏底部藥丸導覽列
+       ========================================================= */
+    @media (max-width: 767px) {
+      body,
+      main,
+      .view-panel,
+      .res-detail-wrap {
+        touch-action: pan-y;
+      }
+    }
+
+    body.is-swipe-locking {
+      overflow: hidden !important;
+      touch-action: none !important;
+    }
+
+    .view-panel.swipe-active-page,
+    .view-panel.swipe-underlay-home,
+    .res-detail-wrap.swipe-sub-active,
+    .res-hub-grid.swipe-sub-underlay {
+      animation: none !important;
+    }
+
+    .swipe-underlay-home::after,
+    .fb-sub-stage .res-hub-grid.swipe-sub-underlay::after {
+      background: rgba(15, 23, 42, var(--swipe-dim, 0.24)) !important;
+      transition: background-color 0.06s linear;
+    }
+
+    /* 電腦版與平板版強制隱藏手機底部 Liquid Glass 藥丸 */
+    @media (min-width: 768px) {
+      .bottom-nav {
+        display: none !important;
       }
     }
 
@@ -9774,6 +9813,12 @@
       const bottomNavEl = document.querySelector('.bottom-nav');
       if (!mainEl) return;
 
+      const EDGE_ZONE_PX = 30;       // 僅當手指從螢幕左側 clientX < 30px 開始才觸發
+      const COMMIT_RATIO = 0.35;     // 滑動超過螢幕寬度 35% 觸發返回
+      const COMMIT_VELOCITY = 0.42;  // 或快速右滑（px/ms）且位移 > 40px 觸發返回
+      const PARALLAX_RATIO = 0.28;   // 底層頁面微幅視差起始偏移（-28% -> 0）
+      const MAX_SCRIM_ALPHA = 0.24;  // 底層陰影遮罩最大透明度（隨進度淡出至 0）
+
       let startX = 0;
       let startY = 0;
       let startTime = 0;
@@ -9794,20 +9839,20 @@
         return document.querySelector('.view-panel.active');
       }
 
-      function isBlockedTarget(target, clientY) {
-        // 僅在手機版啟用右滑返回，與電腦版明確區隔
+      function isBlockedTarget(target, clientX, clientY) {
+        // 僅在手機版啟用右滑返回
         if (window.innerWidth >= 768) return true;
+        // 嚴格邊緣觸發：必須從螢幕左側 30px 內起滑
+        if (typeof clientX !== 'number' || clientX >= EDGE_ZONE_PX) return true;
         if (!target || !target.closest) return true;
         if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) return true;
         if (target.closest('.bottom-nav, .back-to-top-btn')) return true;
-        if (typeof clientY === 'number' && clientY >= (window.innerHeight - 96)) {
-          return true;
-        }
+        if (typeof clientY === 'number' && clientY >= (window.innerHeight - 96)) return true;
         if (document.getElementById('nav-drawer')?.classList.contains('open')) return true;
         if (document.getElementById('search-modal')?.classList.contains('open')) return true;
         if (document.getElementById('lightbox')?.classList.contains('open')) return true;
         if (document.querySelector('.fb-modal.open')) return true;
-        return Boolean(target.closest('.act-switcher, .filter-row, .marquee-viewport, iframe, input, textarea, select'));
+        return Boolean(target.closest('iframe, input, textarea, select'));
       }
 
       function preparePanelPreview(panel, scrollY) {
@@ -9821,17 +9866,20 @@
       }
 
       function cleanupSwipeStyles() {
+        document.body.classList.remove('is-swipe-locking');
         mainEl.classList.remove('is-swiping-back');
         if (footerEl) footerEl.style.visibility = '';
         if (activePanel) {
           activePanel.classList.remove('swipe-active-page', 'fb-fixed-pane');
           activePanel.style.transition = '';
           activePanel.style.transform = '';
+          activePanel.style.animation = '';
         }
         if (prevPanel) {
           prevPanel.classList.remove('swipe-underlay-home', 'fb-fixed-pane');
           prevPanel.style.transition = '';
           prevPanel.style.transform = '';
+          prevPanel.style.animation = '';
           prevPanel.style.removeProperty('--swipe-dim');
         }
         if (resSectionEl) {
@@ -9847,6 +9895,7 @@
           resDetailEl.classList.remove('swipe-sub-active');
           resDetailEl.style.transition = '';
           resDetailEl.style.transform = '';
+          resDetailEl.style.animation = '';
         }
         if (bottomNavPill) bottomNavPill.style.transition = '';
         activePanel = null;
@@ -9860,11 +9909,11 @@
         state = 'idle';
       }
 
-      function onDragStart(clientX, clientY, target) {
+      function onDragStart(clientX, clientY, target, rawEvent) {
         if (state !== 'idle') return;
         const cur = getCurrentActiveView();
         if (!cur) return;
-        if (isBlockedTarget(target, clientY)) return;
+        if (isBlockedTarget(target, clientX, clientY)) return;
 
         const targetPrev = getPreviousNavState();
         if (!targetPrev) return;
@@ -9907,6 +9956,7 @@
         const dy = clientY - startY;
 
         if (state === 'tracking') {
+          // 明顯垂直滑動時放行原捲動
           if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
             state = 'idle';
             activePanel = null;
@@ -9917,7 +9967,7 @@
             resDetailEl = null;
             return;
           }
-          if (dx < -10) {
+          if (dx < -6) {
             state = 'idle';
             activePanel = null;
             prevPanel = null;
@@ -9927,22 +9977,25 @@
             resDetailEl = null;
             return;
           }
-          if (dx > 12 && dx > Math.abs(dy) * 1.15) {
+          // 水平向右滑動即鎖定並阻擋垂直滾動
+          if (dx > 8 && dx > Math.abs(dy) * 1.1) {
             state = 'swiping';
+            document.body.classList.add('is-swipe-locking');
             mainEl.classList.add('is-swiping-back');
             if (isSamePanelBack && resSectionEl && resHubEl && resDetailEl) {
-              // 同分頁子層：在 .section 舞台內滿版左右緊連滑動，絕不重疊上方「其他資訊」標題
               resSectionEl.classList.add('fb-sub-stage');
               preparePanelPreview(resHubEl, 0);
               resHubEl.style.display = 'grid';
               resHubEl.classList.add('swipe-sub-underlay');
+              resDetailEl.style.animation = 'none';
               resDetailEl.classList.add('swipe-sub-active');
             } else {
-              // 跨分頁：FB 雙頁滿版固定視口並排無縫滑動（無圓角、無頁尾露餡）
               if (footerEl) footerEl.style.visibility = 'hidden';
+              activePanel.style.animation = 'none';
               activePanel.classList.add('swipe-active-page', 'fb-fixed-pane');
               activePanel.scrollTop = savedActiveScrollY;
               if (prevPanel) {
+                prevPanel.style.animation = 'none';
                 prevPanel.classList.add('swipe-underlay-home', 'fb-fixed-pane');
                 preparePanelPreview(prevPanel, prevState.scrollY || 0);
               }
@@ -9958,15 +10011,16 @@
           const vw = window.innerWidth || 390;
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
-          const dimAlpha = (0.10 * (1 - progress)).toFixed(3);
+          const parallaxX = (-vw * PARALLAX_RATIO * (1 - progress)).toFixed(1);
+          const dimAlpha = (MAX_SCRIM_ALPHA * (1 - progress)).toFixed(3);
 
           if (isSamePanelBack && resHubEl && resDetailEl) {
             resDetailEl.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            resHubEl.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
+            resHubEl.style.transform = `translate3d(${parallaxX}px, 0, 0)`;
             resHubEl.style.setProperty('--swipe-dim', dimAlpha);
           } else if (prevPanel) {
             activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            prevPanel.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
+            prevPanel.style.transform = `translate3d(${parallaxX}px, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', dimAlpha);
             if (bottomNavPill) {
               const interpIdx = startNavIdx + (targetNavIdx - startNavIdx) * progress;
@@ -9993,9 +10047,9 @@
         const vw = window.innerWidth || 390;
         const elapsed = Math.max(1, performance.now() - startTime);
         const velocity = currentDx / elapsed;
-        const shouldCommit = currentDx >= vw * 0.22 || (velocity > 0.34 && currentDx > 32);
+        const shouldCommit = currentDx >= vw * COMMIT_RATIO || (velocity >= COMMIT_VELOCITY && currentDx > 40);
         const commitTarget = prevState;
-
+        const parallaxRest = (-vw * PARALLAX_RATIO).toFixed(1);
         const ease = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (isSamePanelBack && resHubEl && resDetailEl) {
@@ -10003,15 +10057,16 @@
           resHubEl.style.transition = ease;
           if (shouldCommit) {
             resDetailEl.style.transform = `translate3d(${vw}px, 0, 0)`;
-            resHubEl.style.transform = `translate3d(0, 0, 0)`;
+            resHubEl.style.transform = 'translate3d(0, 0, 0)';
             resHubEl.style.setProperty('--swipe-dim', '0');
             setTimeout(() => {
               cleanupSwipeStyles();
               restoreNavState(commitTarget, { instant: true });
             }, 305);
           } else {
-            resDetailEl.style.transform = `translate3d(0, 0, 0)`;
-            resHubEl.style.transform = `translate3d(${-vw}px, 0, 0)`;
+            resDetailEl.style.transform = 'translate3d(0, 0, 0)';
+            resHubEl.style.transform = `translate3d(${parallaxRest}px, 0, 0)`;
+            resHubEl.style.setProperty('--swipe-dim', String(MAX_SCRIM_ALPHA));
             setTimeout(() => {
               const hubRef = resHubEl;
               cleanupSwipeStyles();
@@ -10028,7 +10083,7 @@
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
           if (prevPanel) {
-            prevPanel.style.transform = `translate3d(0, 0, 0)`;
+            prevPanel.style.transform = 'translate3d(0, 0, 0)';
             prevPanel.style.setProperty('--swipe-dim', '0');
           }
           if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${targetNavIdx * 100}%, 0, 0)`;
@@ -10038,8 +10093,11 @@
             restoreNavState(commitTarget, { instant: true });
           }, 305);
         } else {
-          activePanel.style.transform = `translate3d(0, 0, 0)`;
-          if (prevPanel) prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
+          activePanel.style.transform = 'translate3d(0, 0, 0)';
+          if (prevPanel) {
+            prevPanel.style.transform = `translate3d(${parallaxRest}px, 0, 0)`;
+            prevPanel.style.setProperty('--swipe-dim', String(MAX_SCRIM_ALPHA));
+          }
           if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
@@ -10051,7 +10109,7 @@
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
-        onDragStart(t.clientX, t.clientY, e.target);
+        onDragStart(t.clientX, t.clientY, e.target, e);
       }, { passive: true });
 
       document.addEventListener('touchmove', (e) => {
