@@ -5404,6 +5404,206 @@
       }
     }
 
+
+    /* =========================================================
+       優化 12：FB 雙頁無縫連接美化 × 管樂音樂會小海報與卡片視覺升級
+       ========================================================= */
+    .view-panel.swipe-active-page {
+      box-shadow:
+        -22px 0 54px rgba(15, 23, 42, 0.24),
+        -4px 0 14px rgba(15, 23, 42, 0.12),
+        -1px 0 0 rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+    }
+
+    .view-panel.swipe-underlay-home {
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .view-panel.swipe-underlay-home::-webkit-scrollbar {
+      display: none;
+    }
+
+    #view-resources .section .container {
+      position: relative;
+    }
+
+    .res-hub-grid.swipe-sub-underlay {
+      position: fixed !important;
+      top: calc(var(--header-total-h) + 16px);
+      left: 0;
+      right: 0;
+      padding: 0 var(--sp-2);
+      max-width: var(--container-max);
+      margin: 0 auto;
+      z-index: 10;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .res-hub-grid.swipe-sub-underlay::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, var(--swipe-dim, 0.08));
+      pointer-events: none;
+    }
+
+    .res-detail-wrap.swipe-sub-active {
+      position: relative;
+      z-index: 12;
+      background: var(--bg);
+      padding-top: 6px;
+      margin-top: -6px;
+      min-height: 75dvh;
+      box-shadow:
+        -20px 0 48px rgba(15, 23, 42, 0.2),
+        -1px 0 0 rgba(255, 255, 255, 0.65);
+      will-change: transform;
+    }
+
+    /* 管樂音樂會卡片與精緻小海報美化 */
+    .concert-card {
+      overflow: hidden;
+    }
+
+    .concert-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .concert-poster-btn {
+      position: relative;
+      flex-shrink: 0;
+      width: 92px;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1A2B4C;
+      cursor: zoom-in;
+      box-shadow:
+        0 10px 22px -8px rgba(15, 23, 42, 0.28),
+        0 2px 6px rgba(15, 23, 42, 0.10);
+      transition: transform 0.28s var(--ease-physics), box-shadow 0.28s var(--ease-physics);
+    }
+
+    .concert-poster-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .concert-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.36s var(--ease-physics);
+    }
+
+    .concert-poster-zoom {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-physics);
+    }
+
+    @media (hover: hover) {
+      .concert-poster-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.35);
+      }
+      .concert-poster-btn:hover .concert-poster-img {
+        transform: scale(1.04);
+      }
+      .concert-poster-btn:hover .concert-poster-zoom {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+
+    .concert-poster-btn:active {
+      transform: scale(0.96);
+    }
+
+    .concert-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .concert-card-body .card-meta {
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .concert-card-body h3 {
+      margin-bottom: 5px;
+      line-height: 1.38;
+    }
+
+    .concert-date-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .concert-date-line .ico {
+      width: 13px;
+      height: 13px;
+    }
+
+    .concert-summary {
+      font-size: 0.89rem;
+      line-height: 1.72;
+      color: var(--text-body);
+    }
+
+    @media (min-width: 768px) {
+      .concert-card-top {
+        gap: 20px;
+      }
+      .concert-poster-btn {
+        width: 116px;
+        border-radius: 14px;
+      }
+      .concert-poster-zoom {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .concert-poster-btn,
+      .concert-poster-img {
+        transition: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -7957,6 +8157,171 @@
         .replace(/"/g, '&quot;');
     }
 
+    // 管樂音樂會專屬質感小海報（支援自訂圖片網址／上傳，預設為各場量身打造向量海報）
+    const CONCERT_POSTER_THEMES = {
+      'kodama-kcwo-2027': {
+        bg1: '#0D1B3E', bg2: '#1E3A6E', accent: '#F5C469', accent2: '#FDE68A',
+        kicker: 'TRUMPET RECITAL', main1: '璀璨新星', main2: '児玉隼人 × 高市管',
+        sub: '2027.03.27  衛武營', motif: 'star'
+      },
+      'kaohsiung-wind-fest-2027': {
+        bg1: '#5C1124', bg2: '#9F1D35', accent: '#FBBF24', accent2: '#FDE68A',
+        kicker: 'KAOHSIUNG WIND FEST', main1: '高雄管樂節', main2: '衛武營三夜盛典',
+        sub: '2027.02.01 – 02.03', motif: 'waves'
+      },
+      'conbrio-broadway-2027': {
+        bg1: '#2A0F1E', bg2: '#6B1D3B', accent: '#F6C26B', accent2: '#FDE0A6',
+        kicker: 'BROADWAY CLASSICS', main1: '璀璨經典', main2: '百老匯交響音樂會',
+        sub: '2027 全臺巡演', motif: 'beams'
+      },
+      'conbrio-ghibli-2027': {
+        bg1: '#0E3347', bg2: '#1E607A', accent: '#7DD3FC', accent2: '#A7F3D0',
+        kicker: 'ANIME SYMPHONY II', main1: '宮崎駿', main2: '動畫配樂交響 II',
+        sub: '2027 六館巡演', motif: 'clouds'
+      },
+      'ntuwb-winter-2027': {
+        bg1: '#11183A', bg2: '#28356E', accent: '#C7D2FE', accent2: '#FDE68A',
+        kicker: 'NTU WIND BAND', main1: '星祈日', main2: '臺大管樂團冬季公演',
+        sub: '2027.01.10 中山堂', motif: 'constellation'
+      },
+      'fantastic-winds-2027': {
+        bg1: '#1A244D', bg2: '#3B3B7A', accent: '#99F6E4', accent2: '#DDD6FE',
+        kicker: 'FANTASTIC WINDS', main1: '管樂奇幻', main2: '張佳韻與谷韻室內樂',
+        sub: '2027.01.17 臺中', motif: 'ribbons'
+      }
+    };
+
+    function _svgEsc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function buildConcertPosterSvg(c) {
+      const preset = CONCERT_POSTER_THEMES[c.id];
+      const t = preset || {
+        bg1: '#1A2B4C',
+        bg2: '#2C497F',
+        accent: '#93C5FD',
+        accent2: '#FDE68A',
+        kicker: 'WIND BAND CONCERT',
+        main1: (c.title || '管樂音樂會').replace(/[《》]/g, '').slice(0, 6),
+        main2: (c.venueBadge || c.regionLabel || '推薦演出').slice(0, 10),
+        sub: (c.startDate || '').replace(/-/g, '.'),
+        motif: 'waves'
+      };
+
+      let motifSvg = '';
+      if (t.motif === 'star') {
+        motifSvg = `
+          <circle cx="150" cy="112" r="56" fill="${t.accent}" opacity="0.12"/>
+          <circle cx="150" cy="112" r="34" fill="none" stroke="${t.accent}" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M150 64 L158 104 L198 112 L158 120 L150 160 L142 120 L102 112 L142 104 Z" fill="${t.accent2}" opacity="0.92"/>
+          <circle cx="72" cy="78" r="2.2" fill="${t.accent2}" opacity="0.8"/>
+          <circle cx="222" cy="86" r="1.8" fill="${t.accent2}" opacity="0.7"/>
+          <circle cx="208" cy="152" r="2" fill="${t.accent}" opacity="0.75"/>
+        `;
+      } else if (t.motif === 'beams') {
+        motifSvg = `
+          <polygon points="40,0 118,0 175,215 95,215" fill="${t.accent}" opacity="0.14"/>
+          <polygon points="182,0 260,0 205,215 125,215" fill="${t.accent2}" opacity="0.11"/>
+          <rect x="26" y="26" width="248" height="348" rx="14" fill="none" stroke="${t.accent}" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="150" cy="116" r="34" fill="none" stroke="${t.accent2}" stroke-opacity="0.65" stroke-width="1.5"/>
+          <path d="M142 100 L142 128 M142 100 L166 95 L166 123" stroke="${t.accent2}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <circle cx="137" cy="130" r="5" fill="${t.accent2}"/><circle cx="161" cy="125" r="5" fill="${t.accent2}"/>
+        `;
+      } else if (t.motif === 'clouds') {
+        motifSvg = `
+          <circle cx="210" cy="86" r="46" fill="${t.accent}" opacity="0.18"/>
+          <path d="M22 152 Q76 118 134 140 T278 132 L278 192 L22 192 Z" fill="${t.accent2}" opacity="0.14"/>
+          <path d="M22 168 Q94 138 168 156 T278 150" fill="none" stroke="${t.accent}" stroke-opacity="0.6" stroke-width="1.8"/>
+          <circle cx="88" cy="86" r="2.5" fill="#FFFFFF" opacity="0.85"/>
+          <circle cx="122" cy="68" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="214" cy="84" r="18" fill="${t.accent2}" opacity="0.3"/>
+        `;
+      } else if (t.motif === 'constellation') {
+        motifSvg = `
+          <path d="M62 126 L112 88 L168 106 L226 74 L208 144 L148 148 Z" fill="none" stroke="${t.accent}" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <circle cx="62" cy="126" r="3.2" fill="${t.accent2}"/><circle cx="112" cy="88" r="4" fill="#FFFFFF"/>
+          <circle cx="168" cy="106" r="3.2" fill="${t.accent2}"/><circle cx="226" cy="74" r="4.2" fill="${t.accent2}"/>
+          <circle cx="208" cy="144" r="2.6" fill="#FFFFFF"/><circle cx="148" cy="148" r="3" fill="${t.accent}"/>
+          <circle cx="150" cy="112" r="56" fill="${t.accent}" opacity="0.08"/>
+        `;
+      } else if (t.motif === 'ribbons') {
+        motifSvg = `
+          <path d="M24 148 C82 78, 134 176, 198 102 C228 68, 254 88, 278 72" fill="none" stroke="${t.accent}" stroke-width="2.4" stroke-opacity="0.75"/>
+          <path d="M24 166 C92 106, 146 188, 212 122 C240 94, 260 112, 278 96" fill="none" stroke="${t.accent2}" stroke-width="1.6" stroke-opacity="0.65"/>
+          <circle cx="150" cy="112" r="44" fill="${t.accent}" opacity="0.1"/>
+        `;
+      } else {
+        motifSvg = `
+          <path d="M24 134 Q88 86 150 124 T276 114" fill="none" stroke="${t.accent}" stroke-width="2.4" stroke-opacity="0.8"/>
+          <path d="M24 152 Q96 106 156 142 T276 134" fill="none" stroke="${t.accent2}" stroke-width="1.6" stroke-opacity="0.65"/>
+          <path d="M24 170 Q104 128 164 158 T276 154" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.35"/>
+          <circle cx="150" cy="116" r="42" fill="${t.accent}" opacity="0.13"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${t.bg1}"/>
+            <stop offset="100%" stop-color="${t.bg2}"/>
+          </linearGradient>
+          <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+            <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="400" rx="22" fill="url(#g)"/>
+        ${motifSvg}
+        <rect width="300" height="400" rx="22" fill="url(#gloss)"/>
+        <rect x="14" y="14" width="272" height="372" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>
+        <text x="150" y="54" text-anchor="middle" fill="${t.accent2}" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4">${_svgEsc(t.kicker)}</text>
+        <line x1="112" y1="216" x2="188" y2="216" stroke="${t.accent}" stroke-opacity="0.7" stroke-width="1.5"/>
+        <text x="150" y="262" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="34" font-weight="700" letter-spacing="2">${_svgEsc(t.main1)}</text>
+        <text x="150" y="298" text-anchor="middle" fill="${t.accent2}" font-family="Noto Sans TC, sans-serif" font-size="16" font-weight="600" letter-spacing="1">${_svgEsc(t.main2)}</text>
+        <rect x="44" y="332" width="212" height="32" rx="16" fill="#000000" fill-opacity="0.26" stroke="${t.accent}" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="150" y="353" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">${_svgEsc(t.sub)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function getConcertPosterSrc(c) {
+      if (c && c.poster && String(c.poster).trim()) {
+        return String(c.poster).trim();
+      }
+      return buildConcertPosterSvg(c || {});
+    }
+
+    function openConcertPoster(concertId) {
+      const item = currentConcerts.find(c => c.id === concertId);
+      if (!item) return;
+      openImageLightbox(getConcertPosterSrc(item), `${item.title} — 音樂會海報`);
+    }
+
+    function handleConcertPosterUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          const urlInput = document.getElementById('ue-cc-poster');
+          const prev = document.getElementById('ue-cc-poster-prev');
+          if (urlInput) urlInput.value = dataUrl;
+          if (prev) { prev.src = dataUrl; prev.hidden = false; }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function renderConcerts() {
       const container = document.getElementById('concert-list');
       const hubCount = document.getElementById('concert-hub-count');
@@ -8016,16 +8381,28 @@
           ? 'btn btn-danger'
           : (c.id === 'kaohsiung-wind-fest-2027' && !c.timing.expired ? 'btn btn-primary' : 'btn btn-outline');
 
+        const posterSrc = getConcertPosterSrc(c);
         return `
-          <article class="${cardCls}" data-concert-id="${escapeHtml(c.id)}" data-region="${escapeHtml(c.regions.join(' '))}">
-            <div class="card-meta">
-              <span class="${regionTagCls}">${escapeHtml(c.regionLabel)}</span>
-              ${c.venueBadge ? `<span class="tag tag-active">${escapeHtml(c.venueBadge)}</span>` : ''}
-              ${c.timing.badge ? `<span class="tag ${c.timing.cls}">${escapeHtml(c.timing.badge)}</span>` : ''}
-              <span>${escapeHtml(c.dateDisplay)}</span>
+          <article class="${cardCls} concert-card" data-concert-id="${escapeHtml(c.id)}" data-region="${escapeHtml(c.regions.join(' '))}">
+            <div class="concert-card-top">
+              <button type="button" class="concert-poster-btn" aria-label="放大檢視${escapeHtml(c.title)}海報" onclick="openConcertPoster('${escapeHtml(c.id)}')">
+                <img class="concert-poster-img" src="${posterSrc}" alt="${escapeHtml(c.title)}音樂會海報" loading="lazy" />
+                <span class="concert-poster-zoom" aria-hidden="true">檢視</span>
+              </button>
+              <div class="concert-card-body">
+                <div class="card-meta">
+                  <span class="${regionTagCls}">${escapeHtml(c.regionLabel)}</span>
+                  ${c.venueBadge ? `<span class="tag tag-active">${escapeHtml(c.venueBadge)}</span>` : ''}
+                  ${c.timing.badge ? `<span class="tag ${c.timing.cls}">${escapeHtml(c.timing.badge)}</span>` : ''}
+                </div>
+                <h3>${escapeHtml(c.title)}</h3>
+                <div class="concert-date-line">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>${escapeHtml(c.dateDisplay)}</span>
+                </div>
+                <p class="concert-summary">${escapeHtml(c.summary)}</p>
+              </div>
             </div>
-            <h3>${escapeHtml(c.title)}</h3>
-            <p>${escapeHtml(c.summary)}</p>
             <div class="concert-meta-grid">
               <div class="concert-meta-item"><strong>場館</strong><span>${escapeHtml(c.venue)}</span></div>
               <div class="concert-meta-item"><strong>${escapeHtml(c.metaLabel2 || '主辦／票價')}</strong><span>${escapeHtml(c.metaValue2 || '')}</span></div>
@@ -8116,6 +8493,18 @@
         img.src = document.getElementById('img-seat-opening').src;
         title.textContent = '2026 期初音樂會—管樂團座位圖（57 人）';
       }
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openImageLightbox(src, titleText) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const title = document.getElementById('lightbox-title');
+      if (!lb || !img || !src) return;
+      img.src = src;
+      img.alt = titleText || '音樂會海報放大檢視';
+      if (title) title.textContent = titleText || '音樂會海報';
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -8986,6 +9375,8 @@
       let prevPanel = null;
       let prevState = null;
       let isSamePanelBack = false;
+      let resHubEl = null;
+      let resDetailEl = null;
       let startNavIdx = 0;
       let targetNavIdx = 0;
       let state = 'idle'; // 'idle' | 'tracking' | 'swiping' | 'animating'
@@ -8996,7 +9387,6 @@
 
       function isBlockedTarget(target, clientY) {
         if (!target || !target.closest) return true;
-        // 底部 Liquid Glass 導覽列與底部觸控安全緩衝區完全放行，絕不與右滑返回打架
         if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) return true;
         if (target.closest('.bottom-nav, .back-to-top-btn')) return true;
         if (typeof clientY === 'number' && window.innerWidth < 768 && clientY >= (window.innerHeight - 96)) {
@@ -9009,11 +9399,14 @@
         return Boolean(target.closest('.act-switcher, .filter-row, .marquee-viewport, iframe, input, textarea, select'));
       }
 
-      function preparePanelPreview(panel) {
+      function preparePanelPreview(panel, scrollY) {
         if (!panel) return;
         panel.querySelectorAll('.reveal-item').forEach(el => {
           el.classList.add('is-visible', 'is-settled');
         });
+        if (typeof scrollY === 'number' && scrollY > 0) {
+          panel.scrollTop = scrollY;
+        }
       }
 
       function cleanupSwipeStyles() {
@@ -9022,6 +9415,7 @@
           activePanel.classList.remove('swipe-active-page');
           activePanel.style.transition = '';
           activePanel.style.transform = '';
+          activePanel.style.borderRadius = '';
         }
         if (prevPanel) {
           prevPanel.classList.remove('swipe-underlay-home');
@@ -9029,10 +9423,24 @@
           prevPanel.style.transform = '';
           prevPanel.style.removeProperty('--swipe-dim');
         }
+        if (resHubEl) {
+          resHubEl.classList.remove('swipe-sub-underlay');
+          resHubEl.style.transition = '';
+          resHubEl.style.transform = '';
+          resHubEl.style.removeProperty('--swipe-dim');
+        }
+        if (resDetailEl) {
+          resDetailEl.classList.remove('swipe-sub-active');
+          resDetailEl.style.transition = '';
+          resDetailEl.style.transform = '';
+          resDetailEl.style.borderRadius = '';
+        }
         if (bottomNavPill) bottomNavPill.style.transition = '';
         activePanel = null;
         prevPanel = null;
         prevState = null;
+        resHubEl = null;
+        resDetailEl = null;
         isSamePanelBack = false;
         currentDx = 0;
         state = 'idle';
@@ -9056,8 +9464,13 @@
         currentDx = 0;
         activePanel = cur;
         prevState = targetPrev;
-        isSamePanelBack = (candidatePrevPanel === cur);
+        isSamePanelBack = (candidatePrevPanel === cur && targetPrev.viewId === 'resources' && !targetPrev.resCat);
         prevPanel = isSamePanelBack ? null : candidatePrevPanel;
+
+        if (isSamePanelBack) {
+          resHubEl = document.getElementById('res-hub');
+          resDetailEl = document.getElementById('res-detail');
+        }
 
         const bnavBtns = Array.from(document.querySelectorAll('.bottom-nav-item'));
         const curViewId = cur.id.replace('view-', '');
@@ -9083,6 +9496,8 @@
             activePanel = null;
             prevPanel = null;
             prevState = null;
+            resHubEl = null;
+            resDetailEl = null;
             return;
           }
           if (dx < -10) {
@@ -9090,17 +9505,26 @@
             activePanel = null;
             prevPanel = null;
             prevState = null;
+            resHubEl = null;
+            resDetailEl = null;
             return;
           }
-          if (dx > 14 && dx > Math.abs(dy) * 1.2) {
+          if (dx > 12 && dx > Math.abs(dy) * 1.15) {
             state = 'swiping';
             mainEl.classList.add('is-swiping-back');
-            activePanel.classList.add('swipe-active-page');
-            if (prevPanel) {
-              preparePanelPreview(prevPanel);
-              prevPanel.classList.add('swipe-underlay-home');
+            if (isSamePanelBack && resHubEl && resDetailEl) {
+              preparePanelPreview(resHubEl, 0);
+              resHubEl.style.display = 'grid';
+              resHubEl.classList.add('swipe-sub-underlay');
+              resDetailEl.classList.add('swipe-sub-active');
+            } else {
+              activePanel.classList.add('swipe-active-page');
+              if (prevPanel) {
+                preparePanelPreview(prevPanel, prevState.scrollY || 0);
+                prevPanel.classList.add('swipe-underlay-home');
+              }
+              if (bottomNavPill) bottomNavPill.style.transition = 'none';
             }
-            if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'none';
           } else {
             return;
           }
@@ -9111,17 +9535,25 @@
           const vw = window.innerWidth || 390;
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
+          const cornerR = Math.min(16, progress * 24).toFixed(1);
+          const dimAlpha = (0.14 * (1 - progress)).toFixed(3);
 
-          if (prevPanel) {
+          if (isSamePanelBack && resHubEl && resDetailEl) {
+            // 同分頁子層 FB 雙頁無縫連接：總覽（左）緊連子頁（右）1:1 同步滑入
+            resDetailEl.style.transform = `translate3d(${currentDx}px, 0, 0)`;
+            resDetailEl.style.borderRadius = `${cornerR}px 0 0 ${cornerR}px`;
+            resHubEl.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
+            resHubEl.style.setProperty('--swipe-dim', dimAlpha);
+          } else if (prevPanel) {
+            // 跨分頁 FB 雙頁無縫連接：上一頁（左）緊連當前頁（右）1:1 跟手滑動
             activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            prevPanel.style.transform = `translate3d(${currentDx - vw}px, 0, 0)`;
-            prevPanel.style.setProperty('--swipe-dim', (0.12 * (1 - progress)).toFixed(3));
+            activePanel.style.borderRadius = `${cornerR}px 0 0 ${cornerR}px`;
+            prevPanel.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
+            prevPanel.style.setProperty('--swipe-dim', dimAlpha);
             if (bottomNavPill) {
               const interpIdx = startNavIdx + (targetNavIdx - startNavIdx) * progress;
               bottomNavPill.style.transform = `translate3d(${interpIdx * 100}%, 0, 0)`;
             }
-          } else {
-            activePanel.style.transform = `translate3d(${(currentDx * 0.48).toFixed(1)}px, 0, 0)`;
           }
         }
       }
@@ -9132,6 +9564,8 @@
           activePanel = null;
           prevPanel = null;
           prevState = null;
+          resHubEl = null;
+          resDetailEl = null;
           return;
         }
         if (state !== 'swiping' || !activePanel) return;
@@ -9140,13 +9574,38 @@
         const vw = window.innerWidth || 390;
         const elapsed = Math.max(1, performance.now() - startTime);
         const velocity = currentDx / elapsed;
-        const shouldCommit = currentDx >= vw * 0.24 || (velocity > 0.36 && currentDx > 36);
+        const shouldCommit = currentDx >= vw * 0.22 || (velocity > 0.34 && currentDx > 32);
         const commitTarget = prevState;
 
-        const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+        const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+
+        if (isSamePanelBack && resHubEl && resDetailEl) {
+          resDetailEl.style.transition = ease;
+          resHubEl.style.transition = ease;
+          if (shouldCommit) {
+            resDetailEl.style.transform = `translate3d(${vw}px, 0, 0)`;
+            resHubEl.style.transform = `translate3d(0, 0, 0)`;
+            resHubEl.style.setProperty('--swipe-dim', '0');
+            setTimeout(() => {
+              cleanupSwipeStyles();
+              restoreNavState(commitTarget, { instant: true });
+            }, 315);
+          } else {
+            resDetailEl.style.transform = `translate3d(0, 0, 0)`;
+            resDetailEl.style.borderRadius = '0px';
+            resHubEl.style.transform = `translate3d(${-vw}px, 0, 0)`;
+            setTimeout(() => {
+              const hubRef = resHubEl;
+              cleanupSwipeStyles();
+              if (hubRef) hubRef.style.display = 'none';
+            }, 315);
+          }
+          return;
+        }
+
         activePanel.style.transition = ease;
         if (prevPanel) prevPanel.style.transition = ease;
-        if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
@@ -9154,20 +9613,21 @@
             prevPanel.style.transform = `translate3d(0, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', '0');
           }
-          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translate3d(${targetNavIdx * 100}%, 0, 0)`;
+          if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${targetNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
             cleanupSwipeStyles();
             restoreNavState(commitTarget, { instant: true });
-          }, 310);
+          }, 315);
         } else {
           activePanel.style.transform = `translate3d(0, 0, 0)`;
+          activePanel.style.borderRadius = '0px';
           if (prevPanel) prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
-          if (bottomNavPill && !isSamePanelBack) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
+          if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
             cleanupSwipeStyles();
-          }, 310);
+          }, 315);
         }
       }
 
@@ -10787,6 +11247,12 @@
           <div class="fb-field"><label>票價／主辦資訊</label><input id="ue-cc-meta2" type="text" value="${escapeHtml(c.metaValue2 || '')}" /></div>
           <div class="fb-field"><label>購票／詳情網址 *</label><input id="ue-cc-url" type="url" value="${escapeHtml(c.url || '')}" /></div>
         </div>
+        <div class="fb-field">
+          <label>音樂會小海報（選填：貼上圖片網址或直接上傳海報，留空則自動產生質感海報）</label>
+          <input id="ue-cc-poster" type="text" placeholder="https://... 或由下方上傳海報圖片" value="${escapeHtml(c.poster || '')}" />
+          <input type="file" accept="image/*" style="margin-top:6px;font-size:0.8rem;" onchange="handleConcertPosterUpload(this)" />
+          <img id="ue-cc-poster-prev" class="ue-photo-preview" src="${escapeHtml(c.poster || '')}" ${c.poster ? '' : 'hidden'} alt="海報預覽" style="max-width:140px;aspect-ratio:3/4;" />
+        </div>
         <div class="fb-field"><label>音樂會簡介 *</label><textarea id="ue-cc-sum" rows="4">${escapeHtml(c.summary || '')}</textarea></div>
         <label class="fb-check-row"><input id="ue-cc-feat" type="checkbox"${c.featured ? ' checked' : ''} /><span>設為重磅推薦（紅框置頂）</span></label>
       `;
@@ -10815,7 +11281,8 @@
           metaLabel2: c.metaLabel2 || '票價與優惠',
           metaValue2: document.getElementById('ue-cc-meta2').value.trim(),
           url: url || '#',
-          ctaLabel: c.ctaLabel || '前往 OPENTIX 查看詳情 ↗'
+          ctaLabel: c.ctaLabel || '前往 OPENTIX 查看詳情 ↗',
+          poster: (document.getElementById('ue-cc-poster')?.value || '').trim()
         };
 
         if (isEdit) {
