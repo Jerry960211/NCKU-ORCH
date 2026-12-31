@@ -6999,6 +6999,31 @@
       }
     }
 
+
+    /* =========================================================
+       優化 20：修正電腦版 Safari / iCloud 密碼自動跳出問題
+       （未開啟的彈窗徹底從版面與鍵盤焦點移除，避免瀏覽器自動偵測隱藏密碼欄位）
+       ========================================================= */
+    .fb-modal {
+      display: none;
+      visibility: hidden;
+    }
+
+    .fb-modal.open {
+      display: flex;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-modal {
+      visibility: hidden;
+    }
+
+    .search-modal.open {
+      visibility: visible;
+    }
+
 </style>
 </head>
 <body>
@@ -7891,7 +7916,7 @@
                 <h3 class="sub-heading"><span>二、連結資訊</span></h3>
                 <div class="card-footer mb-3" style="margin-top:0;">
                   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqSLkdIQYfPXdji_0ilDSy_q2BkMrt10WqgmU-wbQThFgp8Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>填寫團員回饋表單</span></a>
-                  <a href="https://drive.google.com/file/d/1L7uVSaMR9P85Ur18htGuP02VoBr4SGCg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg><span>詳細資訊（雲端 PDF）</span></a>
+                  <a href="https://drive.google.com/file/d/1L7uVSaMR9P85Ur18htGuP02VoBr4SGCg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg><span>詳細資訊（PDF）</span></a>
                   <a href="https://drive.google.com/drive/folders/1urRt8OnN5lFdiv9oChSFL__Kzhhjwlab" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>樂譜雲端</span></a>
                   <a href="https://youtube.com/playlist?list=PLR9uDkLBgnrw&si=GO9PkY1HIdYs6wCE" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube 播放清單</span></a>
                   <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>請假表單</span></a>
@@ -9089,7 +9114,7 @@
         </div>
         <div class="fb-field">
           <label for="gh-token">GitHub Personal Access Token（需勾選 Contents: Read and write）</label>
-          <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" />
+          <input id="gh-token" type="text" placeholder="github_pat_..." autocomplete="one-time-code" spellcheck="false" data-1p-ignore="true" data-lpignore="true" disabled />
         </div>
       </div>
       <div class="fb-modal-foot">
@@ -9111,7 +9136,7 @@
         <p class="fb-help-note">請輸入學指管理員密碼以開啟全站編輯與自動同步功能。</p>
         <div class="fb-field">
           <label for="admin-pwd-input">管理員密碼</label>
-          <input id="admin-pwd-input" type="password" inputmode="numeric" placeholder="請輸入 6 位數密碼" autocomplete="off" onkeydown="if (event.key === 'Enter') submitAdminPassword()" />
+          <input id="admin-pwd-input" type="text" inputmode="numeric" placeholder="請輸入 6 位數密碼" autocomplete="one-time-code" spellcheck="false" data-1p-ignore="true" data-lpignore="true" disabled onkeydown="if (event.key === 'Enter') submitAdminPassword()" />
         </div>
         <div id="admin-pwd-error" class="admin-pwd-error" hidden>密碼錯誤，請重新輸入。</div>
       </div>
@@ -11740,6 +11765,8 @@
       const inp = document.getElementById('admin-pwd-input');
       const err = document.getElementById('admin-pwd-error');
       if (!modal || !inp) return;
+      inp.disabled = false;
+      inp.type = 'password';
       inp.value = '';
       if (err) err.hidden = true;
       modal.classList.add('open');
@@ -11749,9 +11776,16 @@
 
     function closeAdminAuthModal() {
       const modal = document.getElementById('admin-auth-modal');
+      const inp = document.getElementById('admin-pwd-input');
+      if (inp) {
+        inp.blur();
+        inp.value = '';
+        inp.type = 'text';
+        inp.disabled = true;
+      }
       if (!modal) return;
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
     }
 
     function submitAdminPassword() {
@@ -13414,18 +13448,29 @@
 
     function openGhSettingsModal() {
       const cfg = getGhConfig();
+      const tokenInp = document.getElementById('gh-token');
       document.getElementById('gh-owner').value = cfg.owner;
       document.getElementById('gh-repo').value = cfg.repo;
       document.getElementById('gh-branch').value = cfg.branch;
       document.getElementById('gh-path').value = cfg.path;
-      document.getElementById('gh-token').value = cfg.token;
+      if (tokenInp) {
+        tokenInp.disabled = false;
+        tokenInp.type = 'password';
+        tokenInp.value = cfg.token;
+      }
       document.getElementById('fb-gh-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
     function closeGhSettingsModal() {
+      const tokenInp = document.getElementById('gh-token');
+      if (tokenInp) {
+        tokenInp.blur();
+        tokenInp.type = 'text';
+        tokenInp.disabled = true;
+      }
       document.getElementById('fb-gh-modal').classList.remove('open');
-      document.body.style.overflow = '';
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
     }
 
     function saveGhSettings() {
