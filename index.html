@@ -4196,6 +4196,65 @@
       }
     }
 
+
+    /* FB 風格雙頁拼接細膩交界與搜尋條列強化 */
+    .view-panel.swipe-active-page {
+      box-shadow: -18px 0 46px rgba(15, 23, 42, 0.22), -1px 0 0 rgba(15, 23, 42, 0.09);
+      border-radius: 0;
+    }
+
+    .view-panel.swipe-underlay-home {
+      box-shadow: inset -12px 0 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-result-list {
+      list-style: none;
+      counter-reset: search-idx;
+    }
+
+    .search-result-item {
+      position: relative;
+      padding: 12px 14px 12px 42px;
+    }
+
+    .search-result-num {
+      position: absolute;
+      left: 12px;
+      top: 13px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .search-result-item:hover .search-result-num,
+    .search-result-item.is-kbd-active .search-result-num {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .search-result-item.is-kbd-active {
+      border-color: var(--brand);
+      background: #F1F5FB;
+    }
+
+    .search-result-arrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
 </style>
 </head>
 <body>
@@ -4353,6 +4412,7 @@
       <div class="search-quick-wrap">
         <div class="search-quick-label">熱門關鍵字</div>
         <div class="search-chips">
+          <button type="button" class="search-chip" onclick="applySearchChip('比賽')">比賽</button>
           <button type="button" class="search-chip" onclick="applySearchChip('全國賽')">全國賽</button>
           <button type="button" class="search-chip" onclick="applySearchChip('寒訓')">寒訓</button>
           <button type="button" class="search-chip" onclick="applySearchChip('請假')">請假</button>
@@ -6928,11 +6988,40 @@
     });
   </script>
   
-  <script defer src="https://events.vercount.one/js">
+    <script>
     // =========================================================
-    // 全站即時搜尋系統（動態索引所有分頁與音樂會資料）
+    // 1. 全站即時搜尋系統（條列式結果・同義詞擴充・鍵盤導覽・精準跳轉）
     // =========================================================
     let _searchIndexCache = null;
+    let _searchActiveIdx = -1;
+
+    const SEARCH_SYNONYMS = {
+      '比賽': ['全國賽', '學生音樂比賽', '屏東', '寒訓'],
+      '全國賽': ['比賽', '全國學生音樂比賽', '屏東'],
+      '冬成': ['冬季成發'],
+      '冬季成發': ['冬成'],
+      '夏成': ['夏季成發'],
+      '夏季成發': ['夏成'],
+      '期初': ['期初音樂會'],
+      '巡迴': ['巡迴音樂會'],
+      '請假': ['出缺勤', '假單', '缺席'],
+      '出缺勤': ['請假', '考核'],
+      '樂譜': ['譜', '雲端樂譜'],
+      '指揮': ['老師']
+    };
+
+    function expandSearchToken(token) {
+      const set = new Set([token]);
+      Object.keys(SEARCH_SYNONYMS).forEach(key => {
+        if (token.includes(key) || key.includes(token)) {
+          if (token.length >= 2 || token === key) {
+            set.add(key);
+            SEARCH_SYNONYMS[key].forEach(s => set.add(s));
+          }
+        }
+      });
+      return Array.from(set);
+    }
 
     function buildSearchIndex() {
       const items = [];
@@ -6945,43 +7034,22 @@
         if (title) {
           items.push({
             id: 'notice-' + idx,
-            cat: '公告',
+            cat: '首頁公告',
             title,
-            snippet: body.slice(0, 120),
-            searchText: (title + ' ' + body).toLowerCase(),
+            snippet: body.slice(0, 140),
+            titleLower: title.toLowerCase(),
+            searchText: (title + ' ' + body + ' 公告').toLowerCase(),
             action: () => {
               navigate('home');
               const allBtn = document.querySelector('#view-home .filter-pill');
               if (allBtn) filterNotices('all', allBtn);
-              setTimeout(() => focusSearchTarget(card), 120);
+              setTimeout(() => focusSearchTarget(card), 140);
             }
           });
         }
       });
 
-      // 2. 團練行事曆（文字版行程）
-      document.querySelectorAll('#view-calendar .text-cal-row').forEach((row, idx) => {
-        const title = clean(row.querySelector('.text-cal-date')?.textContent);
-        const detail = clean(row.querySelector('.text-cal-detail')?.textContent);
-        const tags = clean(row.querySelector('.text-cal-badges')?.textContent);
-        if (title || detail) {
-          items.push({
-            id: 'cal-' + idx,
-            cat: '行事曆',
-            title: title + (tags ? '｜' + tags : ''),
-            snippet: detail,
-            searchText: (title + ' ' + detail + ' ' + tags + ' 行事曆 團練 寒訓').toLowerCase(),
-            action: () => {
-              navigate('calendar');
-              const allBtn = document.querySelector('#view-calendar .filter-pill');
-              if (allBtn) filterCalendar('all', allBtn);
-              setTimeout(() => focusSearchTarget(row), 140);
-            }
-          });
-        }
-      });
-
-      // 3. 活動檔期與曲目
+      // 2. 活動檔期總覽 & 寒訓／團練階段
       document.querySelectorAll('#view-activities .act-panel').forEach(panel => {
         const actId = panel.id.replace('act-', '');
         const actTitle = clean(panel.querySelector('.activity-title')?.textContent);
@@ -6992,7 +7060,8 @@
             id: 'act-' + actId,
             cat: '活動檔期',
             title: actTitle,
-            snippet: actLead || fullText.slice(0, 120),
+            snippet: actLead || fullText.slice(0, 140),
+            titleLower: actTitle.toLowerCase(),
             searchText: (actTitle + ' ' + fullText).toLowerCase(),
             action: () => {
               navigate('activities', actId);
@@ -7000,16 +7069,20 @@
             }
           });
         }
+
+        // 演出／比賽曲目
         panel.querySelectorAll('.repertoire-item').forEach((rep, rIdx) => {
           const repTitle = clean(rep.querySelector('.rep-title')?.textContent);
           const repSub = clean(rep.querySelector('.rep-sub')?.textContent);
+          const repBadges = clean(rep.querySelector('.rep-badges')?.textContent);
           if (repTitle) {
             items.push({
               id: `rep-${actId}-${rIdx}`,
               cat: '演出曲目',
               title: repTitle,
-              snippet: `${actTitle}｜${repSub}`,
-              searchText: (repTitle + ' ' + repSub + ' ' + actTitle + ' 曲目').toLowerCase(),
+              snippet: `${actTitle}｜${repSub}${repBadges ? '（' + repBadges + '）' : ''}`,
+              titleLower: repTitle.toLowerCase(),
+              searchText: (repTitle + ' ' + repSub + ' ' + repBadges + ' ' + actTitle + ' 曲目').toLowerCase(),
               action: () => {
                 navigate('activities', actId);
                 setTimeout(() => focusSearchTarget(rep), 180);
@@ -7017,6 +7090,67 @@
             });
           }
         });
+
+        // 寒訓／團練階段
+        panel.querySelectorAll('.phase-group').forEach((pg, pIdx) => {
+          const phaseTitle = clean(pg.querySelector('.phase-label')?.textContent);
+          const rowsText = clean(pg.textContent).replace(phaseTitle, '').trim();
+          if (phaseTitle) {
+            items.push({
+              id: `phase-${actId}-${pIdx}`,
+              cat: '團練排程',
+              title: `${actTitle}｜${phaseTitle}`,
+              snippet: rowsText.slice(0, 140),
+              titleLower: (actTitle + ' ' + phaseTitle).toLowerCase(),
+              searchText: (actTitle + ' ' + phaseTitle + ' ' + rowsText + ' 寒訓 團練 排程').toLowerCase(),
+              action: () => {
+                navigate('activities', actId);
+                setTimeout(() => focusSearchTarget(pg), 180);
+              }
+            });
+          }
+        });
+
+        // 座位圖
+        panel.querySelectorAll('.seating-card').forEach((sc, sIdx) => {
+          const scTitle = clean(sc.querySelector('h3')?.textContent) || `${actTitle} 座位圖`;
+          items.push({
+            id: `seat-${actId}-${sIdx}`,
+            cat: '座位圖',
+            title: scTitle,
+            snippet: `${actTitle} 演出座位配置圖（點擊可放大檢視）`,
+            titleLower: scTitle.toLowerCase(),
+            searchText: (scTitle + ' ' + actTitle + ' 座位圖 位置').toLowerCase(),
+            action: () => {
+              navigate('activities', actId);
+              setTimeout(() => focusSearchTarget(sc), 180);
+            }
+          });
+        });
+      });
+
+      // 3. 團練行事曆（文字版行程）
+      document.querySelectorAll('#view-calendar .text-cal-row').forEach((row, idx) => {
+        const title = clean(row.querySelector('.text-cal-date')?.textContent);
+        const detail = clean(row.querySelector('.text-cal-detail')?.textContent);
+        const tags = clean(row.querySelector('.text-cal-badges')?.textContent);
+        if (title || detail) {
+          const fullTitle = title + (tags ? '｜' + tags : '');
+          items.push({
+            id: 'cal-' + idx,
+            cat: '行事曆',
+            title: fullTitle,
+            snippet: detail,
+            titleLower: fullTitle.toLowerCase(),
+            searchText: (title + ' ' + detail + ' ' + tags + ' 行事曆 團練').toLowerCase(),
+            action: () => {
+              navigate('calendar');
+              const allBtn = document.querySelector('#view-calendar .filter-pill');
+              if (allBtn) filterCalendar('all', allBtn);
+              setTimeout(() => focusSearchTarget(row), 160);
+            }
+          });
+        }
       });
 
       // 4. 請假與出缺勤規範
@@ -7026,14 +7160,15 @@
         if (title) {
           items.push({
             id: 'rule-' + idx,
-            cat: '規範',
+            cat: '請假規範',
             title,
-            snippet: body.slice(0, 120),
+            snippet: body.slice(0, 140),
+            titleLower: title.toLowerCase(),
             searchText: (title + ' ' + body + ' 請假 出缺勤 規範').toLowerCase(),
             action: () => {
               navigate('rules');
               box.open = true;
-              setTimeout(() => focusSearchTarget(box), 150);
+              setTimeout(() => focusSearchTarget(box), 160);
             }
           });
         }
@@ -7042,15 +7177,17 @@
       // 5. 樂團指揮介紹
       document.querySelectorAll('#res-sub-conductors .conductor-flip-card').forEach((card, idx) => {
         const name = clean(card.querySelector('.cflip-front-body h3')?.textContent);
-        const bio = clean(card.querySelector('.conductor-bio')?.textContent);
+        const tags = clean(card.querySelector('.cflip-front-body .card-meta')?.textContent);
         const info = clean(card.querySelector('.cflip-info')?.textContent);
+        const bio = clean(card.querySelector('.conductor-bio')?.textContent);
         if (name) {
           items.push({
             id: 'cond-' + idx,
             cat: '樂團指揮',
-            title: name,
-            snippet: info || bio.slice(0, 120),
-            searchText: (name + ' ' + info + ' ' + bio + ' 指揮 老師').toLowerCase(),
+            title: `${name}（${tags || '指揮'}）`,
+            snippet: info || bio.slice(0, 140),
+            titleLower: (name + ' ' + tags).toLowerCase(),
+            searchText: (name + ' ' + tags + ' ' + info + ' ' + bio + ' 指揮 老師').toLowerCase(),
             action: () => {
               navigate('resources');
               openResourceCategory('conductors', false);
@@ -7060,7 +7197,7 @@
         }
       });
 
-      // 6. 其他資訊子分類（表單、雲端樂譜、錄音、其他檔案）
+      // 6. 其他資訊（常用表單、雲端樂譜、樂團錄音、其他檔案）
       const subMap = [
         { key: 'forms', label: '常用表單' },
         { key: 'scores', label: '雲端樂譜' },
@@ -7077,6 +7214,7 @@
               cat: label,
               title,
               snippet: desc,
+              titleLower: title.toLowerCase(),
               searchText: (title + ' ' + desc + ' ' + label).toLowerCase(),
               action: () => {
                 navigate('resources');
@@ -7089,26 +7227,28 @@
       });
 
       // 7. 管樂音樂會資訊
-      if (typeof CONCERT_DATA !== 'undefined' && Array.isArray(CONCERT_DATA)) {
-        CONCERT_DATA.forEach((c, idx) => {
-          const meta = `${c.displayDate || ''}｜${c.venue || ''}｜${c.performer || ''}`;
-          items.push({
-            id: 'concert-' + idx,
-            cat: '音樂會資訊',
-            title: c.title,
-            snippet: meta,
-            searchText: `${c.title} ${meta} ${c.desc || ''} 音樂會 演出 購票`.toLowerCase(),
-            action: () => {
-              navigate('resources');
-              openResourceCategory('concerts', false);
-              setTimeout(() => {
-                const list = document.getElementById('concert-list');
-                if (list) focusSearchTarget(list);
-              }, 200);
-            }
-          });
+      const concertArr = (typeof currentConcerts !== 'undefined' && Array.isArray(currentConcerts) && currentConcerts.length)
+        ? currentConcerts
+        : (typeof DEFAULT_CONCERTS !== 'undefined' && Array.isArray(DEFAULT_CONCERTS) ? DEFAULT_CONCERTS : []);
+      concertArr.forEach((c, idx) => {
+        const meta = [c.dateDisplay, c.venue, c.metaValue2].filter(Boolean).join('｜');
+        items.push({
+          id: 'concert-' + idx,
+          cat: '音樂會資訊',
+          title: c.title,
+          snippet: meta || (c.summary || '').slice(0, 140),
+          titleLower: (c.title || '').toLowerCase(),
+          searchText: `${c.title || ''} ${meta} ${c.summary || ''} ${c.regionLabel || ''} 音樂會 演出 購票`.toLowerCase(),
+          action: () => {
+            navigate('resources');
+            openResourceCategory('concerts', false);
+            setTimeout(() => {
+              const list = document.getElementById('concert-list');
+              if (list) focusSearchTarget(list);
+            }, 200);
+          }
         });
-      }
+      });
 
       return items;
     }
@@ -7123,11 +7263,12 @@
     }
 
     function openSearchModal() {
-      closeDrawer();
+      if (typeof closeDrawer === 'function') closeDrawer();
       const modal = document.getElementById('search-modal');
       const input = document.getElementById('search-input');
       if (!modal || !input) return;
-      if (!_searchIndexCache) _searchIndexCache = buildSearchIndex();
+      _searchIndexCache = buildSearchIndex();
+      _searchActiveIdx = -1;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       handleSearchInput(input.value);
@@ -7139,6 +7280,7 @@
       if (!modal || !modal.classList.contains('open')) return;
       modal.classList.remove('open');
       document.body.style.overflow = '';
+      _searchActiveIdx = -1;
     }
 
     function clearSearchInput() {
@@ -7159,12 +7301,21 @@
 
     function highlightTerms(text, terms) {
       let safe = escapeHtml(text || '');
-      terms.forEach(term => {
-        if (!term) return;
+      const sorted = Array.from(new Set(terms.filter(Boolean))).sort((a, b) => b.length - a.length);
+      sorted.forEach(term => {
         const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         safe = safe.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
       });
       return safe;
+    }
+
+    function updateSearchKbdHighlight() {
+      const btns = document.querySelectorAll('#search-result-list .search-result-item');
+      btns.forEach((b, i) => {
+        const isAct = i === _searchActiveIdx;
+        b.classList.toggle('is-kbd-active', isAct);
+        if (isAct) b.scrollIntoView({ block: 'nearest' });
+      });
     }
 
     function handleSearchInput(rawQuery) {
@@ -7176,34 +7327,53 @@
 
       if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
       if (!_searchIndexCache) _searchIndexCache = buildSearchIndex();
+      _searchActiveIdx = -1;
 
       if (!q) {
-        statusEl.innerHTML = `<span>全站已收錄 ${_searchIndexCache.length} 筆資料，請輸入關鍵字或點選上方熱門標籤</span><span>ESC 關閉</span>`;
+        statusEl.innerHTML = `<span>全站已索引 <strong>${_searchIndexCache.length}</strong> 筆資料，請輸入關鍵字或點選上方熱門標籤</span><span>ESC 關閉</span>`;
         listEl.innerHTML = '';
         return;
       }
 
-      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const matches = _searchIndexCache.filter(item => terms.every(t => item.searchText.includes(t)));
+      const rawTerms = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const expandedGroups = rawTerms.map(t => expandSearchToken(t));
+      const allHighlightTerms = expandedGroups.flat();
 
-      statusEl.innerHTML = `<span>找到 <strong>${matches.length}</strong> 筆相關結果</span><span>點擊直接前往</span>`;
+      const scored = [];
+      _searchIndexCache.forEach(item => {
+        const ok = expandedGroups.every(group => group.some(tok => item.searchText.includes(tok)));
+        if (!ok) return;
+        let score = 0;
+        rawTerms.forEach(t => {
+          if (item.titleLower.includes(t)) score += 10;
+          if (item.searchText.includes(t)) score += 4;
+        });
+        if (item.cat === '活動檔期' || item.cat === '首頁公告') score += 2;
+        scored.push({ item, score });
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const matches = scored.map(s => s.item);
+
+      statusEl.innerHTML = `<span>找到 <strong>${matches.length}</strong> 筆與「${escapeHtml(q)}」相關的資訊</span><span>點擊項目直接前往</span>`;
 
       if (matches.length === 0) {
-        listEl.innerHTML = `<div class="search-empty">找不到與「<strong>${escapeHtml(q)}</strong>」相關的內容，請嘗試其他關鍵字（例如：全國賽、請假、鮑恆毅、樂譜）。</div>`;
+        listEl.innerHTML = `<div class="search-empty">找不到與「<strong>${escapeHtml(q)}</strong>」相關的內容，建議試試：比賽、全國賽、寒訓、請假、鮑恆毅、樂譜。</div>`;
         return;
       }
 
       listEl.innerHTML = '';
-      matches.slice(0, 25).forEach(item => {
+      matches.slice(0, 30).forEach((item, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'search-result-item';
         btn.innerHTML = `
+          <span class="search-result-num">${idx + 1}</span>
           <div class="search-result-top">
-            <span class="search-result-title">${highlightTerms(item.title, terms)}</span>
+            <span class="search-result-title">${highlightTerms(item.title, allHighlightTerms)}</span>
             <span class="tag">${escapeHtml(item.cat)}</span>
           </div>
-          ${item.snippet ? `<div class="search-result-snippet">${highlightTerms(item.snippet, terms)}</div>` : ''}
+          ${item.snippet ? `<div class="search-result-snippet">${highlightTerms(item.snippet, allHighlightTerms)}</div>` : ''}
         `;
         btn.addEventListener('click', () => {
           closeSearchModal();
@@ -7213,8 +7383,26 @@
       });
     }
 
+    document.getElementById('search-input')?.addEventListener('keydown', (e) => {
+      const btns = document.querySelectorAll('#search-result-list .search-result-item');
+      if (!btns.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        _searchActiveIdx = (_searchActiveIdx + 1) % btns.length;
+        updateSearchKbdHighlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        _searchActiveIdx = (_searchActiveIdx <= 0 ? btns.length - 1 : _searchActiveIdx - 1);
+        updateSearchKbdHighlight();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const target = btns[_searchActiveIdx >= 0 ? _searchActiveIdx : 0];
+        if (target) target.click();
+      }
+    });
+
     // =========================================================
-    // 除公告頁外，往右滑雙頁拼接返回公告（Stitched Interactive Swipe-Back）
+    // 2. FB 風格雙頁拼接右滑返回公告（支援觸控 + 行動端原生級流暢度）
     // =========================================================
     (function initStitchedSwipeBack() {
       const mainEl = document.querySelector('main');
@@ -7244,6 +7432,12 @@
         return Boolean(target.closest('.act-switcher, .filter-row, .marquee-viewport, iframe, input, textarea, select'));
       }
 
+      function prepareHomePreview() {
+        homePanel.querySelectorAll('.reveal-item').forEach(el => {
+          el.classList.add('is-visible', 'is-settled');
+        });
+      }
+
       function cleanupSwipeStyles() {
         mainEl.classList.remove('is-swiping-back');
         if (activePanel) {
@@ -7264,15 +7458,14 @@
         state = 'idle';
       }
 
-      document.addEventListener('touchstart', (e) => {
-        if (state !== 'idle' || e.touches.length !== 1) return;
+      function onDragStart(clientX, clientY, target) {
+        if (state !== 'idle') return;
         const cur = getCurrentActiveView();
         if (!cur || cur.id === 'view-home') return;
-        if (isBlockedTarget(e.target)) return;
+        if (isBlockedTarget(target)) return;
 
-        const t = e.touches[0];
-        startX = t.clientX;
-        startY = t.clientY;
+        startX = clientX;
+        startY = clientY;
         startTime = performance.now();
         currentDx = 0;
         activePanel = cur;
@@ -7280,29 +7473,32 @@
         const curViewId = cur.id.replace('view-', '');
         startNavIdx = Math.max(0, bnavBtns.findIndex(b => b.dataset.bnav === curViewId));
         state = 'tracking';
-      }, { passive: true });
+      }
 
-      document.addEventListener('touchmove', (e) => {
+      function onDragMove(clientX, clientY, rawEvent) {
         if (state !== 'tracking' && state !== 'swiping') return;
-        if (!activePanel || e.touches.length !== 1) return;
+        if (!activePanel) return;
 
-        const t = e.touches[0];
-        const dx = t.clientX - startX;
-        const dy = t.clientY - startY;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
 
         if (state === 'tracking') {
-          if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) {
+          // 垂直捲動優先放行
+          if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
             state = 'idle';
             activePanel = null;
             return;
           }
+          // 往左滑不觸發返回
           if (dx < -10) {
             state = 'idle';
             activePanel = null;
             return;
           }
-          if (dx > 16 && dx > Math.abs(dy) * 1.35) {
+          // 確認為從左往右滑動：立即鎖定進入 FB 雙頁拼接模式
+          if (dx > 12 && dx > Math.abs(dy) * 1.15) {
             state = 'swiping';
+            prepareHomePreview();
             mainEl.classList.add('is-swiping-back');
             activePanel.classList.add('swipe-active-page');
             homePanel.classList.add('swipe-underlay-home');
@@ -7313,33 +7509,34 @@
         }
 
         if (state === 'swiping') {
+          if (rawEvent && rawEvent.cancelable) rawEvent.preventDefault();
           const vw = window.innerWidth || 390;
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
 
-          // 雙頁無縫左右拼接位移
+          // FB 風格：公告頁（左）與當前頁（右）1:1 無縫左右拼接跟手滑動
           activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
           homePanel.style.transform = `translate3d(${currentDx - vw}px, 0, 0)`;
-          homePanel.style.setProperty('--swipe-dim', (0.09 * (1 - progress)).toFixed(3));
+          homePanel.style.setProperty('--swipe-dim', (0.12 * (1 - progress)).toFixed(3));
 
-          // 底部懸浮藥丸跟隨進度往「公告」滑動
+          // 底部懸浮藥丸同步跟隨滑回「公告」
           if (bottomNavPill && startNavIdx > 0) {
             const interpIdx = startNavIdx * (1 - progress);
             bottomNavPill.style.transform = `translateX(${interpIdx * 100}%)`;
           }
 
-          // 左側浮動膠囊視覺回饋
-          const ready = progress >= 0.28;
-          const pillAlpha = Math.min(1, progress * 3.4);
-          const pillShift = Math.min(18, currentDx * 0.14);
+          // 左側浮動膠囊回饋
+          const ready = progress >= 0.25;
+          const pillAlpha = Math.min(1, progress * 3.6);
+          const pillShift = Math.min(20, currentDx * 0.16);
           pill.style.opacity = pillAlpha.toFixed(3);
-          pill.style.transform = `translate3d(${pillShift}px, -50%, 0) scale(${ready ? 1.03 : 0.96})`;
+          pill.style.transform = `translate3d(${pillShift}px, -50%, 0) scale(${ready ? 1.04 : 0.96})`;
           pill.classList.toggle('is-ready', ready);
           if (pillText) pillText.textContent = ready ? '放開返回公告' : '右滑返回公告';
         }
-      }, { passive: true });
+      }
 
-      function finishSwipe() {
+      function onDragEnd() {
         if (state === 'tracking') {
           state = 'idle';
           activePanel = null;
@@ -7351,16 +7548,16 @@
         const vw = window.innerWidth || 390;
         const elapsed = Math.max(1, performance.now() - startTime);
         const velocity = currentDx / elapsed; // px/ms
-        const shouldCommit = currentDx >= vw * 0.28 || (velocity > 0.45 && currentDx > 48);
+        const shouldCommit = currentDx >= vw * 0.25 || (velocity > 0.38 && currentDx > 36);
 
-        const ease = 'transform 0.34s cubic-bezier(0.16, 1, 0.3, 1)';
+        const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
         activePanel.style.transition = ease;
         homePanel.style.transition = ease;
-        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.34s cubic-bezier(0.16, 1, 0.3, 1)';
+        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
-          homePanel.style.transform = 'translate3d(0, 0, 0)';
+          homePanel.style.transform = `translate3d(0, 0, 0)`;
           homePanel.style.setProperty('--swipe-dim', '0');
           if (bottomNavPill) bottomNavPill.style.transform = 'translateX(0%)';
           pill.style.opacity = '0';
@@ -7368,23 +7565,37 @@
           setTimeout(() => {
             cleanupSwipeStyles();
             navigate('home', null, { instant: true });
-          }, 340);
+          }, 320);
         } else {
-          activePanel.style.transform = 'translate3d(0, 0, 0)';
+          activePanel.style.transform = `translate3d(0, 0, 0)`;
           homePanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
           if (bottomNavPill) bottomNavPill.style.transform = `translateX(${startNavIdx * 100}%)`;
           pill.style.opacity = '0';
 
           setTimeout(() => {
             cleanupSwipeStyles();
-          }, 340);
+          }, 320);
         }
       }
 
-      document.addEventListener('touchend', finishSwipe, { passive: true });
-      document.addEventListener('touchcancel', finishSwipe, { passive: true });
-    })();
+      // 行動裝置觸控事件（touchmove 設 passive: false 以確保橫向拼接滑動不被系統捲動搶走）
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        onDragStart(t.clientX, t.clientY, e.target);
+      }, { passive: true });
 
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        onDragMove(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      document.addEventListener('touchend', onDragEnd, { passive: true });
+      document.addEventListener('touchcancel', onDragEnd, { passive: true });
+    })();
   </script>
+
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
