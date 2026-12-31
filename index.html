@@ -6246,6 +6246,187 @@
       }
     }
 
+
+    /* =========================================================
+       優化 17（全站集體精修）：視覺層次美化 × 排版細節 × Lightbox 絲滑過渡 × 桌面微光互動
+       （完整保留優化 16 手機防抖定案，不對手機捲動層增加任何負擔）
+       ========================================================= */
+    /* 1. 修復 Lightbox 無法淡入過渡的瑕疵，改為 visibility + opacity + scale 物理曲線動畫 */
+    .lightbox {
+      display: flex !important;
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s var(--ease-physics), visibility 0.26s var(--ease-physics);
+    }
+
+    .lightbox.open {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .lightbox-img {
+      transform: scale(0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      transition: transform 0.34s var(--ease-physics);
+    }
+
+    .lightbox.open .lightbox-img {
+      transform: scale(1);
+    }
+
+    /* 2. 首頁 Hero 細膩五線譜意象光紋 */
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.032) 0px,
+        rgba(255, 255, 255, 0.032) 1px,
+        transparent 1px,
+        transparent 18px
+      );
+      mask-image: radial-gradient(ellipse 80% 70% at 80% 25%, #000 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 80% 25%, #000 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 3. 區塊主標與副標加上深藍垂直飾條，強化視覺層級與掃描性 */
+    .section-head h2,
+    .sub-heading {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .section-head h2::before,
+    .sub-heading::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.2em;
+      bottom: 0.2em;
+      width: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #3B82F6 0%, var(--brand) 100%);
+    }
+
+    /* 4. 曲目編號徽章、時間軸與統計卡微質感升級 */
+    .rep-num {
+      background: linear-gradient(135deg, #2563EB 0%, var(--brand) 100%);
+      box-shadow: 0 3px 8px -2px rgba(26, 43, 76, 0.35);
+    }
+
+    .phase-label {
+      border: 1px solid rgba(26, 43, 76, 0.10);
+      box-shadow: 0 2px 6px -2px rgba(26, 43, 76, 0.08);
+    }
+
+    .text-cal-month-title {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--brand-soft) 0%, rgba(238, 242, 248, 0.35) 100%);
+      border-bottom: none;
+      border-left: 3.5px solid var(--brand);
+    }
+
+    .card.pinned {
+      box-shadow: 0 12px 32px -12px rgba(185, 28, 28, 0.16), 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card.pinned-secondary {
+      box-shadow: 0 12px 32px -12px rgba(217, 119, 6, 0.16), 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    /* 5. 指揮小卡正面加上極低調的翻轉引導微標，不影響既有人物資訊對齊 */
+    .conductor-front::after {
+      content: "點擊查看簡介 ↻";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.62);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    body.is-admin-mode .conductor-front::after {
+      display: none;
+    }
+
+    /* 6. 閱讀進度條與頁尾精緻漸層 */
+    .scroll-progress {
+      background: linear-gradient(90deg, #60A5FA 0%, #2563EB 55%, var(--brand) 100%);
+    }
+
+    footer {
+      background: linear-gradient(180deg, #1E3259 0%, var(--brand) 40%, var(--brand-dark) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 7. 桌機限定：滑鼠微光跟隨（Subtle Card Spotlight），手機觸控裝置不啟用 */
+    @media (hover: hover) and (pointer: fine) {
+      .res-cat-btn,
+      .quick-tile {
+        --spot-x: 50%;
+        --spot-y: 50%;
+      }
+
+      .res-cat-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(240px circle at var(--spot-x) var(--spot-y), rgba(59, 130, 246, 0.09), transparent 65%);
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .res-cat-btn > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .res-cat-btn:hover::before {
+        opacity: 1;
+      }
+
+      .quick-tile:not(.highlight):not(.highlight-secondary) {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quick-tile:not(.highlight):not(.highlight-secondary)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(200px circle at var(--spot-x) var(--spot-y), rgba(255, 255, 255, 0.18), transparent 68%);
+        opacity: 0;
+        transition: opacity 0.26s ease;
+        pointer-events: none;
+      }
+
+      .quick-tile:not(.highlight):not(.highlight-secondary):hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* 8. 尊重減少動態設定 */
+    @media (prefers-reduced-motion: reduce) {
+      .lightbox,
+      .lightbox-img {
+        transition: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -8391,11 +8572,20 @@
       document.body.style.overflow = 'hidden';
     }
 
+    function _hasAnyOverlayOpen() {
+      return Boolean(
+        document.getElementById('nav-drawer')?.classList.contains('open') ||
+        document.getElementById('lightbox')?.classList.contains('open') ||
+        document.getElementById('search-modal')?.classList.contains('open') ||
+        document.querySelector('.fb-modal.open')
+      );
+    }
+
     function closeDrawer() {
-      document.getElementById('nav-drawer').classList.remove('open');
-      document.getElementById('drawer-backdrop').classList.remove('open');
-      document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      document.getElementById('nav-drawer')?.classList.remove('open');
+      document.getElementById('drawer-backdrop')?.classList.remove('open');
+      document.querySelector('.menu-btn')?.setAttribute('aria-expanded', 'false');
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
     }
 
     const _navHistory = [];
@@ -8572,6 +8762,7 @@
       requestAnimationFrame(() => {
         initScrollReveal(document.getElementById('view-' + viewId));
         syncAllIndicators();
+        if (typeof refreshDocHeightCache === 'function') refreshDocHeightCache();
         updateScrollEffects();
         if (typeof window.updateLiquidGlassContrast === "function") window.updateLiquidGlassContrast();
       });
@@ -8583,6 +8774,7 @@
       document.querySelectorAll('.act-btn').forEach(btn => {
         const isActive = btn.dataset.act === actId;
         btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         if (isActive && switcher && switcher.scrollWidth > switcher.clientWidth) {
           const targetLeft = Math.max(0, btn.offsetLeft - (switcher.clientWidth - btn.offsetWidth) / 2);
           switcher.scrollTo({ left: targetLeft, behavior: 'smooth' });
@@ -8597,17 +8789,22 @@
       requestAnimationFrame(() => {
         syncSlidingIndicator(document.querySelector('.act-switcher'));
         initScrollReveal(document.getElementById('act-' + actId));
+        if (typeof refreshDocHeightCache === 'function') refreshDocHeightCache();
+        if (typeof updateScrollEffects === 'function') updateScrollEffects();
       });
     }
 
     function filterNotices(cat, btnEl) {
-      document.querySelectorAll('#view-home .filter-pill').forEach(p => p.classList.remove('active'));
-      btnEl.classList.add('active');
+      document.querySelectorAll('#view-home .filter-pill').forEach(p => {
+        const isAct = (p === btnEl);
+        p.classList.toggle('active', isAct);
+        p.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
       const list = document.getElementById('notice-list');
       let shown = 0;
       document.querySelectorAll('#notice-list .card').forEach(card => {
         const show = (cat === 'all' || card.dataset.cat === cat);
-        card.style.display = show ? 'block' : 'none';
+        card.style.display = show ? '' : 'none';
         if (show) shown++;
       });
       if (list) {
@@ -8621,6 +8818,10 @@
         }
       }
       syncSlidingIndicator(btnEl.closest('.filter-row'));
+      requestAnimationFrame(() => {
+        if (typeof refreshDocHeightCache === 'function') refreshDocHeightCache();
+        if (typeof updateScrollEffects === 'function') updateScrollEffects();
+      });
     }
 
     function filterCalendar(type, btnEl) {
@@ -9285,13 +9486,14 @@
       const lb = document.getElementById('lightbox');
       const img = document.getElementById('lightbox-img');
       const title = document.getElementById('lightbox-title');
-      if (which === 'winter') {
-        img.src = document.getElementById('img-seat-winter').src;
-        title.textContent = '2026 冬季成發—管樂團座位圖（74 人）';
-      } else {
-        img.src = document.getElementById('img-seat-opening').src;
-        title.textContent = '2026 期初音樂會—管樂團座位圖（57 人）';
-      }
+      const srcEl = document.getElementById(which === 'winter' ? 'img-seat-winter' : 'img-seat-opening');
+      if (!lb || !img || !srcEl) return;
+      img.src = srcEl.src;
+      const labelText = which === 'winter'
+        ? '2026 冬季成發—管樂團座位圖（74 人）'
+        : '2026 期初音樂會—管樂團座位圖（57 人）';
+      img.alt = labelText;
+      if (title) title.textContent = labelText;
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -9309,18 +9511,26 @@
     }
 
     function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
+      const lb = document.getElementById('lightbox');
+      if (!lb || !lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
     }
 
     function copySiteLink() {
       const url = window.location.origin + window.location.pathname;
       const btn = document.getElementById('copy-link-btn');
-      const label = btn.querySelector('span');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
+      const label = btn ? btn.querySelector('span') : null;
+      const onCopied = () => {
+        if (label) {
           label.textContent = '已複製網站網址 ✓';
-          setTimeout(() => { label.textContent = '複製本站網址分享'; }, 2000);
+          setTimeout(() => { label.textContent = '複製本站網址分享'; }, 2200);
+        }
+        if (typeof showAdminToast === 'function') showAdminToast('已複製網站網址，可直接貼上分享');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(onCopied).catch(() => {
+          window.prompt('請複製以下網址：', url);
         });
       } else {
         window.prompt('請複製以下網址：', url);
@@ -9663,6 +9873,18 @@
       }
 
       applyHashRoute(window.location.hash, true);
+      
+      /* 桌機滑鼠微光跟隨（僅在具備精細滑鼠裝置執行，完全不影響手機觸控效能） */
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest('.res-cat-btn, .quick-tile');
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${Math.round(e.clientX - r.left)}px`);
+          card.style.setProperty('--spot-y', `${Math.round(e.clientY - r.top)}px`);
+        }, { passive: true });
+      }
+
       window.addEventListener('popstate', () => {
         applyHashRoute(window.location.hash, true);
       });
