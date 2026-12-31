@@ -3314,20 +3314,23 @@
       flex: 1;
       min-width: 0;
       overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
       mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .marquee-viewport.is-dragging {
+      cursor: grabbing;
     }
 
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
       will-change: transform;
-    }
-
-    .announce-marquee:hover .marquee-track,
-    .announce-marquee:focus-within .marquee-track {
-      animation-play-state: paused;
+      animation: none;
     }
 
     .marquee-group {
@@ -3351,6 +3354,7 @@
       white-space: nowrap;
       letter-spacing: 0.02em;
       transition: color 0.18s ease;
+      -webkit-user-drag: none;
     }
 
     .marquee-link:hover {
@@ -5841,5 +5845,130 @@
       }
     });
   </script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const marquee = document.querySelector('.announce-marquee');
+      const viewport = document.querySelector('.marquee-viewport');
+      const track = document.querySelector('.marquee-track');
+      if (!marquee || !viewport || !track) return;
+
+      // 尊重系統「減少動態」設定
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      // === 跑馬燈速度（像素/秒）：數字越大越快 ===
+      const SPEED = 140;
+
+      let groupWidth = 0;
+      let offset = 0;
+      let isDragging = false;
+      let isHovered = false;
+      let hasDragged = false;
+      let startX = 0;
+      let lastX = 0;
+      let lastTime = performance.now();
+
+      // 自動補足群組數量，確保寬螢幕或左右拖動時不會出現空白
+      function setupGroups() {
+        const firstGroup = track.querySelector('.marquee-group');
+        if (!firstGroup) return;
+
+        groupWidth = firstGroup.getBoundingClientRect().width;
+        if (groupWidth === 0) return;
+
+        const neededCopies = Math.ceil(viewport.clientWidth / groupWidth) + 2;
+        const currentCopies = track.querySelectorAll('.marquee-group').length;
+
+        for (let i = currentCopies; i < neededCopies; i++) {
+          const clone = firstGroup.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+          track.appendChild(clone);
+        }
+      }
+
+      // 讓位移維持在 [-groupWidth, 0) 區間，實現左右雙向無縫循環
+      function wrapOffset(val) {
+        if (!groupWidth) return 0;
+        return ((val % groupWidth) - groupWidth) % groupWidth;
+      }
+
+      function render() {
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        if (!isDragging && !isHovered && groupWidth > 0) {
+          offset = wrapOffset(offset - SPEED * dt);
+          render();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      // 滑鼠懸停時暫停（保留原本的互動體驗）
+      marquee.addEventListener('mouseenter', () => { isHovered = true; });
+      marquee.addEventListener('mouseleave', () => {
+        isHovered = false;
+        lastTime = performance.now();
+      });
+
+      // 開始拖動（同時支援滑鼠與觸控）
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        hasDragged = false;
+        startX = e.clientX;
+        lastX = e.clientX;
+        viewport.classList.add('is-dragging');
+      });
+
+      // 拖動中
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+
+        if (Math.abs(e.clientX - startX) > 5) {
+          hasDragged = true;
+        }
+
+        offset = wrapOffset(offset + dx);
+        render();
+      });
+
+      // 放開後立即從當前位置繼續跑
+      function stopDragging() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        lastTime = performance.now();
+      }
+
+      window.addEventListener('pointerup', stopDragging);
+      window.addEventListener('pointercancel', stopDragging);
+
+      // 防止瀏覽器預設的連結拖曳殘影
+      viewport.addEventListener('dragstart', (e) => e.preventDefault());
+
+      // 若剛才是在拖動，攔截 click 避免誤觸開啟連結
+      viewport.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      }, true);
+
+      window.addEventListener('resize', setupGroups);
+
+      setupGroups();
+      requestAnimationFrame(animate);
+    });
+  </script>
+  
 </body>
 </html>
