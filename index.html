@@ -5604,6 +5604,277 @@
       }
     }
 
+
+    /* =========================================================
+       優化 13：FB 原生無縫垂直切線修正 × 官方海報淡入 × 手機／電腦雙端區隔與優化
+       ========================================================= */
+    /* FB 風格滿版固定圖層（跨分頁右滑：零圓角、零頁尾露餡、俐落 1px 切線與柔和陰影） */
+    .view-panel.fb-fixed-pane {
+      position: fixed !important;
+      top: var(--header-total-h) !important;
+      left: 0 !important;
+      width: 100vw !important;
+      bottom: 0 !important;
+      margin: 0 !important;
+      background: var(--bg) !important;
+      border-radius: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none;
+      will-change: transform;
+    }
+
+    .view-panel.fb-fixed-pane::-webkit-scrollbar {
+      display: none;
+    }
+
+    .view-panel.swipe-active-page.fb-fixed-pane {
+      z-index: 12 !important;
+      box-shadow:
+        -1px 0 0 rgba(15, 23, 42, 0.12),
+        -14px 0 32px rgba(15, 23, 42, 0.14) !important;
+    }
+
+    .view-panel.swipe-underlay-home.fb-fixed-pane {
+      z-index: 10 !important;
+      display: block !important;
+      pointer-events: none !important;
+      animation: none !important;
+    }
+
+    /* FB 風格同分頁子層滑動舞台（嚴格裁切於 .inner-header 下方，絕不重疊標題） */
+    .fb-sub-stage {
+      position: relative !important;
+      overflow: hidden !important;
+      background: var(--bg) !important;
+      min-height: calc(100dvh - var(--header-total-h) - 120px);
+    }
+
+    .fb-sub-stage > .container {
+      position: static !important;
+    }
+
+    .fb-sub-stage .res-hub-grid.swipe-sub-underlay {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: var(--sp-3) var(--sp-2) var(--sp-4) !important;
+      margin: 0 !important;
+      background: var(--bg) !important;
+      z-index: 10 !important;
+      pointer-events: none !important;
+      will-change: transform;
+    }
+
+    .fb-sub-stage .res-hub-grid.swipe-sub-underlay::after {
+      content: "";
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(15, 23, 42, var(--swipe-dim, 0.08));
+      pointer-events: none;
+    }
+
+    .fb-sub-stage .res-detail-wrap.swipe-sub-active {
+      position: relative !important;
+      z-index: 12 !important;
+      margin: calc(var(--sp-3) * -1) calc(var(--sp-2) * -1) calc(var(--sp-4) * -1) !important;
+      padding: var(--sp-3) var(--sp-2) var(--sp-4) !important;
+      background: var(--bg) !important;
+      border-radius: 0 !important;
+      min-height: calc(100dvh - var(--header-total-h) - 120px) !important;
+      box-shadow:
+        -1px 0 0 rgba(15, 23, 42, 0.12),
+        -14px 0 32px rgba(15, 23, 42, 0.14) !important;
+      will-change: transform;
+    }
+
+    /* 音樂會官方海報載入淡入與細節 */
+    .concert-poster-img {
+      background: #0F172A;
+    }
+
+    .concert-poster-img.is-official-poster {
+      animation: posterFadeIn 0.35s ease;
+    }
+
+    @keyframes posterFadeIn {
+      from { opacity: 0.35; }
+      to   { opacity: 1; }
+    }
+
+    /* =========================================================
+       手機版專屬優化（max-width: 767px）
+       ========================================================= */
+    @media (max-width: 767px) {
+      .concert-poster-btn {
+        width: 86px;
+        border-radius: 10px;
+      }
+
+      .concert-card-top {
+        gap: 12px;
+      }
+
+      .concert-card-body h3 {
+        font-size: 1rem;
+      }
+
+      .concert-summary {
+        font-size: 0.85rem;
+        line-height: 1.66;
+      }
+
+      .page-hero {
+        padding: 20px 0 24px;
+      }
+
+      .hero-top {
+        margin-bottom: 18px;
+      }
+
+      .quick-tile {
+        min-height: 74px;
+        padding: 11px 12px;
+      }
+    }
+
+    /* =========================================================
+       電腦版寬螢幕專屬區隔與優化（min-width: 1024px）
+       ========================================================= */
+    @media (min-width: 1024px) {
+      :root {
+        --container-max: 1160px;
+        --header-h: 68px;
+      }
+
+      .topbar-inner {
+        gap: 18px;
+      }
+
+      .brand-name {
+        font-size: 1.06rem;
+      }
+
+      .desktop-nav {
+        gap: 6px;
+      }
+
+      .desktop-nav-btn {
+        padding: 9px 15px;
+        font-size: 0.93rem;
+      }
+
+      /* 電腦版首頁 Hero 更寬敞俐落 */
+      .page-hero {
+        padding: 44px 0 48px;
+      }
+
+      .hero-emblem {
+        height: 104px;
+      }
+
+      .quick-grid {
+        gap: 16px;
+      }
+
+      .quick-tile {
+        min-height: 92px;
+        padding: 16px 18px;
+      }
+
+      .quick-tile-title {
+        font-size: 1.02rem;
+      }
+
+      /* 電腦版首頁公告流：置頂全寬＋一般公告雙欄卡片牆 */
+      #notice-list.stack {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      #notice-list .card.pinned,
+      #notice-list .card.pinned-secondary,
+      #notice-list .filter-empty-note {
+        grid-column: 1 / -1;
+      }
+
+      #notice-list .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #notice-list .card .card-footer {
+        margin-top: auto;
+        padding-top: 14px;
+      }
+
+      /* 電腦版管樂音樂會節目牆：重磅推薦全寬大視覺＋其餘雙欄並排 */
+      #concert-list.stack {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      #concert-list .concert-card.pinned,
+      #concert-list .empty-state {
+        grid-column: 1 / -1;
+      }
+
+      #concert-list .concert-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #concert-list .concert-card.pinned .concert-poster-btn {
+        width: 148px;
+        border-radius: 14px;
+      }
+
+      #concert-list .concert-card:not(.pinned) .concert-poster-btn {
+        width: 108px;
+      }
+
+      #concert-list .concert-card .card-footer {
+        margin-top: auto;
+        padding-top: 14px;
+      }
+
+      /* 電腦版活動檔期：曲目清單雙欄＋切換列自然平鋪 */
+      .repertoire-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .act-switcher {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      /* 電腦版行事曆：更大月曆視窗 */
+      .calendar-frame-box iframe {
+        height: 660px;
+      }
+
+      /* 電腦版請假規範：最佳長文閱讀行寬置中 */
+      #view-rules .rule-box,
+      #view-rules .rules-toolbar,
+      #view-rules .callout {
+        max-width: 880px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -7712,7 +7983,7 @@
       <strong id="lightbox-title">管樂團座位圖</strong>
       <button class="btn btn-light btn-sm" onclick="closeLightbox()">關閉 ✕</button>
     </div>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="放大檢視的管樂團座位圖" />
+    <img id="lightbox-img" class="lightbox-img" referrerpolicy="no-referrer" src="" alt="放大檢視的管樂團座位圖" />
   </div>
 
   <!-- 頁尾 -->
@@ -8285,17 +8556,150 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
+    // 直接從售票網站（OPENTIX / KKTIX 等）抓取官方海報（og:image）並快取 24 小時
+    const CONCERT_POSTER_CACHE_KEY = 'ncku_concert_official_posters_v1';
+    const CONCERT_POSTER_CACHE_TTL = 24 * 60 * 60 * 1000;
+    const _posterFetchInFlight = new Set();
+
+    function loadPosterCache() {
+      try {
+        const raw = localStorage.getItem(CONCERT_POSTER_CACHE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePosterCache(cache) {
+      try {
+        localStorage.setItem(CONCERT_POSTER_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    function getCachedOfficialPoster(url) {
+      if (!url) return '';
+      const cache = loadPosterCache();
+      const entry = cache[url];
+      if (!entry || !entry.imgUrl) return '';
+      if (Date.now() - (entry.ts || 0) > CONCERT_POSTER_CACHE_TTL) return '';
+      return entry.imgUrl;
+    }
+
+    function isValidPosterUrl(u) {
+      if (!u || typeof u !== 'string') return false;
+      const s = u.trim();
+      if (!/^https?:\/\//i.test(s)) return false;
+      if (/favicon|apple-touch-icon|opentix[-_]?logo/i.test(s)) return false;
+      return true;
+    }
+
+    async function fetchOfficialPosterFromUrl(ticketUrl) {
+      if (!ticketUrl || !/^https?:\/\//i.test(ticketUrl)) return '';
+
+      // 來源 1：Microlink OpenGraph API（免費支援 CORS，直接擷取 OPENTIX og:image 官方海報）
+      try {
+        const r1 = await fetch(
+          `https://api.microlink.io/?url=${encodeURIComponent(ticketUrl)}`,
+          { cache: 'no-store' }
+        );
+        if (r1.ok) {
+          const j1 = await r1.json();
+          const candidate = j1?.data?.image?.url || j1?.data?.logo?.url || '';
+          if (isValidPosterUrl(candidate)) return candidate;
+        }
+      } catch (e) {}
+
+      // 來源 2：AllOrigins 代理讀取售票網頁 HTML，擷取 <meta property="og:image">
+      try {
+        const r2 = await fetch(
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(ticketUrl)}`,
+          { cache: 'no-store' }
+        );
+        if (r2.ok) {
+          const text = await r2.text();
+          const m =
+            text.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
+            text.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+            text.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+          if (m && m[1]) {
+            const cleaned = m[1].replace(/&amp;/g, '&').trim();
+            if (isValidPosterUrl(cleaned)) return cleaned;
+          }
+        }
+      } catch (e) {}
+
+      return '';
+    }
+
+    function applyOfficialPosterToDom(concertId, imgUrl) {
+      const card = document.querySelector(`[data-concert-id="${CSS.escape(concertId)}"]`);
+      if (!card) return;
+      const img = card.querySelector('.concert-poster-img');
+      if (!img || img.dataset.officialLoaded === '1') return;
+
+      const preloader = new Image();
+      preloader.referrerPolicy = 'no-referrer';
+      preloader.onload = () => {
+        img.src = imgUrl;
+        img.dataset.officialLoaded = '1';
+        img.classList.add('is-official-poster');
+      };
+      preloader.src = imgUrl;
+    }
+
+    async function fetchAllOfficialConcertPosters(forceRefresh = false) {
+      if (!Array.isArray(currentConcerts) || !currentConcerts.length) return;
+      const cache = loadPosterCache();
+      let cacheDirty = false;
+
+      const tasks = currentConcerts.map(async (c) => {
+        if (!c || !c.url || (c.poster && String(c.poster).trim())) return;
+        const cached = !forceRefresh ? getCachedOfficialPoster(c.url) : '';
+        if (cached) {
+          applyOfficialPosterToDom(c.id, cached);
+          return;
+        }
+        if (_posterFetchInFlight.has(c.url)) return;
+        _posterFetchInFlight.add(c.url);
+        try {
+          const officialUrl = await fetchOfficialPosterFromUrl(c.url);
+          if (officialUrl) {
+            cache[c.url] = { imgUrl: officialUrl, ts: Date.now() };
+            cacheDirty = true;
+            applyOfficialPosterToDom(c.id, officialUrl);
+          }
+        } finally {
+          _posterFetchInFlight.delete(c.url);
+        }
+      });
+
+      await Promise.allSettled(tasks);
+      if (cacheDirty) savePosterCache(cache);
+    }
+
     function getConcertPosterSrc(c) {
       if (c && c.poster && String(c.poster).trim()) {
         return String(c.poster).trim();
       }
+      const cached = c && c.url ? getCachedOfficialPoster(c.url) : '';
+      if (cached) return cached;
       return buildConcertPosterSvg(c || {});
+    }
+
+    function handlePosterImgError(imgEl, concertId) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      const item = currentConcerts.find(c => c.id === concertId);
+      imgEl.src = buildConcertPosterSvg(item || {});
     }
 
     function openConcertPoster(concertId) {
       const item = currentConcerts.find(c => c.id === concertId);
       if (!item) return;
-      openImageLightbox(getConcertPosterSrc(item), `${item.title} — 音樂會海報`);
+      const card = document.querySelector(`[data-concert-id="${CSS.escape(concertId)}"]`);
+      const domImg = card ? card.querySelector('.concert-poster-img') : null;
+      const src = (domImg && domImg.src) ? domImg.src : getConcertPosterSrc(item);
+      openImageLightbox(src, `${item.title} — 官方海報`);
     }
 
     function handleConcertPosterUpload(inputEl) {
@@ -8386,7 +8790,7 @@
           <article class="${cardCls} concert-card" data-concert-id="${escapeHtml(c.id)}" data-region="${escapeHtml(c.regions.join(' '))}">
             <div class="concert-card-top">
               <button type="button" class="concert-poster-btn" aria-label="放大檢視${escapeHtml(c.title)}海報" onclick="openConcertPoster('${escapeHtml(c.id)}')">
-                <img class="concert-poster-img" src="${posterSrc}" alt="${escapeHtml(c.title)}音樂會海報" loading="lazy" />
+                <img class="concert-poster-img" src="${posterSrc}" alt="${escapeHtml(c.title)}官方海報" loading="lazy" referrerpolicy="no-referrer" onerror="handlePosterImgError(this, '${escapeHtml(c.id)}')" />
                 <span class="concert-poster-zoom" aria-hidden="true">檢視</span>
               </button>
               <div class="concert-card-body">
@@ -8415,6 +8819,7 @@
 
       initScrollReveal(container);
       if (typeof attachConcertAdminControls === 'function') attachConcertAdminControls();
+      fetchAllOfficialConcertPosters(false);
     }
 
     async function syncConcerts(isManual = false) {
@@ -8445,6 +8850,7 @@
       }
 
       renderConcerts();
+      if (isManual) fetchAllOfficialConcertPosters(true);
 
       const nowStr = formatTaipeiDateTime(new Date());
       if (dotEl) dotEl.classList.remove('is-loading');
@@ -9363,6 +9769,7 @@
     // =========================================================
     (function initStitchedSwipeBack() {
       const mainEl = document.querySelector('main');
+      const footerEl = document.querySelector('footer');
       const bottomNavPill = document.getElementById('bottom-nav-pill-bg');
       const bottomNavEl = document.querySelector('.bottom-nav');
       if (!mainEl) return;
@@ -9375,8 +9782,10 @@
       let prevPanel = null;
       let prevState = null;
       let isSamePanelBack = false;
+      let resSectionEl = null;
       let resHubEl = null;
       let resDetailEl = null;
+      let savedActiveScrollY = 0;
       let startNavIdx = 0;
       let targetNavIdx = 0;
       let state = 'idle'; // 'idle' | 'tracking' | 'swiping' | 'animating'
@@ -9386,10 +9795,12 @@
       }
 
       function isBlockedTarget(target, clientY) {
+        // 僅在手機版啟用右滑返回，與電腦版明確區隔
+        if (window.innerWidth >= 768) return true;
         if (!target || !target.closest) return true;
         if (bottomNavEl && bottomNavEl.classList.contains('is-scrubbing')) return true;
         if (target.closest('.bottom-nav, .back-to-top-btn')) return true;
-        if (typeof clientY === 'number' && window.innerWidth < 768 && clientY >= (window.innerHeight - 96)) {
+        if (typeof clientY === 'number' && clientY >= (window.innerHeight - 96)) {
           return true;
         }
         if (document.getElementById('nav-drawer')?.classList.contains('open')) return true;
@@ -9404,24 +9815,27 @@
         panel.querySelectorAll('.reveal-item').forEach(el => {
           el.classList.add('is-visible', 'is-settled');
         });
-        if (typeof scrollY === 'number' && scrollY > 0) {
+        if (typeof scrollY === 'number' && scrollY >= 0) {
           panel.scrollTop = scrollY;
         }
       }
 
       function cleanupSwipeStyles() {
         mainEl.classList.remove('is-swiping-back');
+        if (footerEl) footerEl.style.visibility = '';
         if (activePanel) {
-          activePanel.classList.remove('swipe-active-page');
+          activePanel.classList.remove('swipe-active-page', 'fb-fixed-pane');
           activePanel.style.transition = '';
           activePanel.style.transform = '';
-          activePanel.style.borderRadius = '';
         }
         if (prevPanel) {
-          prevPanel.classList.remove('swipe-underlay-home');
+          prevPanel.classList.remove('swipe-underlay-home', 'fb-fixed-pane');
           prevPanel.style.transition = '';
           prevPanel.style.transform = '';
           prevPanel.style.removeProperty('--swipe-dim');
+        }
+        if (resSectionEl) {
+          resSectionEl.classList.remove('fb-sub-stage');
         }
         if (resHubEl) {
           resHubEl.classList.remove('swipe-sub-underlay');
@@ -9433,12 +9847,12 @@
           resDetailEl.classList.remove('swipe-sub-active');
           resDetailEl.style.transition = '';
           resDetailEl.style.transform = '';
-          resDetailEl.style.borderRadius = '';
         }
         if (bottomNavPill) bottomNavPill.style.transition = '';
         activePanel = null;
         prevPanel = null;
         prevState = null;
+        resSectionEl = null;
         resHubEl = null;
         resDetailEl = null;
         isSamePanelBack = false;
@@ -9464,10 +9878,12 @@
         currentDx = 0;
         activePanel = cur;
         prevState = targetPrev;
+        savedActiveScrollY = window.scrollY || 0;
         isSamePanelBack = (candidatePrevPanel === cur && targetPrev.viewId === 'resources' && !targetPrev.resCat);
         prevPanel = isSamePanelBack ? null : candidatePrevPanel;
 
         if (isSamePanelBack) {
+          resSectionEl = cur.querySelector('.section');
           resHubEl = document.getElementById('res-hub');
           resDetailEl = document.getElementById('res-detail');
         }
@@ -9496,6 +9912,7 @@
             activePanel = null;
             prevPanel = null;
             prevState = null;
+            resSectionEl = null;
             resHubEl = null;
             resDetailEl = null;
             return;
@@ -9505,6 +9922,7 @@
             activePanel = null;
             prevPanel = null;
             prevState = null;
+            resSectionEl = null;
             resHubEl = null;
             resDetailEl = null;
             return;
@@ -9512,16 +9930,21 @@
           if (dx > 12 && dx > Math.abs(dy) * 1.15) {
             state = 'swiping';
             mainEl.classList.add('is-swiping-back');
-            if (isSamePanelBack && resHubEl && resDetailEl) {
+            if (isSamePanelBack && resSectionEl && resHubEl && resDetailEl) {
+              // 同分頁子層：在 .section 舞台內滿版左右緊連滑動，絕不重疊上方「其他資訊」標題
+              resSectionEl.classList.add('fb-sub-stage');
               preparePanelPreview(resHubEl, 0);
               resHubEl.style.display = 'grid';
               resHubEl.classList.add('swipe-sub-underlay');
               resDetailEl.classList.add('swipe-sub-active');
             } else {
-              activePanel.classList.add('swipe-active-page');
+              // 跨分頁：FB 雙頁滿版固定視口並排無縫滑動（無圓角、無頁尾露餡）
+              if (footerEl) footerEl.style.visibility = 'hidden';
+              activePanel.classList.add('swipe-active-page', 'fb-fixed-pane');
+              activePanel.scrollTop = savedActiveScrollY;
               if (prevPanel) {
+                prevPanel.classList.add('swipe-underlay-home', 'fb-fixed-pane');
                 preparePanelPreview(prevPanel, prevState.scrollY || 0);
-                prevPanel.classList.add('swipe-underlay-home');
               }
               if (bottomNavPill) bottomNavPill.style.transition = 'none';
             }
@@ -9535,19 +9958,14 @@
           const vw = window.innerWidth || 390;
           currentDx = Math.max(0, Math.min(vw, dx));
           const progress = currentDx / vw;
-          const cornerR = Math.min(16, progress * 24).toFixed(1);
-          const dimAlpha = (0.14 * (1 - progress)).toFixed(3);
+          const dimAlpha = (0.10 * (1 - progress)).toFixed(3);
 
           if (isSamePanelBack && resHubEl && resDetailEl) {
-            // 同分頁子層 FB 雙頁無縫連接：總覽（左）緊連子頁（右）1:1 同步滑入
             resDetailEl.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            resDetailEl.style.borderRadius = `${cornerR}px 0 0 ${cornerR}px`;
             resHubEl.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
             resHubEl.style.setProperty('--swipe-dim', dimAlpha);
           } else if (prevPanel) {
-            // 跨分頁 FB 雙頁無縫連接：上一頁（左）緊連當前頁（右）1:1 跟手滑動
             activePanel.style.transform = `translate3d(${currentDx}px, 0, 0)`;
-            activePanel.style.borderRadius = `${cornerR}px 0 0 ${cornerR}px`;
             prevPanel.style.transform = `translate3d(${(currentDx - vw).toFixed(1)}px, 0, 0)`;
             prevPanel.style.setProperty('--swipe-dim', dimAlpha);
             if (bottomNavPill) {
@@ -9564,6 +9982,7 @@
           activePanel = null;
           prevPanel = null;
           prevState = null;
+          resSectionEl = null;
           resHubEl = null;
           resDetailEl = null;
           return;
@@ -9577,7 +9996,7 @@
         const shouldCommit = currentDx >= vw * 0.22 || (velocity > 0.34 && currentDx > 32);
         const commitTarget = prevState;
 
-        const ease = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+        const ease = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (isSamePanelBack && resHubEl && resDetailEl) {
           resDetailEl.style.transition = ease;
@@ -9589,23 +10008,22 @@
             setTimeout(() => {
               cleanupSwipeStyles();
               restoreNavState(commitTarget, { instant: true });
-            }, 315);
+            }, 305);
           } else {
             resDetailEl.style.transform = `translate3d(0, 0, 0)`;
-            resDetailEl.style.borderRadius = '0px';
             resHubEl.style.transform = `translate3d(${-vw}px, 0, 0)`;
             setTimeout(() => {
               const hubRef = resHubEl;
               cleanupSwipeStyles();
               if (hubRef) hubRef.style.display = 'none';
-            }, 315);
+            }, 305);
           }
           return;
         }
 
         activePanel.style.transition = ease;
         if (prevPanel) prevPanel.style.transition = ease;
-        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (bottomNavPill) bottomNavPill.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
 
         if (shouldCommit) {
           activePanel.style.transform = `translate3d(${vw}px, 0, 0)`;
@@ -9618,16 +10036,15 @@
           setTimeout(() => {
             cleanupSwipeStyles();
             restoreNavState(commitTarget, { instant: true });
-          }, 315);
+          }, 305);
         } else {
           activePanel.style.transform = `translate3d(0, 0, 0)`;
-          activePanel.style.borderRadius = '0px';
           if (prevPanel) prevPanel.style.transform = `translate3d(${-vw}px, 0, 0)`;
           if (bottomNavPill) bottomNavPill.style.transform = `translate3d(${startNavIdx * 100}%, 0, 0)`;
 
           setTimeout(() => {
             cleanupSwipeStyles();
-          }, 315);
+          }, 305);
         }
       }
 
