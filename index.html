@@ -6094,6 +6094,96 @@
       }
     }
 
+
+    /* =========================================================
+       優化 16：修正手機版「活動檔期選單」與「搜尋結果列表」滾動顫抖（iOS Safari / WebKit 專屬防抖）
+       ========================================================= */
+    /* 1. 活動檔期與篩選列：移除會造成 WebKit 滾動顫抖的 scroll-snap 與捲動層 mask-image，改由獨立觸控軸與 GPU 圖層穩定 */
+    .act-switcher-wrap {
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
+    }
+
+    .act-switcher,
+    .filter-row {
+      scroll-snap-type: none !important;
+      touch-action: pan-x !important;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
+      transform: translateZ(0);
+    }
+
+    .act-btn {
+      scroll-snap-align: none !important;
+    }
+
+    /* 改於非捲動外框右側加上柔和漸層提示（不影響內部橫向捲動合成層） */
+    @media (max-width: 767px) {
+      .act-switcher-wrap::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 1px;
+        width: 24px;
+        background: linear-gradient(90deg, rgba(248, 250, 252, 0) 0%, var(--bg) 100%);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* 頂部列滾動時停用微縮放，避免緊貼其下的 sticky 活動列產生 1px 抖動 */
+      .topbar.is-scrolled .topbar-inner {
+        transform: none !important;
+      }
+    }
+
+    /* 2. 全站搜尋視窗與搜尋結果列表：消除雙層 backdrop-filter、dvh 動態高度跳動與捲動穿透顫抖 */
+    .search-modal {
+      overscroll-behavior: contain;
+      touch-action: none;
+    }
+
+    .search-dialog {
+      max-height: min(82svh, 660px);
+      background: #FFFFFF !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout paint;
+    }
+
+    .search-modal.open .search-dialog {
+      transform: none;
+    }
+
+    .search-results-wrap {
+      overscroll-behavior: contain;
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      will-change: scroll-position;
+    }
+
+    .search-result-item {
+      transform: none !important;
+      transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    @media (max-width: 767px) {
+      .search-modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(15, 23, 42, 0.56);
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -8427,11 +8517,13 @@
     }
 
     function switchActivity(actId, updateHash = true) {
+      const switcher = document.querySelector('.act-switcher');
       document.querySelectorAll('.act-btn').forEach(btn => {
         const isActive = btn.dataset.act === actId;
         btn.classList.toggle('active', isActive);
-        if (isActive) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (isActive && switcher && switcher.scrollWidth > switcher.clientWidth) {
+          const targetLeft = Math.max(0, btn.offsetLeft - (switcher.clientWidth - btn.offsetWidth) / 2);
+          switcher.scrollTo({ left: targetLeft, behavior: 'smooth' });
         }
       });
       document.querySelectorAll('.act-panel').forEach(panel => {
@@ -10014,6 +10106,13 @@
         listEl.appendChild(btn);
       });
     }
+
+    document.querySelector('.search-results-wrap')?.addEventListener('touchstart', () => {
+      const input = document.getElementById('search-input');
+      if (input && document.activeElement === input) {
+        input.blur();
+      }
+    }, { passive: true });
 
     document.getElementById('search-input')?.addEventListener('keydown', (e) => {
       const btns = document.querySelectorAll('#search-result-list .search-result-item');
