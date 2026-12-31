@@ -2315,7 +2315,7 @@
       background: #60A5FA;
       top: -60px;
       right: -40px;
-      animation: splashOrbFloat 1.2s ease-out forwards;
+      animation: splashOrbFloat 2.2s ease-out forwards;
     }
 
     .splash-orb.orb-2 {
@@ -2324,7 +2324,7 @@
       background: #38BDF8;
       bottom: -70px;
       left: -50px;
-      animation: splashOrbFloat 1.2s ease-out reverse forwards;
+      animation: splashOrbFloat 2.2s ease-out reverse forwards;
     }
 
     .splash-inner {
@@ -2360,7 +2360,7 @@
       inset: -10px;
       border-radius: 34px;
       border: 1.5px solid rgba(255, 255, 255, 0.32);
-      animation: splashPulseRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: splashPulseRing 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .splash-logo {
@@ -2402,7 +2402,7 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #93C5FD 0%, #FFFFFF 100%);
-      animation: splashBarFill 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: splashBarFill 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes splashLogoIn {
@@ -4861,6 +4861,146 @@
       top: calc(var(--header-total-h) + 46px);
     }
 
+
+    /* =========================================================
+       優化 9：2 秒封面提示文字・回到頂部懸浮鈕・版面閱讀與互動體驗精修
+       ========================================================= */
+    .splash-hint {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: rgba(203, 213, 225, 0.82);
+      opacity: 0;
+      animation: splashTextIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    }
+
+    /* 搜尋跳轉與錨點定位防頂部列遮擋 */
+    .card,
+    details.rule-box,
+    .text-cal-row,
+    .conductor-flip-card,
+    .repertoire-item,
+    .link-card {
+      scroll-margin-top: calc(var(--header-total-h) + 22px);
+    }
+
+    body.is-admin-mode .card,
+    body.is-admin-mode details.rule-box,
+    body.is-admin-mode .text-cal-row,
+    body.is-admin-mode .conductor-flip-card {
+      scroll-margin-top: calc(var(--header-total-h) + 68px);
+    }
+
+    /* 手機版橫向篩選列右側柔和漸層，提示可左右滑動 */
+    @media (max-width: 767px) {
+      .filter-row,
+      .act-switcher {
+        padding-right: 20px;
+        mask-image: linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .card p {
+        line-height: 1.76;
+      }
+    }
+
+    /* 規範摺疊卡片展開時視覺回饋更明確 */
+    details.rule-box[open] {
+      border-color: rgba(26, 43, 76, 0.18);
+      box-shadow: 0 14px 32px -12px rgba(26, 43, 76, 0.12);
+    }
+
+    /* 卡片內文與操作列間距更平衡 */
+    .card-footer {
+      padding-top: 4px;
+    }
+
+    /* 篩選無結果時的柔和提示 */
+    .filter-empty-note {
+      text-align: center;
+      padding: 28px 18px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .filter-empty-note p {
+      margin: 0 auto 12px;
+      max-width: 42ch;
+    }
+
+    /* 毛玻璃「回到頂部」懸浮按鈕 */
+    .back-to-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      z-index: 140;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--brand);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 14px, 0) scale(0.92);
+      transition: opacity 0.28s var(--ease-physics), transform 0.28s var(--ease-physics), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .back-to-top-btn:hover {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+
+    .back-to-top-btn:active {
+      transform: scale(0.93);
+    }
+
+    .back-to-top-btn .ico {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .back-to-top-btn {
+        right: 28px;
+        bottom: 28px;
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-hint {
+        opacity: 1 !important;
+        animation: none !important;
+      }
+      .back-to-top-btn {
+        transition: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -4880,6 +5020,7 @@
       <div class="splash-progress" aria-hidden="true">
         <div class="splash-progress-fill"></div>
       </div>
+      <div class="splash-hint">載入最新團練與演出資訊…</div>
     </div>
   </div>
 
@@ -5916,7 +6057,7 @@
               <div class="callout">
                 <strong>比賽團練重點備註</strong>
                 <ul>
-                  <li>各分部至少安排約 2 次組練（有指導老師）。</li>
+                  <li>各分部至少安排約 1 次組練（有指導老師）。</li>
                   <li>參加比賽的每一位團員皆須繳交考核影片。</li>
                   <li>本檔期請假次數<strong>至多 3 次</strong>；樂譜雲端將於整理完成後補上。</li>
                 </ul>
@@ -6952,6 +7093,11 @@
   <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
 
 
+  <!-- 懸浮回到頂部按鈕 -->
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="回到頁面頂部" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
   <!-- 座位圖放大檢視視窗 -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="座位圖放大檢視" onclick="if(event.target === this) closeLightbox()">
     <div class="lightbox-bar">
@@ -7066,15 +7212,31 @@
     function filterNotices(cat, btnEl) {
       document.querySelectorAll('#view-home .filter-pill').forEach(p => p.classList.remove('active'));
       btnEl.classList.add('active');
+      const list = document.getElementById('notice-list');
+      let shown = 0;
       document.querySelectorAll('#notice-list .card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+        const show = (cat === 'all' || card.dataset.cat === cat);
+        card.style.display = show ? 'block' : 'none';
+        if (show) shown++;
       });
+      if (list) {
+        const oldEmpty = list.querySelector('.filter-empty-note');
+        if (oldEmpty) oldEmpty.remove();
+        if (shown === 0) {
+          const note = document.createElement('div');
+          note.className = 'filter-empty-note admin-inject';
+          note.innerHTML = '<p>目前此分類暫無公告。</p><button type="button" class="btn btn-outline btn-sm" onclick="filterNotices(\'all\', document.querySelector(\'#view-home .filter-pill\'))">查看全部公告</button>';
+          list.appendChild(note);
+        }
+      }
       syncSlidingIndicator(btnEl.closest('.filter-row'));
     }
 
     function filterCalendar(type, btnEl) {
       document.querySelectorAll('#view-calendar .filter-pill').forEach(p => p.classList.remove('active'));
       btnEl.classList.add('active');
+      const card = document.querySelector('#view-calendar .text-cal-card');
+      let totalShown = 0;
       document.querySelectorAll('#view-calendar [data-cal-group]').forEach(group => {
         let visibleCount = 0;
         group.querySelectorAll('.text-cal-row').forEach(row => {
@@ -7083,7 +7245,18 @@
           if (show) visibleCount++;
         });
         group.style.display = visibleCount > 0 ? 'block' : 'none';
+        totalShown += visibleCount;
       });
+      if (card) {
+        const oldEmpty = card.querySelector('.filter-empty-note');
+        if (oldEmpty) oldEmpty.remove();
+        if (totalShown === 0) {
+          const note = document.createElement('div');
+          note.className = 'filter-empty-note admin-inject';
+          note.innerHTML = '<p>目前此分類暫無排定行程。</p><button type="button" class="btn btn-outline btn-sm" onclick="filterCalendar(\'all\', document.querySelector(\'#view-calendar .filter-pill\'))">顯示全部行程</button>';
+          card.appendChild(note);
+        }
+      }
       syncSlidingIndicator(btnEl.closest('.filter-row'));
     }
 
@@ -7579,6 +7752,11 @@
         topbar.classList.toggle('is-scrolled', y > 50);
       }
 
+      const bttBtn = document.getElementById('back-to-top-btn');
+      if (bttBtn) {
+        bttBtn.classList.toggle('is-visible', y > 360);
+      }
+
       if (!prefersReducedMotion() && window.innerWidth >= 768) {
         const heroAmbient = document.getElementById('hero-ambient');
         const heroEmblem = document.querySelector('.hero-emblem');
@@ -7624,8 +7802,8 @@
         splash.classList.add('is-hiding');
         setTimeout(() => {
           splash.style.display = 'none';
-        }, 360);
-      }, 650);
+        }, 380);
+      }, 2000);
     }
 
     
@@ -10355,7 +10533,7 @@
         const allowedIds = new Set([
           'splash-screen', 'admin-global-bar', 'drawer-backdrop', 'nav-drawer',
           'swipe-back-pill', 'search-modal', 'fb-post-modal', 'fb-gh-modal',
-          'admin-auth-modal', 'universal-editor-modal', 'admin-toast', 'lightbox'
+          'admin-auth-modal', 'universal-editor-modal', 'admin-toast', 'lightbox', 'back-to-top-btn'
         ]);
         Array.from(body.children).forEach(ch => {
           const tag = ch.tagName.toLowerCase();
@@ -10373,6 +10551,8 @@
         splash.removeAttribute('style');
       }
       cloneDoc.querySelectorAll('.sliding-indicator').forEach(el => el.remove());
+      const btt = cloneDoc.querySelector('#back-to-top-btn');
+      if (btt) btt.classList.remove('is-visible');
       const sp = cloneDoc.querySelector('#scroll-progress');
       if (sp) sp.removeAttribute('style');
       const pillBg = cloneDoc.querySelector('#bottom-nav-pill-bg');
