@@ -7146,6 +7146,7 @@
         <span id="admin-global-status">管理員模式・變更將自動即時同步</span>
       </div>
       <div class="admin-global-actions">
+        <button type="button" class="fb-mini-btn" id="admin-manual-sync-btn" onclick="syncNoticesToGitHub(false, '管理員手動同步')">立即同步</button>
         <button type="button" class="fb-mini-btn" onclick="openMarqueeEditor()">編輯跑馬燈</button>
         <button type="button" class="fb-mini-btn" onclick="openGhSettingsModal()">GitHub 設定</button>
         <button type="button" class="fb-mini-btn" onclick="exportUpdatedHtml()">下載 HTML</button>
@@ -7449,6 +7450,7 @@
               <div class="card-footer">
                 <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener noreferrer" class="btn btn-danger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>立即填寫全國賽報名表單</span></a>
                 <button class="btn btn-outline" onclick="navigate('activities', 'competition')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>查看寒訓排程與曲目</span></button>
+                <a href="https://drive.google.com/drive/folders/1Pi9ML3D1y_We6d05PACkoJQP9pCbkuz-" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>樂譜雲端</span></a>
                 <a href="https://youtube.com/playlist?list=PLNJuAHRQ4zm4&si=x0B_bNsti3fH2RLS" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>全國賽播放清單</span></a>
               </div>
             </article>
@@ -8040,6 +8042,7 @@
               <div class="card-footer mb-3" style="margin-top:0;">
                 <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener noreferrer" class="btn btn-danger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>立即填寫比賽報名表單</span></a>
                 <a href="https://drive.google.com/file/d/1SrCHg7P_kK37BRAnRC9lkl4hRXWI63LU/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg><span>詳細資訊（雲端 PDF）</span></a>
+                <a href="https://drive.google.com/drive/folders/1Pi9ML3D1y_We6d05PACkoJQP9pCbkuz-" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>樂譜雲端</span></a>
                 <a href="https://youtube.com/playlist?list=PLNJuAHRQ4zm4&si=x0B_bNsti3fH2RLS" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube 播放清單</span></a>
                 <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>請假表單</span></a>
                 <a href="https://forms.gle/usFL5paY3AHnzxdS8" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg><span>借場表單</span></a>
@@ -8108,21 +8111,21 @@
               </div>
 
               <div class="phase-group">
-                <div class="phase-label">二階寒訓（第 6～8 次）</div>
+                <div class="phase-label">二階寒訓（第 6～9 次）</div>
                 <div class="schedule-grid">
                   <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/19（五）</div><div class="schedule-time">18:30～21:30 團練</div></div><div class="schedule-right"><span class="tag tag-neutral">第 6 次</span><span class="tag">學生指揮</span></div></div>
-                  <div class="schedule-row is-special"><div class="schedule-left"><div class="schedule-date">2027/02/20（六）</div><div class="schedule-time">15:00～17:00 銅打大分部<br />19:00～21:00 木管大分部</div></div><div class="schedule-right"><span class="tag tag-amber">大分部</span><span class="tag tag-active">楊婉勤老師</span></div></div>
-                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/21（日）</div><div class="schedule-time">18:30～21:30 團練</div></div><div class="schedule-right"><span class="tag tag-neutral">第 7 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
-                  <div class="schedule-row is-special"><div class="schedule-left"><div class="schedule-date">2027/02/22（一）</div><div class="schedule-time">18:30～21:30 團練（開學日）</div></div><div class="schedule-right"><span class="tag tag-amber">第 8 次・開學日</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row is-special"><div class="schedule-left"><div class="schedule-date">2027/02/20（六）</div><div class="schedule-time">15:00～17:00 銅打大分部<br />19:00～21:00 木管大分部</div></div><div class="schedule-right"><span class="tag tag-amber">第 7 次・大分部</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/21（日）</div><div class="schedule-time">18:30～21:30 團練</div></div><div class="schedule-right"><span class="tag tag-neutral">第 8 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row is-special"><div class="schedule-left"><div class="schedule-date">2027/02/22（一）</div><div class="schedule-time">18:30～21:30 團練（開學日）</div></div><div class="schedule-right"><span class="tag tag-amber">第 9 次・開學日</span><span class="tag tag-active">楊婉勤老師</span></div></div>
                 </div>
               </div>
 
               <div class="phase-group">
-                <div class="phase-label">開學後（第 9～11 次・暫定）</div>
+                <div class="phase-label">開學後（第 10～12 次・暫定）</div>
                 <div class="schedule-grid">
-                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/25（四）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 9 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
-                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/26（五）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 10 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
-                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/03/01（一）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 11 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/25（四）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 10 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/02/26（五）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 11 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
+                  <div class="schedule-row"><div class="schedule-left"><div class="schedule-date">2027/03/01（一）</div><div class="schedule-time">18:30～21:30 團練（暫定）</div></div><div class="schedule-right"><span class="tag tag-neutral">第 12 次</span><span class="tag tag-active">楊婉勤老師</span></div></div>
                 </div>
               </div>
 
@@ -8131,7 +8134,7 @@
                 <ul>
                   <li>各分部至少安排約 1 次組練（有指導老師）。</li>
                   <li>參加比賽的每一位團員皆須繳交考核影片。</li>
-                  <li>本檔期請假次數<strong>至多 3 次</strong>；樂譜雲端將於整理完成後補上。</li>
+                  <li>本檔期請假次數<strong>至多 3 次</strong>；樂譜雲端已開放下載。</li>
                 </ul>
               </div>
             </div>
@@ -8388,11 +8391,11 @@
             <button type="button" class="res-cat-btn" onclick="openResourceCategory('scores')">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-scores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
-                <span class="res-cat-count">3 項</span>
+                <span class="res-cat-count">4 項</span>
               </div>
               <div class="res-cat-body">
                 <h3>樂譜雲端</h3>
-                <p>Super Sound 教材、期初音樂會與冬季成發分譜</p>
+                <p>Super Sound 教材、期初、冬成與全國賽分譜</p>
               </div>
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
@@ -8500,7 +8503,7 @@
               <div class="link-card-main">
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
                 <div>
-                  <h3>場地借用表單</h3>
+                  <h3>場地／社辦借用表單</h3>
                   <p>分部組練、個人練習與活動場地借用登記。</p>
                 </div>
               </div>
@@ -8520,7 +8523,7 @@
               <div class="link-card-main">
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M15 9h.01M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg></span>
                 <div>
-                  <h3>學指試指報名表單</h3>
+                  <h3>學生指揮試指報名表單</h3>
                   <p>學生指揮體驗與交流活動報名連結。</p>
                 </div>
               </div>
@@ -8537,7 +8540,7 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
                 <div>
                   <h3>Super Sound</h3>
-                  <p>管樂團基本練習教材（Super Sound）分譜。</p>
+                  <p>管樂團基本練習教材（Super Sound）雲端資料夾。</p>
                 </div>
               </div>
               <span class="link-go">開啟 →</span>
@@ -8547,7 +8550,7 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
                 <div>
                   <h3>期初音樂會・樂譜雲端</h3>
-                  <p>2026 期初音樂會 6 首曲目分譜。</p>
+                  <p>2026 期初音樂會 6 首曲目分譜資料夾。</p>
                 </div>
               </div>
               <span class="link-go">開啟 →</span>
@@ -8557,7 +8560,17 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
                 <div>
                   <h3>冬季成發・樂譜雲端</h3>
-                  <p>2026 冬季成發 6 首曲目分譜。</p>
+                  <p>2026 冬季成發與學指試指 6 首曲目分譜。</p>
+                </div>
+              </div>
+              <span class="link-go">開啟 →</span>
+            </a>
+            <a class="link-card" href="https://drive.google.com/drive/folders/1Pi9ML3D1y_We6d05PACkoJQP9pCbkuz-" target="_blank" rel="noopener noreferrer">
+              <div class="link-card-main">
+                <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+                <div>
+                  <h3>全國學生音樂比賽・樂譜雲端</h3>
+                  <p>2027 全國學生音樂比賽指定曲與自選曲分譜資料夾。</p>
                 </div>
               </div>
               <span class="link-go">開啟 →</span>
@@ -8573,7 +8586,7 @@
                 <span class="link-icon-badge is-yt"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
                 <div>
                   <h3>期初音樂會・播放清單</h3>
-                  <p>2026 期初音樂會 6 首曲目示範帶。</p>
+                  <p>2026 期初音樂會 6 首曲目參考錄音清單。</p>
                 </div>
               </div>
               <span class="link-go">聆聽 →</span>
@@ -8583,7 +8596,7 @@
                 <span class="link-icon-badge is-yt"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
                 <div>
                   <h3>冬季成發・播放清單</h3>
-                  <p>2026 冬季成發 6 首演出曲目示範帶。</p>
+                  <p>2026 冬季成發 6 首演出曲目參考錄音。</p>
                 </div>
               </div>
               <span class="link-go">聆聽 →</span>
@@ -8609,7 +8622,7 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg></span>
                 <div>
                   <h3>期初音樂會・詳細資訊（PDF）</h3>
-                  <p>2026 期初音樂會團練版雲端 PDF。</p>
+                  <p>2026 期初音樂會團練版完整雲端 PDF 檔案。</p>
                 </div>
               </div>
               <span class="link-go">開啟 ↗</span>
@@ -8619,7 +8632,7 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg></span>
                 <div>
                   <h3>冬季成發・詳細資訊（PDF）</h3>
-                  <p>2026 冬季成發團練版雲端 PDF。</p>
+                  <p>2026 冬季成發團練版完整 PDF 檔案。</p>
                 </div>
               </div>
               <span class="link-go">開啟 →</span>
@@ -8639,7 +8652,7 @@
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg></span>
                 <div>
                   <h3>全國學生音樂比賽・詳細資訊（PDF）</h3>
-                  <p>2027 全國學生音樂比賽賽程、曲目與寒訓完整雲端 PDF。</p>
+                  <p>2027 全國學生音樂比賽賽程、曲目與寒訓完整雲端 PDF 檔案。</p>
                 </div>
               </div>
               <span class="link-go">開啟 ↗</span>
@@ -8903,7 +8916,7 @@
                       </div>
                       <div class="cflip-front-body">
                         <div class="card-meta"><span class="tag">成功大學管樂團指導老師</span><span class="tag tag-neutral">永遠懷念</span></div>
-                        <h3>陳一夫 老師</h3>
+                        <h3>陳一夫 老師（Yi-Fu Chen）</h3>
                         <div class="cflip-info">
                           <div class="cflip-info-row">
                             <span class="cflip-info-label">師承背景</span>
@@ -8920,7 +8933,7 @@
                     <div class="conductor-face conductor-back">
                       <div class="cflip-back-head">
                         <div class="cflip-back-title">
-                          <h3>陳一夫 老師</h3>
+                          <h3>陳一夫 老師（Yi-Fu Chen）</h3>
                           <p>師承國際管樂指揮名師｜曾任臺灣管樂團助理指揮</p>
                         </div>
                       </div>
@@ -9119,6 +9132,7 @@
       </div>
       <div class="fb-modal-foot">
         <button type="button" class="btn btn-outline btn-sm" onclick="clearGhSettings()">清除本機 Token</button>
+        <button type="button" class="btn btn-outline btn-sm" id="gh-test-btn" onclick="testGhConnection()">測試連線</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="saveGhSettings()">儲存設定</button>
       </div>
     </div>
@@ -11704,9 +11718,19 @@
 
     let _toastTimer = null;
     let _editingNoticeCard = null;
+    let _preservedFooterNodes = [];
     let _autoSyncInFlight = false;
     let _autoSyncQueuedMsg = null;
+    let _syncDebounceTimer = null;
+    let _hasUnsyncedChanges = false;
     let _ueSaveHandler = null;
+
+    window.addEventListener('beforeunload', (e) => {
+      if (_hasUnsyncedChanges || _autoSyncInFlight) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
 
     function showAdminToast(msg) {
       const el = document.getElementById('admin-toast');
@@ -11869,17 +11893,25 @@
     function scheduleAutoSync(commitMsg) {
       _searchIndexCache = null;
       refreshResourceHubCounts();
+      _hasUnsyncedChanges = true;
       const cfg = getGhConfig();
       if (!cfg.token) {
         setSyncStatus('已更新本機畫面（請設定 GitHub Token 以啟用自動同步全站）', 'info');
-        showAdminToast('已更新！設定 GitHub Token 後將自動同步全站');
+        showAdminToast('已暫存於畫面！設定 GitHub Token 後將自動同步全站');
         return;
       }
-      if (_autoSyncInFlight) {
-        _autoSyncQueuedMsg = commitMsg || '全站資料更新';
-        return;
-      }
-      syncNoticesToGitHub(true, commitMsg);
+      _autoSyncQueuedMsg = commitMsg || '全站資料更新';
+      setSyncStatus('偵測到變更，即將自動同步至全站…', 'info');
+      clearTimeout(_syncDebounceTimer);
+      _syncDebounceTimer = setTimeout(() => {
+        const msg = _autoSyncQueuedMsg;
+        _autoSyncQueuedMsg = null;
+        if (_autoSyncInFlight) {
+          _autoSyncQueuedMsg = msg;
+          return;
+        }
+        syncNoticesToGitHub(true, msg);
+      }, 1200);
     }
 
     // ---------------------------------------------------------
@@ -11903,9 +11935,19 @@
       const modal = document.getElementById('universal-editor-modal');
       if (!modal) return;
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
       _ueSaveHandler = null;
     }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const ue = document.getElementById('universal-editor-modal');
+        if (ue && ue.classList.contains('open')) {
+          e.preventDefault();
+          saveUniversalEditor();
+        }
+      }
+    });
 
     function saveUniversalEditor() {
       if (typeof _ueSaveHandler === 'function') {
@@ -12111,16 +12153,22 @@
         addPostSlotRow(t, p);
       });
 
-      const footerLinks = Array.from(card.querySelectorAll('.card-footer a'));
+      _preservedFooterNodes = [];
+      const footerChildren = Array.from(card.querySelectorAll('.card-footer > a, .card-footer > button'));
       let hasLeave = false, hasVenue = false, scoreUrl = '', ytUrl = '', customLabel = '', customUrl = '';
-      footerLinks.forEach(a => {
-        const href = a.getAttribute('href') || '';
-        const txt = a.textContent.trim();
+      footerChildren.forEach(el => {
+        if (el.tagName === 'BUTTON') {
+          _preservedFooterNodes.push(el.outerHTML);
+          return;
+        }
+        const href = el.getAttribute('href') || '';
+        const txt = el.textContent.trim();
         if (href.includes('HPPxbh41YCMzVQAj9')) hasLeave = true;
         else if (href.includes('usFL5paY3AHnzxdS8')) hasVenue = true;
         else if (txt.includes('樂譜')) scoreUrl = href;
         else if (href.includes('youtube.com') || href.includes('youtu.be')) ytUrl = href;
         else if (!customUrl) { customLabel = txt; customUrl = href; }
+        else { _preservedFooterNodes.push(el.outerHTML); }
       });
 
       document.getElementById('post-btn-leave').checked = hasLeave;
@@ -12334,14 +12382,24 @@
 
     function openActivityMetaEditor(panel) {
       const titleEl = panel.querySelector('.activity-title');
-      const leadEl = titleEl ? titleEl.nextElementSibling : null;
+      const nextEl = titleEl ? titleEl.nextElementSibling : null;
+      const leadEl = (nextEl && nextEl.tagName === 'P') ? nextEl : null;
       const html = `
         <div class="fb-field"><label>活動檔期標題</label><input id="ue-act-title" type="text" value="${escapeHtml(titleEl?.textContent.trim() || '')}" /></div>
         <div class="fb-field"><label>檔期說明文字</label><textarea id="ue-act-lead" rows="4">${escapeHtml(leadEl?.textContent.trim() || '')}</textarea></div>
       `;
       openUniversalEditor('編輯活動檔期簡介', html, () => {
-        if (titleEl) titleEl.textContent = document.getElementById('ue-act-title').value.trim();
-        if (leadEl) leadEl.textContent = document.getElementById('ue-act-lead').value.trim();
+        const newTitle = document.getElementById('ue-act-title').value.trim();
+        const newLead = document.getElementById('ue-act-lead').value.trim();
+        if (titleEl && newTitle) titleEl.textContent = newTitle;
+        if (leadEl) {
+          if (newLead) leadEl.textContent = newLead;
+          else leadEl.remove();
+        } else if (titleEl && newLead) {
+          const p = document.createElement('p');
+          p.textContent = newLead;
+          titleEl.after(p);
+        }
         scheduleAutoSync(`更新活動檔期：${titleEl?.textContent.trim() || ''}`);
       });
     }
@@ -12379,7 +12437,12 @@
           if (subEl) subEl.textContent = s;
           const oldBadges = item.querySelector('.rep-badges');
           if (oldBadges) oldBadges.remove();
-          if (badgesHtml) item.querySelector('.rep-body').insertAdjacentHTML('beforeend', badgesHtml);
+          if (badgesHtml) {
+            const repBody = item.querySelector('.rep-body');
+            const repTools = repBody?.querySelector('.rep-admin-tools');
+            if (repTools) repTools.insertAdjacentHTML('beforebegin', badgesHtml);
+            else if (repBody) repBody.insertAdjacentHTML('beforeend', badgesHtml);
+          }
           scheduleAutoSync(`更新曲目：${t}`);
         } else {
           let list = panel.querySelector('.repertoire-list');
@@ -12402,7 +12465,9 @@
       const isEdit = Boolean(row);
       const dateVal = isEdit ? (row.querySelector('.schedule-date')?.textContent.trim() || '') : '';
       const timeVal = isEdit ? (row.querySelector('.schedule-time')?.textContent.trim() || '') : '';
-      const tagVal = isEdit ? (row.querySelector('.schedule-right .tag')?.textContent.trim() || '團練') : '老師帶練';
+      const tagVal = isEdit
+        ? (Array.from(row.querySelectorAll('.schedule-right .tag')).map(t => t.textContent.trim()).filter(Boolean).join('、') || '團練')
+        : '老師帶練';
       const isSpecial = isEdit ? row.classList.contains('is-special') : false;
 
       const html = `
@@ -12411,23 +12476,31 @@
           <div class="fb-field"><label>時間與地點 *</label><input id="ue-sch-time" type="text" placeholder="18:30–21:30｜成大成杏廳" value="${escapeHtml(timeVal)}" /></div>
         </div>
         <div class="fb-form-grid">
-          <div class="fb-field"><label>標籤文字</label><input id="ue-sch-tag" type="text" value="${escapeHtml(tagVal)}" /></div>
+          <div class="fb-field"><label>標籤文字（多個請用頓號「、」分隔）</label><input id="ue-sch-tag" type="text" value="${escapeHtml(tagVal)}" /></div>
           <div class="fb-field"><label>醒目樣式</label><select id="ue-sch-spec"><option value="0"${!isSpecial ? ' selected' : ''}>一般團練</option><option value="1"${isSpecial ? ' selected' : ''}>重點場次（藍條）</option></select></div>
         </div>
       `;
       openUniversalEditor(isEdit ? '編輯團練排程' : '新增團練排程', html, () => {
         const d = document.getElementById('ue-sch-date').value.trim();
         const tm = document.getElementById('ue-sch-time').value.trim();
-        const tg = document.getElementById('ue-sch-tag').value.trim() || '團練';
+        const tagsArr = document.getElementById('ue-sch-tag').value.split(/[、,]/).map(x => x.trim()).filter(Boolean);
         const sp = document.getElementById('ue-sch-spec').value === '1';
         if (!d || !tm) { alert('請填寫日期與時間'); return false; }
+
+        const finalTags = tagsArr.length ? tagsArr : ['團練'];
+        const rightTagsHtml = finalTags.map((t, idx) => {
+          const cls = idx === 0
+            ? (sp && finalTags.length === 1 ? 'tag' : 'tag tag-neutral')
+            : (t.includes('老師') ? 'tag tag-active' : 'tag');
+          return `<span class="${cls}">${escapeHtml(t)}</span>`;
+        }).join('');
 
         if (isEdit) {
           row.classList.toggle('is-special', sp);
           row.querySelector('.schedule-date').textContent = d;
           row.querySelector('.schedule-time').textContent = tm;
           const rEl = row.querySelector('.schedule-right');
-          if (rEl) rEl.innerHTML = `<span class="tag${sp ? '' : ' tag-neutral'}">${escapeHtml(tg)}</span>`;
+          if (rEl) rEl.innerHTML = rightTagsHtml;
           scheduleAutoSync(`更新排程：${d}`);
         } else {
           let grid = panel.querySelector('.schedule-grid');
@@ -12438,7 +12511,7 @@
           }
           const el = document.createElement('div');
           el.className = 'schedule-row' + (sp ? ' is-special' : '');
-          el.innerHTML = `<div class="schedule-left"><div class="schedule-date">${escapeHtml(d)}</div><div class="schedule-time">${escapeHtml(tm)}</div></div><div class="schedule-right"><span class="tag${sp ? '' : ' tag-neutral'}">${escapeHtml(tg)}</span></div>`;
+          el.innerHTML = `<div class="schedule-left"><div class="schedule-date">${escapeHtml(d)}</div><div class="schedule-time">${escapeHtml(tm)}</div></div><div class="schedule-right">${rightTagsHtml}</div>`;
           grid.appendChild(el);
           attachActivitiesAdminControls();
           scheduleAutoSync(`新增排程：${d}`);
@@ -12970,8 +13043,15 @@
           const r = card.querySelectorAll('.cflip-info-row .cflip-info-val');
           if (r[0]) r[0].textContent = edu;
           if (r[1]) r[1].textContent = job;
-          const imgEl = card.querySelector('.cflip-photo-wrap img');
-          if (imgEl && photo) { imgEl.src = photo; imgEl.alt = name; }
+          const photoWrap = card.querySelector('.cflip-photo-wrap');
+          let imgEl = photoWrap?.querySelector('img');
+          if (photo) {
+            if (!imgEl && photoWrap) {
+              imgEl = document.createElement('img');
+              photoWrap.appendChild(imgEl);
+            }
+            if (imgEl) { imgEl.src = photo; imgEl.alt = name; }
+          }
           const backTitle = card.querySelector('.cflip-back-title h3');
           const backSub = card.querySelector('.cflip-back-title p');
           if (backTitle) backTitle.textContent = name;
@@ -13195,6 +13275,7 @@
 
     function openPostModal(preset) {
       _editingNoticeCard = null;
+      _preservedFooterNodes = [];
       const modal = document.getElementById('fb-post-modal');
       if (!modal) return;
       const modalTitle = document.getElementById('fb-post-modal-title');
@@ -13242,8 +13323,9 @@
       const modal = document.getElementById('fb-post-modal');
       if (!modal) return;
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!_hasAnyOverlayOpen()) document.body.style.overflow = '';
       _editingNoticeCard = null;
+      _preservedFooterNodes = [];
     }
 
     function buildComposedArticleHtml() {
@@ -13315,6 +13397,11 @@
       }
       if (addVenue) {
         footerBtns.push(`                <a href="https://forms.gle/usFL5paY3AHnzxdS8" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg><span>借場表單</span></a>`);
+      }
+      if (_editingNoticeCard && _preservedFooterNodes.length) {
+        _preservedFooterNodes.forEach(nodeHtml => {
+          footerBtns.push(`                ${nodeHtml}`);
+        });
       }
 
       const footerHtml = footerBtns.length
@@ -13515,7 +13602,74 @@
       return new TextDecoder().decode(bytes);
     }
 
+    function formatGhError(prefix, status) {
+      if (status === 401) return `${prefix}（401）：Token 無效或已過期，請重新產生`;
+      if (status === 403) return `${prefix}（403）：Token 權限不足（需勾選 Contents: Read and write）`;
+      if (status === 404) return `${prefix}（404）：找不到帳號、儲存庫或分支`;
+      if (status === 409) return `${prefix}（409）：遠端版本已更新，請再點「立即同步」重試`;
+      return `${prefix}（HTTP ${status}）`;
+    }
+
+    async function fetchRemoteFileViaGitApi(cfg) {
+      const headers = {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github+json'
+      };
+      const base = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
+
+      const refRes = await fetch(`${base}/git/ref/heads/${encodeURIComponent(cfg.branch)}`, { headers, cache: 'no-store' });
+      if (!refRes.ok) throw new Error(formatGhError('讀取分支失敗', refRes.status));
+      const refData = await refRes.json();
+
+      const commitRes = await fetch(`${base}/git/commits/${refData.object.sha}`, { headers, cache: 'no-store' });
+      if (!commitRes.ok) throw new Error(formatGhError('讀取 Commit 失敗', commitRes.status));
+      const commitData = await commitRes.json();
+
+      const treeRes = await fetch(`${base}/git/trees/${commitData.tree.sha}?recursive=1`, { headers, cache: 'no-store' });
+      if (!treeRes.ok) throw new Error(formatGhError('讀取檔案樹失敗', treeRes.status));
+      const treeData = await treeRes.json();
+
+      const entry = (treeData.tree || []).find(item => item.path === cfg.path && item.type === 'blob');
+      if (!entry) throw new Error(`在分支 ${cfg.branch} 找不到 ${cfg.path}，請確認檔案路徑設定`);
+
+      const blobRes = await fetch(`${base}/git/blobs/${entry.sha}`, { headers, cache: 'no-store' });
+      if (!blobRes.ok) throw new Error(formatGhError('讀取遠端檔案內容失敗', blobRes.status));
+      const blobData = await blobRes.json();
+
+      return { sha: entry.sha, content: base64ToUtf8(blobData.content || '') };
+    }
+
+    async function testGhConnection() {
+      const btn = document.getElementById('gh-test-btn');
+      const cfg = {
+        owner: (document.getElementById('gh-owner').value || '').trim() || 'jerry960211',
+        repo: (document.getElementById('gh-repo').value || '').trim() || 'NCKU-ORCH',
+        branch: (document.getElementById('gh-branch').value || '').trim() || 'main',
+        path: (document.getElementById('gh-path').value || '').trim() || 'index.html',
+        token: (document.getElementById('gh-token').value || '').trim()
+      };
+      if (!cfg.token) {
+        showAdminToast('請先貼上 GitHub Personal Access Token');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = '測試中…'; }
+      try {
+        const remote = await fetchRemoteFileViaGitApi(cfg);
+        const hasMarkers = remote.content.includes('<!-- MAIN_CONTENT_START -->') && remote.content.includes('<!-- MAIN_CONTENT_END -->');
+        if (hasMarkers) {
+          showAdminToast('連線成功 ✓ 已偵測到新版 index.html，可正常同步');
+        } else {
+          showAdminToast('連線成功，但遠端 index.html 較舊，請先下載新版上傳一次');
+        }
+      } catch (err) {
+        alert(err.message || '連線失敗，請檢查設定');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '測試連線'; }
+      }
+    }
+
     async function syncNoticesToGitHub(fromAuto, customReason) {
+      clearTimeout(_syncDebounceTimer);
       const cfg = getGhConfig();
       if (!cfg.token) {
         setSyncStatus('尚未設定 GitHub Token，請先完成設定，或改點「下載 HTML」。', 'error');
@@ -13523,24 +13677,22 @@
         return;
       }
 
+      if (_autoSyncInFlight) {
+        _autoSyncQueuedMsg = customReason || '全站資料更新';
+        return;
+      }
+
       _autoSyncInFlight = true;
       const labelEl = document.getElementById('fb-sync-btn-label');
-      if (labelEl) labelEl.textContent = '自動同步中…';
-      setSyncStatus('正在自動同步至 GitHub 全站…', 'info');
+      const manualBtn = document.getElementById('admin-manual-sync-btn');
+      if (labelEl) labelEl.textContent = '同步中…';
+      if (manualBtn) { manualBtn.disabled = true; manualBtn.textContent = '同步中…'; }
+      setSyncStatus('正在同步至 GitHub 全站…', 'info');
 
       try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
-          headers: {
-            'Authorization': `Bearer ${cfg.token}`,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (!getRes.ok) {
-          throw new Error(`讀取 GitHub 失敗（HTTP ${getRes.status}），請檢查 Repo 與 Token`);
-        }
-        const fileData = await getRes.json();
-        let updatedHtml = base64ToUtf8(fileData.content);
+        // 使用 Git Data API 讀取（突破 Contents API 1 MB 上限）
+        const fileData = await fetchRemoteFileViaGitApi(cfg);
+        let updatedHtml = fileData.content;
 
         // 1. 替換完整 <main> 區塊
         const mainStart = '<!-- MAIN_CONTENT_START -->';
@@ -13566,6 +13718,7 @@
           ? `${customReason}（${formatTodayZh()}）`
           : `全站資料更新（${formatTodayZh()}）`;
 
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: {
@@ -13582,18 +13735,20 @@
         });
 
         if (!putRes.ok) {
-          throw new Error(`寫入 GitHub 失敗（HTTP ${putRes.status}），請確認 Token 具備 Contents: Read and write 權限`);
+          throw new Error(formatGhError('寫入 GitHub 失敗', putRes.status));
         }
 
+        _hasUnsyncedChanges = false;
         const nowTime = new Date().toLocaleTimeString('zh-TW', { hour12: false });
-        setSyncStatus(`已自動同步至全站 ✓（${nowTime}，約 30 秒生效）`, 'ok');
-        showAdminToast('已自動同步至全站 ✓');
+        setSyncStatus(`已同步至全站 ✓（${nowTime}，約 30 秒生效）`, 'ok');
+        showAdminToast('已同步至全站 ✓');
       } catch (err) {
         setSyncStatus(err.message || '自動同步失敗，請稍後再試', 'error');
-        showAdminToast('自動同步失敗，請檢查 GitHub 設定');
+        showAdminToast('同步失敗，請檢查上方提示或 GitHub 設定');
       } finally {
         _autoSyncInFlight = false;
         if (labelEl) labelEl.textContent = '同步至全站';
+        if (manualBtn) { manualBtn.disabled = false; manualBtn.textContent = '立即同步'; }
         if (_autoSyncQueuedMsg) {
           const nextMsg = _autoSyncQueuedMsg;
           _autoSyncQueuedMsg = null;
