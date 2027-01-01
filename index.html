@@ -7317,7 +7317,7 @@
           </div>
 
           <div class="quick-grid">
-            <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener noreferrer" class="quick-tile highlight">
+            <a href="https://forms.gle/TrPeJY9zSTXu6PWW8" target="_blank" rel="noopener noreferrer" class="quick-tile highlight" style="--spot-x: 241px; --spot-y: 57px;">
               <div class="quick-tile-top">
                 <span class="quick-tile-badge">第 1 優先</span>
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
@@ -7327,7 +7327,7 @@
                 <div class="quick-tile-sub">2027/03 屏東・寒訓 1/09 開始</div>
               </div>
             </a>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqSLkdIQYfPXdji_0ilDSy_q2BkMrt10WqgmU-wbQThFgp8Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="quick-tile highlight-secondary" style="--spot-x: 146px; --spot-y: 87px;">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqSLkdIQYfPXdji_0ilDSy_q2BkMrt10WqgmU-wbQThFgp8Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="quick-tile highlight-secondary" style="--spot-x: 247px; --spot-y: 122px;">
               <div class="quick-tile-top">
                 <span class="quick-tile-badge">第 2 優先</span>
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
@@ -7337,7 +7337,7 @@
                 <div class="quick-tile-sub">2026 冬季成發回饋表單</div>
               </div>
             </a>
-            <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="quick-tile" style="--spot-x: 257px; --spot-y: 72px;">
+            <a href="https://forms.gle/HPPxbh41YCMzVQAj9" target="_blank" rel="noopener noreferrer" class="quick-tile" style="--spot-x: 190px; --spot-y: 11px;">
               <div class="quick-tile-top">
                 <span class="quick-tile-badge">前一日 23:59</span>
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -7347,7 +7347,7 @@
                 <div class="quick-tile-sub">填表＋私訊分部長</div>
               </div>
             </a>
-            <button class="quick-tile" onclick="navigate('calendar')" style="--spot-x: 110px; --spot-y: 5px;">
+            <button class="quick-tile" onclick="navigate('calendar')" style="--spot-x: 252px; --spot-y: 14px;">
               <div class="quick-tile-top">
                 <span class="quick-tile-badge">文字總覽</span>
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
@@ -7709,7 +7709,7 @@
 
           <!-- Google 月曆嵌入（僅保留新視窗開啟日曆） -->
           <div class="calendar-frame-box">
-            <div class="calendar-iframe-wrap" id="cal-iframe-wrap">
+            <div class="calendar-iframe-wrap is-loaded" id="cal-iframe-wrap">
               <div class="cal-skeleton" id="cal-skeleton" aria-hidden="true">
                 <div class="skel-header">
                   <div class="skel-bar skel-title"></div>
@@ -7772,13 +7772,13 @@
         <div class="container">
           <div class="act-switcher-wrap">
             <div class="act-switcher" role="tablist" aria-label="切換活動檔期">
-              <button class="act-btn" data-act="opening" onclick="switchActivity('opening')">期初音樂會</button>
-              <button class="act-btn" data-act="winter" onclick="switchActivity('winter')">冬季成發</button>
-              <button class="act-btn active" data-act="competition" onclick="switchActivity('competition')">
+              <button class="act-btn" data-act="opening" onclick="switchActivity('opening')" aria-selected="false">期初音樂會</button>
+              <button class="act-btn" data-act="winter" onclick="switchActivity('winter')" aria-selected="false">冬季成發</button>
+              <button class="act-btn active" data-act="competition" onclick="switchActivity('competition')" aria-selected="true">
                 <span class="live-dot" aria-hidden="true"></span>全國學生音樂比賽
               </button>
-              <button class="act-btn" data-act="summer" onclick="switchActivity('summer')">夏季成發</button>
-              <button class="act-btn" data-act="tour" onclick="switchActivity('tour')">巡迴音樂會</button>
+              <button class="act-btn" data-act="summer" onclick="switchActivity('summer')" aria-selected="false">夏季成發</button>
+              <button class="act-btn" data-act="tour" onclick="switchActivity('tour')" aria-selected="false">巡迴音樂會</button>
             </div>
           </div>
 
@@ -8370,7 +8370,7 @@
 
           <!-- 六大分類大按鈕總覽 -->
           <div id="res-hub" class="res-hub-grid">
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('forms')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('forms')" style="--spot-x: 304px; --spot-y: 39px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
                 <span class="res-cat-count">6 項</span>
@@ -8382,7 +8382,7 @@
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('scores')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('scores')" style="--spot-x: 140px; --spot-y: 175px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-scores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
                 <span class="res-cat-count">4 項</span>
@@ -8394,7 +8394,7 @@
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('youtube')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('youtube')" style="--spot-x: 2px; --spot-y: 67px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-yt"><svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"></path><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path></svg></span>
                 <span class="res-cat-count">3 項</span>
@@ -8406,7 +8406,7 @@
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('files')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('files')" style="--spot-x: 76px; --spot-y: 10px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-files"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15h6"></path><path d="M9 11h2"></path></svg></span>
                 <span class="res-cat-count">4 項</span>
@@ -8418,7 +8418,7 @@
               <span class="res-cat-arrow">進入分類 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('conductors')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('conductors')" style="--spot-x: 82px; --spot-y: 184px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-conductors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
                 <span class="res-cat-count">6 位指揮</span>
@@ -8430,7 +8430,7 @@
               <span class="res-cat-arrow">認識指揮老師 →</span>
             </button>
 
-            <button type="button" class="res-cat-btn" onclick="openResourceCategory('concerts')">
+            <button type="button" class="res-cat-btn" onclick="openResourceCategory('concerts')" style="--spot-x: 162px; --spot-y: 101px;">
               <div class="res-cat-top">
                 <span class="res-cat-icon is-concerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
                 <span id="concert-hub-count" class="res-cat-count">6 場推薦</span>
@@ -8548,8 +8548,7 @@
                 </div>
               </div>
               <span class="link-go">開啟 →</span>
-            </a>
-            <a class="link-card" href="https://drive.google.com/drive/folders/1urRt8OnN5lFdiv9oChSFL__Kzhhjwlab" target="_blank" rel="noopener noreferrer">
+            </a><a class="link-card" href="https://drive.google.com/drive/folders/1urRt8OnN5lFdiv9oChSFL__Kzhhjwlab" target="_blank" rel="noopener noreferrer">
               <div class="link-card-main">
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
                 <div>
@@ -8559,6 +8558,7 @@
               </div>
               <span class="link-go">開啟 →</span>
             </a>
+            
             <a class="link-card" href="https://drive.google.com/drive/folders/1Pi9ML3D1y_We6d05PACkoJQP9pCbkuz-" target="_blank" rel="noopener noreferrer">
               <div class="link-card-main">
                 <span class="link-icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
@@ -8966,7 +8966,7 @@
                     <span id="concert-sync-dot" class="sync-dot" aria-hidden="true"></span>
                     <span id="concert-sync-status">已自動檢查並更新演出狀態</span>
                   </span>
-                  <span id="concert-last-updated" class="concert-sync-time">最新更新時間：2027/01/02 00:13</span>
+                  <span id="concert-last-updated" class="concert-sync-time">最新更新時間：2027/01/02 00:17</span>
                 </div>
                 <div class="concert-sync-actions">
                   <button type="button" id="toggle-expired-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="toggleExpiredConcerts()">顯示已結束場次</button>
