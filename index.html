@@ -13576,13 +13576,23 @@
       scheduleAutoSync('刪除自訂其他資訊分項');
     }
 
+    // 取得各分項對應的預設右側按鈕文字（與現有分項一致，皆使用 →）
+    function getDefaultLinkGoLabel(catKey) {
+      if (catKey === 'forms') return '填寫 →';
+      if (catKey === 'youtube') return '聆聽 →';
+      if (catKey === 'scores' || catKey === 'files') return '開啟 →';
+      const existingGo = document.querySelector(`#res-sub-${catKey} .link-card .link-go`)?.textContent.trim();
+      return existingGo ? existingGo.replace(/↗/g, '→') : '開啟 →';
+    }
+
     // 新增或編輯連結型分項內的項目（表單／樂譜／YouTube／其他檔案／自訂分項）
     function openLinkItemEditor(catKey, card) {
       const isEdit = Boolean(card);
+      const defaultGo = getDefaultLinkGoLabel(catKey);
       const curTitle = isEdit ? (card.querySelector('h3')?.textContent.trim() || '') : '';
       const curDesc = isEdit ? (card.querySelector('p')?.textContent.trim() || '') : '';
       const curHref = isEdit ? (card.getAttribute('href') || '') : '';
-      const curGo = isEdit ? (card.querySelector('.link-go')?.textContent.trim() || '開啟連結 ↗') : (catKey === 'forms' ? '前往填寫 ↗' : catKey === 'youtube' ? '前往觀看 ↗' : '開啟連結 ↗');
+      const curGo = isEdit ? (card.querySelector('.link-go')?.textContent.trim() || defaultGo) : defaultGo;
 
       const html = `
         <div class="fb-field"><label>項目標題 *</label><input id="ue-lk-title" type="text" placeholder="例如：2027 團練報名表單" value="${escapeHtml(curTitle)}" /></div>
@@ -13597,7 +13607,7 @@
         const t = document.getElementById('ue-lk-title').value.trim();
         const d = document.getElementById('ue-lk-desc').value.trim();
         const u = document.getElementById('ue-lk-url').value.trim();
-        const g = document.getElementById('ue-lk-go').value.trim() || '開啟連結 ↗';
+        const g = document.getElementById('ue-lk-go').value.trim() || defaultGo;
         if (!t || !u) { alert('請填寫標題與連結網址'); return false; }
 
         if (isEdit) {
